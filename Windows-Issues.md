@@ -3,3 +3,7 @@
 ## Spaces in project directory path
 For now, there should be no spaces in the (full) path to your project directory.  You can check this by running your project directory through `normalizePath`.  So, if the project directory is the current working directory, try
 `normalizePath(getwd())` to see if there are spaces in the normalized path.  If so, there will likely be an error when trying to compile a model.  
+
+The upcoming release will cause a error to be generated if spaces are found in the normalized path and I will continue to try to find a way to manage the paths a way that would allow spaces and work across platforms.  
+
+Until then, you can try code like the example given [here](https://gist.github.com/kylebmetrum/97a4d81841db9b45bc7f) to create a working directory that will keep `mrgsolve` happy. 
