@@ -12,3 +12,16 @@ For now, there should be no spaces in the (full) path to your project directory.
 The upcoming release will cause a error to be generated if spaces are found in the normalized path and I will continue to try to find a way to manage the paths a way that would allow spaces and work across platforms. This might seem to be easy to do at first glance, but the path needs to satisfy several different requirements, including the paths used in `getLoadedDLLs()`.
 
 Until then, you can try code like the example given [here](https://gist.github.com/kylebmetrum/97a4d81841db9b45bc7f) to create a working directory that will keep `mrgsolve` happy. 
+
+
+You might see a compilation error message like this:
+`
+Compiling ... C:/PROGRA~1/R/R-32~1.3/etc/i386/Makeconf:204: warning: overriding commands for target `.m.o'
+C:/PROGRA~1/R/R-32~1.3/etc/i386/Makeconf:197: warning: ignoring old commands for target `.m.o'
+make: *** No rule to make target `Baron/Documents/mrgsolve/pkpdExample.dll''.  Stop.
+Warning message:
+running command 'make -f "C:/PROGRA~1/R/R-32~1.3/etc/i386/Makeconf" -f "C:/PROGRA~1/R/R-32~1.3/share/make/winshlib.mk" SHLIB_LDFLAGS='$(SHLIB_CXXLDFLAGS)' SHLIB_LD='$(SHLIB_CXXLD)' SHLIB="C:/Users/Kyle" PKG_LIBS='C:/Users/Kyle Baron/Documents/mrgsolve/pkpdExample.dll' OBJECTS="Baron/Documents/mrgsolve/pkpdExample.cpp.o"' had status 2 
+Warning: Compile did not succeed.  Returning NULL.
+Warning message:
+running command 'R CMD SHLIB C:/Users/Kyle Baron/Documents/mrgsolve/pkpdExample.cpp.cpp -o C:/Users/Kyle Baron/Documents/mrgsolve/pkpdExample.dll' had status 1 
+`
