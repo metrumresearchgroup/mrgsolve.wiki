@@ -16,8 +16,8 @@ Until then, you can try code like the example given [here](https://gist.github.c
 
 You might see a compilation error message like this:
 `
-Compiling ... C:/PROGRA~1/R/R-32~1.3/etc/i386/Makeconf:204: warning: overriding commands for target `.m.o'
-C:/PROGRA~1/R/R-32~1.3/etc/i386/Makeconf:197: warning: ignoring old commands for target `.m.o'
+Compiling ... C:/PROGRA~1/R/R-32~1.3/etc/i386/Makeconf:204: warning: overriding commands for target \`.m.o\'
+C:/PROGRA~1/R/R-32~1.3/etc/i386/Makeconf:197: warning: ignoring old commands for target \`.m.o\'
 make: *** No rule to make target `Baron/Documents/mrgsolve/pkpdExample.dll''.  Stop.
 Warning message:
 running command 'make -f "C:/PROGRA~1/R/R-32~1.3/etc/i386/Makeconf" -f "C:/PROGRA~1/R/R-32~1.3/share/make/winshlib.mk" SHLIB_LDFLAGS='$(SHLIB_CXXLDFLAGS)' SHLIB_LD='$(SHLIB_CXXLD)' SHLIB="C:/Users/Kyle" PKG_LIBS='C:/Users/Kyle Baron/Documents/mrgsolve/pkpdExample.dll' OBJECTS="Baron/Documents/mrgsolve/pkpdExample.cpp.o"' had status 2 
