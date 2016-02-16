@@ -1,1 +1,2 @@
-Welcome to the mrgsolve wiki!
+`mrgsolve` Wiki
+* [Gallery](https://github.com/metrumresearchgroup/mrgsolve/wiki/gallery)
