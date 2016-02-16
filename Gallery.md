@@ -1,2 +1,2 @@
 # `mrgsolve` Gallery
-* [Time-varying absorption rate constant (KA)](http://kylebmetrum.github.io/demo/time-varying-ka.html)
+* [Time-varying absorption rate constant (KA)](http://kylebmetrum.github.io/gallery/time-varying-ka.html)
