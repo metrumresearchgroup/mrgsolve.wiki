@@ -4,7 +4,7 @@ Note: these are changes to upcoming versions but not released yet.
 
 ## Bugs Fixed
 * Fixed paths for project (`project`) and shared object (`soloc`) so that "short" paths are used when compiling the model on Windows platforms (https://github.com/metrumresearchgroup/mrgsolve/issues/4)
-* Fixed a bug where bioavailability fraction was not accounted for when setting infusion duration in `$MAIN` with rate=-2 (see https://github.com/metrumresearchgroup/mrgsolve/issues/3)
+* Fixed a bug where bioavailability fraction was not accounted for when setting infusion duration in `$MAIN` with `rate=-2` (see https://github.com/metrumresearchgroup/mrgsolve/issues/3)
 
 ## New Features
 *  Added `$ADVAN2` and `$ADVAN4` for implementing one- and two-compartment PK models with analytical solutions rather than ODEs (thanks to contributions by Bill Gillespie and Charles Margossian)
