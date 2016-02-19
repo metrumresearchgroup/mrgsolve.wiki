@@ -1,22 +1,28 @@
 Note: these are changes to upcoming versions but not released yet.
 
 # Since 0.5.002
+
+## Bugs Fixed
+* Fixed paths for project (`project`) and shared object (`soloc`) so that "short" paths are used when compiling the model on Windows platforms (https://github.com/metrumresearchgroup/mrgsolve/issues/4)
+* Fixed a bug where bioavailability fraction was not accounted for when setting infusion duration in `$MAIN` with rate=-2 (see https://github.com/metrumresearchgroup/mrgsolve/issues/3)
+
+## New Features
 *  Added `$ADVAN2` and `$ADVAN4` for implementing one- and two-compartment PK models with analytical solutions rather than ODEs (thanks to contributions by Bill Gillespie and Charles Margossian)
-* Changed dosing lag time mechanism so that lag times are calculated as the simulation progresses and dose times in the simulated output are as in the input data
 * Added `soloc` attribute added to `mrgmod` and argument added to `mread`, giving user control over where the shared object is stored; by default it is in `tempdir()`.  `soloc` needs to be set to local directory when using `qapply`
+* Added generics for various `dplyr_` functions so that `mrgsims` objects can be piped to `mutate`, `group_by`, `filter`, `summarise`, `do`, `select`, and `summarise.each` (it's a dot not an underscore).  So: `mod %>% mrgsim %>% mutate(group=1)`
+* You can now set initial conditions though `idata`; for compartment `CMT`, include a column in `idata` called `CMT_0`
+* Modified update policy for `$OMEGA` and `$SIGMA`: if all incoming matrices are unnamed and the signature matches the model object, the update will happen
+* Added `mcRNG` function as alias to `base:::RNGkind("L'Ecuyer-CMRG")`
+
+## Under the hood
+* Changed dosing lag time mechanism so that lag times are calculated as the simulation progresses and dose times in the simulated output are as in the input data
 * Model shared objects are given random names every time the model is compiled and loaded
 * Added `recsort` 4 and changed default to 3 (see `mrgsim`)
-* Added generics for various `dplyr_` functions so that `mrgsims` objects can be piped to `mutate`, `group_by`, `filter`, `summarise`, `do` and `summarise.each` (it's a dot not an underscore).  So: `mod %>% mrgsim %>% mutate(group=1)`
 * Various fixes and expansions to documentation
 * Changed `R` dependency to `>= 3.1.2`
 * All `Ops` involving `mrgmod` objects are now deprecated
-* You can now set initial conditions though `idata`; for compartment `CMT`, include a column in `idata` called `CMT_0`
-* Modified update policy for `$OMEGA` and `$SIGMA`: if all incoming matrices are unnamed and the signature matches the model object, the update will happen
 * `loadso` now returns the model object (invisibly)
 * Compartment names are automatically removed from table map
 * Model specification files in need of compilation are detected via md5sum
 * Minimum of 2 sec wait time is required before re-compiling a model
 * Added `init` method with signature `mrgmod`,`ANY`, with `ANY` getting coerced to `list`
-* Fixed paths for project (`project`) and shared object (`soloc`) so that "short" paths are used when compiling the model on Windows platforms (https://github.com/metrumresearchgroup/mrgsolve/issues/4)
-* Fixed a bug where bioavailability fraction was not accounted for when setting infusion duration in `$MAIN` with rate=-2 (see https://github.com/metrumresearchgroup/mrgsolve/issues/3)
-* Added `mcRNG` function as alias to `base:::RNGkind("L'Ecuyer-CMRG")`
