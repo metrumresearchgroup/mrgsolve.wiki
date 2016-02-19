@@ -19,3 +19,4 @@ Note: these are changes to upcoming versions but not released yet.
 * Added `init` method with signature `mrgmod`,`ANY`, with `ANY` getting coerced to `list`
 * Fixed paths for project (`project`) and shared object (`soloc`) so that "short" paths are used when compiling the model on Windows platforms (https://github.com/metrumresearchgroup/mrgsolve/issues/4)
 * Fixed a bug where bioavailability fraction was not accounted for when setting infusion duration in `$MAIN` with rate=-2 (see https://github.com/metrumresearchgroup/mrgsolve/issues/3)
+* Added `mcRNG` function as alias to `base:::RNGkind("L'Ecuyer-CMRG")`
