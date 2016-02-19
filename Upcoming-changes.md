@@ -1,6 +1,6 @@
 Note: these are changes to upcoming versions but not released yet.
 
-# Since 0.5.002
+# Since 0.5.001
 
 ## Bugs Fixed
 * Fixed paths for project (`project`) and shared object (`soloc`) so that "short" paths are used when compiling the model on Windows platforms (https://github.com/metrumresearchgroup/mrgsolve/issues/4)
