@@ -1,4 +1,6 @@
-Note: these are changes to upcoming versions but not released yet.
+* Expecting a new release by the end of February.
+* These are changes to upcoming versions but not released yet.
+
 
 # Since 0.5.001
 
