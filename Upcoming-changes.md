@@ -1,4 +1,4 @@
-* Expecting a new release by the end of February.
+* _**Expecting a new release by the end of February.**_
 * These are changes to upcoming versions but not released yet.
 
 
