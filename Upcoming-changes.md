@@ -1,4 +1,4 @@
-* _**Expecting a new release by the end of February.**_
+* _**Expecting a new release by the end of February, 2016.**_
 * The following are changes to upcoming release.
 
 
