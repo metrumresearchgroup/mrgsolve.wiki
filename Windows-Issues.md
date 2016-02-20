@@ -1,4 +1,6 @@
 # Issues with using `mrgsolve` on Windows platforms
+Please share your experience with `mrgsolve` on Windows platform.  `mrgsolve` will work on Windows, but we are not every day Windows users.  If you are a Windows user, any feedback you can provide (on the [Google Group](https://groups.google.com/a/metrumrg.com/forum/#!forum/mrgsolve)) would be greatly appreciated.
+
 
 ## Spaces in project directory path
   * __Issue__: compiling a model will not work if there are spaces in the path to the model specification file
