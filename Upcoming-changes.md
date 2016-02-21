@@ -5,7 +5,7 @@
 # Since 0.5.001
 
 ## Bugs Fixed
-* Fixed paths for project (`project`) and shared object (`soloc`) so that "short" paths are used when compiling the model on Windows #4 platforms (info [here](https://github.com/metrumresearchgroup/mrgsolve/issues/4) and [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues#spaces-in-project-directory-path))
+* Fixed paths for project (`project`) and shared object (`soloc`) so that "short" paths are used when compiling the model on Windows  platforms (info [here](https://github.com/metrumresearchgroup/mrgsolve/issues/4) and [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues#spaces-in-project-directory-path))
 * Fixed a bug where bioavailability fraction was not accounted for when setting infusion duration in `$MAIN` with `rate=-2` (see [here](https://github.com/metrumresearchgroup/mrgsolve/issues/3))
 * `mrgsolve_example` prints a message telling the user to use `mrgmod` to read and compile the model.  The user should use `mread`.  The message has been updated. (info [here](https://github.com/metrumresearchgroup/mrgsolve/issues/5))
 
