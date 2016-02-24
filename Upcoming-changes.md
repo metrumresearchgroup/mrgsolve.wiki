@@ -15,7 +15,7 @@
 * Added generics for various `dplyr_` functions so that `mrgsims` objects can be piped to `mutate`, `group_by`, `filter`, `summarise`, `do`, `select`, and `summarise.each` (it's a dot not an underscore).  So: `mod %>% mrgsim %>% mutate(group=1)`
 * You can now set initial conditions though `idata`; for compartment `CMT`, include a column in `idata` called `CMT_0`
 * Modified update policy for `$OMEGA` and `$SIGMA`: if all incoming matrices are unnamed and the signature matches the model object, the update will happen
-* Added `mcRNG` function as alias to `base:::RNGkind("L'Ecuyer-CMRG")`
+* Added `mcRNG` function as alias to `base::RNGkind("L'Ecuyer-CMRG")`
 
 ## Under the hood
 * Changed dosing lag time mechanism so that lag times are calculated as the simulation progresses and dose times in the simulated output are as in the input data
