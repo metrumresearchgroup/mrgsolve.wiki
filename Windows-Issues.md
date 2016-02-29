@@ -48,12 +48,12 @@ Modify your path; put the new directory first
 
     Sys.getenv("PATH")
 
- "/Users/kyleb/script:/Users/kyleb/script:/Users/kyleb/script:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/usr/local/MacGPG2/bin:/Library/TeX/texbin:/usr/texbin"
+    "/Users/kyleb/script:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/usr/local/MacGPG2/bin
 
 Test again
 
     system("which dup")
-    [1]
+    ## [1]
 
 If you have a home directory defined you can set the environment in a
 file called `.Renviron`
