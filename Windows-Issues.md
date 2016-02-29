@@ -42,7 +42,7 @@ This is not in my path
 
     system("which dup")
 
-Modify your path; put the new directory first.  __NOTE__ this update is illustrated on MAC OSX.  Update your path in a way that is specific for your system (for example: `"C:\\Program Files\\R\\R-3.2.3\\bin\\x64;c:\\Rtools\\bin;c:\\Rtools\\gcc-4.6.3\\bin`)
+Modify your path; put the new directory first.  __NOTE__ this update is illustrated on MAC OSX.  Update your path in a way that is specific for your system (for example: `"C:\\Program Files\\R\\R-3.2.3\\bin\\x64;c:\\Rtools\\bin;c:\\Rtools\\gcc-4.6.3\\bin` on Windows)
 
     Sys.setenv(PATH = paste0(normalizePath("~/script"), ":", PATH))
 
