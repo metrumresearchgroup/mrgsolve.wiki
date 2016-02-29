@@ -28,3 +28,40 @@ You might see a compilation error message like this:
     Warning message:
     running command 'R CMD SHLIB C:/Users/Kyle Baron/Documents/mrgsolve/pkpdExample.cpp.cpp -o C:/Users/Kyle     
     Baron/Documents/mrgsolve/pkpdExample.dll' had status 1 
+
+
+
+# Set a path for your `R` session
+You might try this to get Rtools directories into your path if you lack administrative access to your computer.  Another (better?) alternative is to use the `installr` package (https://cran.r-project.org/web/packages/installr/) [as suggested on the discussion group](https://groups.google.com/a/metrumrg.com/d/msg/mrgsolve/8VOn61MiI1M/hXDCWcIGEQAJ).
+
+Get your path
+
+    PATH <- Sys.getenv("PATH")
+
+This is not in my path
+
+    system("which dup")
+
+Modify your path; put the new directory first
+
+    Sys.setenv(PATH = paste0(normalizePath("~/script"), ":", PATH))
+
+    Sys.getenv("PATH")
+
+    ## [1] "/Users/kyleb/script:/Users/kyleb/script:/Users/kyleb/script:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/usr/local/MacGPG2/bin:/Library/TeX/texbin:/usr/texbin"
+
+Test again
+
+    system("which dup")
+
+If you have a home directory defined you can set the environment in a
+file called `.Renviron`
+
+See ?Startup
+
+    ## Example .Renviron on Windows
+    R_LIBS="C:/R/library"
+    MY_TCLTK="c:/Program Files/Tcl/bin"
+
+Just set `PATH` in `.Renviron`; those directories will get put at the
+beginning of your path Also, see: `?readRenviron`
