@@ -18,10 +18,12 @@
 * Modified update policy for `$OMEGA` and `$SIGMA`: if all incoming matrices are unnamed and the signature matches the model object, the update will happen
 * Added `mcRNG` function as alias to `base::RNGkind("L'Ecuyer-CMRG")`
 
+## Important changes
+* Changes to `recsort`: 1 and 2 will put explicit doses after observations at the same time, 3 and 4 will put explicit doses before observations at the same time.  2 and 4 will put doses scheduled through `addl` after observations at the same time; 1 and 3 put doses scheduled through `addl` before observations at the same tile.
+
 ## Under the hood
 * Changed dosing lag time mechanism so that lag times are calculated as the simulation progresses and dose times in the simulated output are as in the input data
 * Model shared objects are given random names every time the model is compiled and loaded
-* Added `recsort` 4 and changed default to 3 (see `mrgsim`)
 * Various fixes and expansions to documentation
 * Changed `R` dependency to `>= 3.1.2`
 * All `Ops` involving `mrgmod` objects are now deprecated
