@@ -53,7 +53,7 @@ Modify your path; put the new directory first
 Test again
 
     system("which dup")
-    ## [1]
+    ## [0]
 
 If you have a home directory defined you can set the environment in a
 file called `.Renviron`
