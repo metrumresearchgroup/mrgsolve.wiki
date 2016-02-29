@@ -65,4 +65,6 @@ See [?Startup](http://stat.ethz.ch/R-manual/R-devel/library/base/html/Startup.ht
     MY_TCLTK="c:/Program Files/Tcl/bin"
 
 Just set `PATH` in `.Renviron`; those directories will get put at the
-beginning of your path Also, see: [?readRenviron](http://stat.ethz.ch/R-manual/R-devel/library/base/html/readRenviron.html)
+beginning of your path.
+
+ Also, see: [?readRenviron](http://stat.ethz.ch/R-manual/R-devel/library/base/html/readRenviron.html)
