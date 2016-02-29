@@ -58,11 +58,11 @@ Test again
 If you have a home directory defined you can set the environment in a
 file called `.Renviron`
 
-See ?Startup
+See ?[Startup](http://stat.ethz.ch/R-manual/R-devel/library/base/html/Startup.html)
 
     ## Example .Renviron on Windows
     R_LIBS="C:/R/library"
     MY_TCLTK="c:/Program Files/Tcl/bin"
 
 Just set `PATH` in `.Renviron`; those directories will get put at the
-beginning of your path Also, see: `?readRenviron`
+beginning of your path Also, see: `?[readRenviron](http://stat.ethz.ch/R-manual/R-devel/library/base/html/readRenviron.html)`
