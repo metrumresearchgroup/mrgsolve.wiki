@@ -1,7 +1,9 @@
 __Please see the latest release__: [v0.5.11](https://github.com/metrumresearchgroup/mrgsolve/releases/tag/v0.5.11)
 
 # Since 0.5.11
+## Bugs fixed
 * Added missing example model specification files (popExample, viralExample, others)
+
 
 # Since 0.5.001
 
