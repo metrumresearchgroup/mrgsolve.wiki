@@ -1,4 +1,4 @@
-# <center><h2>Installation guide: `mrgsolve_0.5.11`</h2></center><HR>
+# <center><h2>Installation guide: `mrgsolve_0.5.11`</h2></center>
   
   
 
