@@ -11,8 +11,6 @@ output:
 
 ---
 
-<hr>
-
 # Dependencies
 
 ## Installing packages in `R`
