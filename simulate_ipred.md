@@ -226,7 +226,7 @@ $CMT GUT CENT
 $ADVAN2
 
 $MAIN
-pred_CL = TVCL*pow(WT/70,0.75)*exp(ETA1 + ETA(2));
+pred_CL = TVCL*pow(WT/70,0.75)*exp(ETA1 + ETA(1));
 pred_VC = TVVC*pow(WT/70,1);
 pred_KA = TVKA*exp(ETA2 + ETA(2));
 
@@ -327,5 +327,5 @@ plot(out5)
 ---
 title: "simulate_ipred.R"
 author: "kyleb"
-date: "Thu Mar  3 15:22:06 2016"
+date: "Thu Mar  3 15:30:13 2016"
 ---
