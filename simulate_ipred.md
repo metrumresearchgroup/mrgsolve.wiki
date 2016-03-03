@@ -1,5 +1,5 @@
-# Simulate `ipred`
-Metrum Research Group, LLC  
+# 
+  
   
 
 
@@ -327,5 +327,5 @@ plot(out5)
 ---
 title: "simulate_ipred.R"
 author: "kyleb"
-date: "Thu Mar  3 15:17:32 2016"
+date: "Thu Mar  3 15:22:06 2016"
 ---
