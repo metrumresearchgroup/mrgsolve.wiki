@@ -1,7 +1,7 @@
 ##' ---
-##' author: "Metrum Research Group, LLC"
+##' author: ""
 ##' date: ""
-##' title: "Simulate `ipred`"
+##' title: ""
 ##' output: 
 ##'   html_document:
 ##'     toc: yes
@@ -115,7 +115,7 @@ $CMT GUT CENT
 $ADVAN2
 
 $MAIN
-pred_CL = TVCL*pow(WT/70,0.75)*exp(ETA1 + ETA(2));
+pred_CL = TVCL*pow(WT/70,0.75)*exp(ETA1 + ETA(1));
 pred_VC = TVVC*pow(WT/70,1);
 pred_KA = TVKA*exp(ETA2 + ETA(2));
 
