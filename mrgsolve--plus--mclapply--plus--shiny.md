@@ -5,7 +5,7 @@ It is important to:
 * Set the RNGkind at least in side the server and (to be safe) inside the reactive expression
 * Set the RNGkind on the worker as well
 
-See http://www.rdocumentation.org/packages/parallel/functions/mcparallel
+See http://stat.ethz.ch/R-manual/R-devel/library/parallel/html/mcparallel.html
 
 
 ````r
