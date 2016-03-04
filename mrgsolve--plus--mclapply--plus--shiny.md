@@ -1,3 +1,5 @@
+This is a very simple, toy app that we used to check on random number generation when using `mrgsolve` and `mclapply` inside of a `shiny` app.
+
 ````r
   
   library(shiny)
