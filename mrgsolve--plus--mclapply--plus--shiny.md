@@ -1,5 +1,13 @@
 This is a very simple, toy app that we used to check on random number generation when using `mrgsolve` and `mclapply` inside of a `shiny` app.
 
+It is important to:
+* Use the `L'Ecuyer-CMRG` random number generator; use it by calling `RNGkind("L'Ecuyer-CMRG")`
+* Set the RNGkind at least in side the server and (to be safe) inside the reactive expression
+* Set the RNGkind on the worker as well
+
+See http://www.rdocumentation.org/packages/parallel/functions/mcparallel
+
+
 ````r
   
   library(shiny)
