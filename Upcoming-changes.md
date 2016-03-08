@@ -4,7 +4,7 @@ __Please see the latest release__: [v0.5.11](https://github.com/metrumresearchgr
 ## Bugs fixed
 * Added missing example model specification files (popExample, viralExample, others)
 * Added `mindt` argument to `mrgsim`.  When the problem includes an infusion, the calculated end of the infusion 
-may come too close to another record.  Usually the solver will fail with the message "DLSODA- TOUT(=R1) too close to T(=R2) to start integration.".  To fix this, set `mindt` to be greater than zero but small ... maybe 1E-12.  When `mindt` is greater than zero and `tto - tfrom` (the times of two adjacent records) is less than `mindt`, `mrgsolve` will set `tto` equal to `tfrom`.
+may come too close to another record.  Usually the solver will fail with the message "DLSODA- TOUT(=R1) too close to T(=R2) to start integration.".  To fix this, set `mindt` to be greater than zero but small ... maybe 1E-12.  When `mindt` is greater than zero and `tto - tfrom` (the times of two adjacent records) is less than `mindt`, `mrgsolve` will set `tto` equal to `tfrom` [issue 9](https://github.com/metrumresearchgroup/mrgsolve/issues/9).
 
 # Since 0.5.001
 
