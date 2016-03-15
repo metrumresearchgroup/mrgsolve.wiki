@@ -1,5 +1,5 @@
 # `mrgsolve` Gallery
-* [Time-varying absorption rate constant (KA)](http://metrumresearchgroup.github.io/mrgsolve/time-varying-ka.html)
+* [Time-varying absorption rate constant (KA)](time-varying-ka)
 * A look at [setting initial conditions](http://metrumresearchgroup.github.io/mrgsolve/init.html)
 * [PK model with analytical solution](analytical)
 * [A simple app utilizing `mrgsolve`, `mclapply`, and `shiny`](mrgsolve--plus--mclapply--plus--shiny)
