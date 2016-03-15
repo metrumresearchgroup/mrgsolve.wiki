@@ -145,14 +145,15 @@ Get the prediction
 ==================
 
 ``` r
-PRED <- pred(fit$par, pred=TRUE) 
-df$PRED <- PRED$CP
+df$PRED <- pred(fit$par, pred=TRUE)$CP 
+df$INIT <- pred(theta,pred=TRUE)$CP
 ```
 
 Plot
 
 ``` r
 ggplot(data=df) +
+  geom_line(aes(time,INIT), col="darkgreen", lty=2,lwd=2) + 
   geom_line(aes(time,PRED),col="firebrick", lwd=1) +
   geom_point(aes(time,conc)) 
 ```
