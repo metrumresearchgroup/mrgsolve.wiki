@@ -82,7 +82,7 @@ Initial estimates, on log scale
 ===============================
 
 ``` r
-theta <- log(c(CL=0.1, VC=1,KA=1,sigma2=1))
+theta <- log(c(CL=0.1, VC=1,KA=0.3,sigma2=1))
 ```
 
 ``` r
@@ -90,7 +90,7 @@ theta
 ```
 
     .        CL        VC        KA    sigma2 
-    . -2.302585  0.000000  0.000000  0.000000
+    . -2.302585  0.000000 -1.203973  0.000000
 
 Optimize
 ========
@@ -103,14 +103,14 @@ fit
 
     . $par
     .         CL         VC         KA     sigma2 
-    . -3.1653723 -0.7787774  0.7880707 -5.8787483 
+    . -3.1653626 -0.7787681  0.7880973 -5.8790758 
     . 
     . $value
     . [1] -15.20512
     . 
     . $counts
     . function gradient 
-    .      439       NA 
+    .      371       NA 
     . 
     . $convergence
     . [1] 0
@@ -124,7 +124,7 @@ OFV for initials and final
 pred(theta)
 ```
 
-    . [1] 13.98292
+    . [1] 19.98175
 
 ``` r
 pred(fit$par)
@@ -138,8 +138,8 @@ Final estimates
 exp(fit$par)
 ```
 
-    .          CL          VC          KA      sigma2 
-    . 0.042198428 0.458966801 2.199149457 0.002798286
+    .         CL         VC         KA     sigma2 
+    . 0.04219884 0.45897105 2.19920796 0.00279737
 
 Get the prediction
 ==================
