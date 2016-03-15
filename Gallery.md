@@ -4,5 +4,6 @@
 * [PK model with analytical solution](http://metrumresearchgroup.github.io/mrgsolve/analytical.html)
 * [A simple app utilizing `mrgsolve`, `mclapply`, and `shiny`](mrgsolve--plus--mclapply--plus--shiny)
 * [A couple of ways to simulate `IPRED` with `mrgsolve`](simulate_ipred)
+* [Simple maximum likelihood estimation](simplefit)
 * [MAP Bayes estimation with mrgsolve](map_bayes)
 * More gallery models on [metrumrg website](http://metrumresearchgroup.github.io/mrgsolve/gallery.html)
