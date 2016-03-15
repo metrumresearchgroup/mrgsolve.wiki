@@ -146,7 +146,7 @@ Get the prediction
 
 ``` r
 df$PRED <- pred(fit$par, pred=TRUE)$CP 
-df$INIT <- pred(theta,pred=TRUE)$CP
+df$INIT <- pred(theta,   pred=TRUE)$CP
 ```
 
 Plot
@@ -155,7 +155,7 @@ Plot
 ggplot(data=df) +
   geom_line(aes(time,INIT), col="darkgreen", lty=2,lwd=1) + 
   geom_line(aes(time,PRED), col="firebrick", lwd=1) +
-  geom_point(aes(time,conc)) 
+  geom_point(aes(time,conc)) + ylab("Concentration") 
 ```
 
 ![](simplefit_files/figure-markdown_github/unnamed-chunk-12-1.png)<!-- -->
