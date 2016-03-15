@@ -1,9 +1,4 @@
-# 
-  
-  
-
-
-```r
+``` r
 library(ggplot2)
 library(mrgsolve)
 library(minqa)
@@ -11,24 +6,19 @@ library(dplyr)
 library(magrittr)
 ```
 
+About
+=====
 
-# About
+This tutorial illustrates how to do MAP Bayes estimation with `mrgsolve`.
+The setup was adapted from an existing project, where only a single individual was considered. With some additional `R` coding, it could be expanded to consider multiple individuals in a single run.
 
-This tutorial illustrates how to do MAP Bayes estimation with `mrgsolve`.  
-The setup was adapted from an existing project, where only a single
-individual was considered.  With some additional `R` coding, it could be expanded 
-to consider multiple individuals in a single run.
+One compartment model, keep it simple for now
+=============================================
 
+-   `ETA1` and `ETA2` are in `$PARAM`; will use this to optimize
+-   `ETA(1)` and `ETA(2)` and `EPS(1)` are zero until we provide the `$OMEGA` and `$SIGMA` matrices
 
-# One compartment model, keep it simple for now
-
-* `ETA1` and `ETA2` are in `$PARAM`; will use this to optimize
-* `ETA(1)` and `ETA(2)` and `EPS(1)` are zero until we provide the `$OMEGA` and `$SIGMA` matrices
-
-
-
-
-```r
+``` r
 code <- '
 $SET request=""
 
@@ -52,21 +42,19 @@ table(ETA2) = ETA(2);
 '
 ```
 
-```r
+``` r
 mod <- mread("map", tempdir(), code)
 ```
 
-# First, simulate some data
-`$OMEGA` and `$SIGMA`; 
+First, simulate some data
+=========================
 
-* The result may look better or worse depending 
-on what we choose here
-* These will be used to both simulate and fit the data
- 
+`$OMEGA` and `$SIGMA`;
 
+-   The result may look better or worse depending on what we choose here
+-   These will be used to both simulate and fit the data
 
-
-```r
+``` r
 omega <- cmat(0.23,-0.78, 0.62)
 omega.inv <- solve(omega)
 sigma <- matrix(0.0032)
@@ -74,22 +62,19 @@ sigma <- matrix(0.0032)
 
 Just a single dose to `CENT`
 
-
-```r
+``` r
 dose <- ev(amt=750,cmt=2)
 ```
 
 Take these times
 
-
-```r
+``` r
 sampl <- c(0.5,12,24)
 ```
 
-Simulate 
+Simulate
 
-
-```r
+``` r
 set.seed(1012) 
 sim <- 
   mod %>%
@@ -100,84 +85,71 @@ sim <-
   mrgsim(end=-1, add=sampl)
 ```
 
-```r
+``` r
 sim
 ```
 
-```
-. Model:  map.cpp 
-. Date:   Fri Mar 11 12:09:46 2016 
-. Dim:    4 x 8 
-. Time:   0 to 24 
-. ID:     1 
-.      ID time evid amt cmt     DV   ETA1    ETA2
-. [1,]  1  0.0    1 750   2 41.067 0.5196 -0.2728
-. [2,]  1  0.5    0   0   0 42.749 0.5196 -0.2728
-. [3,]  1 12.0    0   0   0  6.932 0.5196 -0.2728
-. [4,]  1 24.0    0   0   0  1.375 0.5196 -0.2728
-. [showing 4 significant digits]
-```
+    . Model:  map.cpp 
+    . Date:   Tue Mar 15 14:34:26 2016 
+    . Dim:    4 x 8 
+    . Time:   0 to 24 
+    . ID:     1 
+    .      ID time evid amt cmt     DV   ETA1    ETA2
+    . [1,]  1  0.0    1 750   2 41.067 0.5196 -0.2728
+    . [2,]  1  0.5    0   0   0 42.749 0.5196 -0.2728
+    . [3,]  1 12.0    0   0   0  6.932 0.5196 -0.2728
+    . [4,]  1 24.0    0   0   0  1.375 0.5196 -0.2728
+    . [showing 4 significant digits]
 
+Create input for optimization
+=============================
 
-# Create input for optimization
-
-
-
-```r
+``` r
 sim %<>% as.data.frame
 ```
 
 Observed data
 
-
-```r
+``` r
 y <- sim %>% filter(evid==0) %>% select(DV) %>% unlist %>% unname
 ```
 
 Create a data set to use in the optimization
 
-
-```r
+``` r
 data <- sim %>% select(-ETA1, -ETA2)
 data
 ```
 
-```
-.   ID time evid amt cmt        DV
-. 1  1  0.0    1 750   2 41.067037
-. 2  1  0.5    0   0   0 42.749445
-. 3  1 12.0    0   0   0  6.932391
-. 4  1 24.0    0   0   0  1.374557
-```
+    .   ID time evid amt cmt        DV
+    . 1  1  0.0    1 750   2 41.067037
+    . 2  1  0.5    0   0   0 42.749445
+    . 3  1 12.0    0   0   0  6.932391
+    . 4  1 24.0    0   0   0  1.374557
 
-```r
+``` r
 y
 ```
 
-```
-. [1] 42.749445  6.932391  1.374557
-```
+    . [1] 42.749445  6.932391  1.374557
 
-# Optimize
+Optimize
+========
 
-This function takes in a set of proposed $\eta$s and returns
-the value of the EBE objective function
+This function takes in a set of proposed \(\eta\)s and returns the value of the EBE objective function
 
-* When we do the estimation, the fixed effects and random effect
-variances are fixed.  
-* The estimates are the $\eta$ for clearance and volume
+-   When we do the estimation, the fixed effects and random effect variances are fixed.
+-   The estimates are the \(\eta\) for clearance and volume
 
-Arguments: 
+Arguments:
 
-* `eta` the current values from the optimizer
-* `y` the observed data
-* `d` the data set that generated `y`
-* `m` the model object
-* `pred` if `TRUE`, just return predicted values
+-   `eta` the current values from the optimizer
+-   `y` the observed data
+-   `d` the data set that generated `y`
+-   `m` the model object
+-   `pred` if `TRUE`, just return predicted values
 
-
-
-```r
+``` r
 mapbayes <- function(eta,y,d,m,pred=FALSE) {
     
   sig2 <- as.numeric(sigma)
@@ -199,84 +171,65 @@ mapbayes <- function(eta,y,d,m,pred=FALSE) {
 
 Initial estimate
 
-
-```r
+``` r
 init <- c(ETA1=-0.3, ETA2=0.2)
 ```
 
 Fit the data
 
-* `newuoa` is from the `minqa` package
-* Other optimizers (via `optim`) could probably also be used
+-   `newuoa` is from the `minqa` package
+-   Other optimizers (via `optim`) could probably also be used
 
-
-
-```r
+``` r
 fit <- newuoa(init,mapbayes,y=y,m=mod,d=data)
 ```
 
 Estimates
 
-
-```r
+``` r
 fit$par
 ```
 
-```
-. [1]  0.4995400 -0.3274858
-```
+    . [1]  0.4995400 -0.3274858
 
 Real
 
-
-```r
+``` r
 slice(sim,1) %>% select(ETA1, ETA2)
 ```
 
-```
-.       ETA1       ETA2
-. 1 0.519569 -0.2727675
-```
+    .       ETA1       ETA2
+    . 1 0.519569 -0.2727675
 
-# Look at the result
+Look at the result
+==================
 
 A data set and model to get predictions
 
-
-```r
+``` r
 pdata <- data %>% filter(evid==1)
 pmod <- mod %>% update(end=24, delta=0.1) 
 ```
 
 Predicted line based on final estimates
 
-
-```r
+``` r
 pred <- mapbayes(fit$par,y,pdata,pmod,pred=TRUE) %>% filter(time > 0)
 ```
 
 Predicted line based on initial estimates
 
-
-```r
+``` r
 initial <- mapbayes(init,y,pdata,pmod,pred=TRUE) %>% filter(time > 0)
 ```
 
 Plot
 
-
-```r
+``` r
 ggplot() + 
   geom_line(data=pred, aes(time,DV),col="firebrick", lwd=1) + 
   geom_line(data=initial,aes(time,DV), lty=2, col="darkgreen", lwd=1) + 
   geom_point(data=data %>% filter(evid==0), aes(time,DV), col="darkslateblue",size=3)
 ```
 
-![](map_bayes_files/figure-html/unnamed-chunk-21-1.png)
-
-
----
-title: "map_bayes.R"
-author: "kyleb"
-date: "Fri Mar 11 12:09:45 2016"
----
+![](map_bayes_files/figure-markdown_github/unnamed-chunk-21-1.png)<!-- -->
