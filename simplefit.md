@@ -154,7 +154,7 @@ Plot
 ``` r
 ggplot(data=df) +
   geom_line(aes(time,INIT), col="darkgreen", lty=2,lwd=1) + 
-  geom_line(aes(time,PRED),col="firebrick", lwd=1) +
+  geom_line(aes(time,PRED), col="firebrick", lwd=1) +
   geom_point(aes(time,conc)) 
 ```
 
