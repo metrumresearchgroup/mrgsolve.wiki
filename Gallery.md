@@ -1,6 +1,6 @@
 # `mrgsolve` Gallery
 * [Time-varying absorption rate constant (KA)](time-varying-ka)
-* A look at [setting initial conditions](http://metrumresearchgroup.github.io/mrgsolve/init.html)
+* A look at [setting initial conditions](init)
 * [PK model with analytical solution](analytical)
 * [A simple app utilizing `mrgsolve`, `mclapply`, and `shiny`](mrgsolve--plus--mclapply--plus--shiny)
 * [A couple of ways to simulate `IPRED` with `mrgsolve`](simulate_ipred)
