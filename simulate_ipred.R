@@ -3,10 +3,8 @@
 ##' date: ""
 ##' title: ""
 ##' output: 
-##'   html_document:
-##'     toc: yes
-##'     theme: united
-##'     keep_md: TRUE
+##'   md_document:
+##'     variant: markdown_github
 ##' 
 ##' ---
 
