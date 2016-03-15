@@ -140,7 +140,7 @@ mod %>% init(RESP=1E9) %>% mrgsim
 ```
 
     . Model:  init2.cpp 
-    . Date:   Tue Mar 15 17:19:32 2016 
+    . Date:   Tue Mar 15 17:27:49 2016 
     . Dim:    25 x 3 
     . Time:   0 to 24 
     . ID:     1 

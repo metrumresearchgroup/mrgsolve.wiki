@@ -90,7 +90,7 @@ sim
 ```
 
     . Model:  map.cpp 
-    . Date:   Tue Mar 15 14:34:26 2016 
+    . Date:   Tue Mar 15 17:27:02 2016 
     . Dim:    4 x 8 
     . Time:   0 to 24 
     . ID:     1 
