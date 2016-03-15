@@ -3,8 +3,12 @@ __Please see the latest release__: [v0.5.11](https://github.com/metrumresearchgr
 # Since 0.5.11
 ## Bugs fixed
 * Added missing example model specification files (popExample, viralExample, others)
-* Added `mindt` argument to `mrgsim`.  When the problem includes an infusion, the calculated end of the infusion 
+* Added `mindt` attribute to `mrgmod` objects with default value of `.Machine$double.eps*10`. When the problem includes an infusion, the calculated end of the infusion 
 may come too close to another record.  Usually the solver will fail with the message "DLSODA- TOUT(=R1) too close to T(=R2) to start integration.".  To fix this, set `mindt` to be greater than zero but small ... maybe 1E-12.  When `mindt` is greater than zero and `tto - tfrom` (the times of two adjacent records) is less than `mindt`, `mrgsolve` will set `tto` equal to `tfrom` [issue 9](https://github.com/metrumresearchgroup/mrgsolve/issues/9).
+
+# New features
+* New aliases available for setting bioavailability, lag time and infusion duration and rate.  For a compartment called `DEPOT` use: `F_DEPOT` (bioavailability), `ALAG_DEPOT` (dosing lag time), `D_DEPOT` (infusion duration), and / or `R_DEPOT` (infusion rate).  
+* Added *slightly* more informative messages when `DLSODA` fails, including clear identification if the value of `istate`, which is 2 when the solver succeeds and negative when the solver fails. 
 
 # Since 0.5.001
 
