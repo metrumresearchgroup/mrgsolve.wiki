@@ -42,7 +42,7 @@ $TABLE table(CP) = CENT/pred_VC;
 '
 
 
-#+
+#+ message=FALSE
 mod <- mread("no_re", tempdir(), code)
 
 

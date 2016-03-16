@@ -39,14 +39,6 @@ $TABLE table(CP) = CENT/pred_VC;
 mod <- mread("no_re", tempdir(), code)
 ```
 
-    . Using ADVAN2
-
-    . Compiling no_re.cpp.cpp ...
-
-    . done.
-
-    . Loading: no_re12abe728f88fb.so
-
 Simulate with random effects
 ============================
 
