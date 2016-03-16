@@ -20,9 +20,13 @@ opts_chunk$set(comment='.')
 ##' 
 code <- '
 $SET end=72, delta=0.1, request=""
+
 $PARAM TVCL=1, TVVC=30,TVKA=1.2
+
 $CMT GUT CENT
+
 $ADVAN2
+
 $MAIN
 pred_CL = TVCL*exp(ETA(1));
 pred_VC = TVVC*exp(ETA(2));
@@ -30,11 +34,11 @@ pred_KA = TVKA*exp(ETA(3));
 
 $OMEGA cor=TRUE
 0.2 0.72 0.3
+
 $OMEGA
 0.5
 
-$TABLE
-table(CP) = CENT/pred_VC;
+$TABLE table(CP) = CENT/pred_VC;
 '
 
 
