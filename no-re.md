@@ -2,6 +2,11 @@
 library(mrgsolve)
 ```
 
+About
+=====
+
+This vignette shows how to take a model with `$OMEGA` and / or `$SIGMA` blocks and simulate without the random effects. This is completely done in `R` with no need to alter or re-compile the model.
+
 A model with $OMEGA
 ===================
 
@@ -36,7 +41,7 @@ mod <- mread("no_re", tempdir(), code)
 
     . done.
 
-    . Loading: no_re129bc546be9cd.so
+    . Loading: no_re12a8152b8bcdc.so
 
 Simulate with random effects
 ============================

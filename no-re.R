@@ -10,6 +10,10 @@ library(mrgsolve)
 library(knitr)
 opts_chunk$set(comment='.')
 
+##' # About
+##' This vignette shows how to take a model with `$OMEGA` and / or `$SIGMA` blocks and simulate
+##' without the random effects.  This is completely done in `R` with no need to alter or re-compile the model.
+##' 
 
 
 ##' # A model with $OMEGA
