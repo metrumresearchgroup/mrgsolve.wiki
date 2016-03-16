@@ -2,6 +2,4 @@
 **RESEARCH**
 **GROUP**
 
-[www.metrumrg.com](www.metrumrg.com)
-
-
+[www.metrumrg.com](http://www.metrumrg.com)
