@@ -6,7 +6,7 @@
 ##'     variant: markdown_github
 ##' ---
 library(mrgsolve)
-#+ echo=FALSE
+#+ echo=FALSE, message=FALSE
 library(dplyr)
 library(knitr)
 opts_chunk$set(comment='.')
