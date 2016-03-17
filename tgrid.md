@@ -47,13 +47,25 @@ Use the `c` operator to combine simpler designs into more complicated designs.
 day1 <- c(peak1,sparse1)
 ```
 
+Check this by calling `stime`
+
+``` r
+stime(day1)
+```
+
+    .  [1]  0.0  1.0  1.1  1.2  1.3  1.4  1.5  1.6  1.7  1.8  1.9  2.0  2.1  2.2
+    . [15]  2.3  2.4  2.5  2.6  2.7  2.8  2.9  3.0  3.1  3.2  3.3  3.4  3.5  3.6
+    . [29]  3.7  3.8  3.9  4.0  8.0 12.0 16.0 20.0 24.0
+
+Pass this object in to `mrgsim` as `tgrid`. It will override the default `start/end/delta/add` sequence.
+
 ``` r
 mod %>% 
   mrgsim(tgrid=day1) %>%
   plot(type='b')
 ```
 
-![](tgrid_files/figure-markdown_github/unnamed-chunk-7-1.png)<!-- -->
+![](tgrid_files/figure-markdown_github/unnamed-chunk-8-1.png)<!-- -->
 
 Now, look at both day 1 and day 10
 
@@ -69,7 +81,7 @@ mod %>%
   plot(type='b')
 ```
 
-![](tgrid_files/figure-markdown_github/unnamed-chunk-9-1.png)<!-- -->
+![](tgrid_files/figure-markdown_github/unnamed-chunk-10-1.png)<!-- -->
 
 Pick up day 5 as well
 
@@ -83,7 +95,7 @@ mod %>%
   plot(type='b')
 ```
 
-![](tgrid_files/figure-markdown_github/unnamed-chunk-11-1.png)<!-- -->
+![](tgrid_files/figure-markdown_github/unnamed-chunk-12-1.png)<!-- -->
 
 Assign different designs to different individuals
 =================================================
@@ -123,4 +135,4 @@ mod %>%
   plot(CP~time|factor(GRP), scales="free")
 ```
 
-![](tgrid_files/figure-markdown_github/unnamed-chunk-15-1.png)<!-- -->
+![](tgrid_files/figure-markdown_github/unnamed-chunk-16-1.png)<!-- -->

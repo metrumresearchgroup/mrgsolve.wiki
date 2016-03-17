@@ -43,6 +43,10 @@ sparse1 <- tgrid(0,24,4)
 ##' 
 day1 <- c(peak1,sparse1)
 
+##' Check this by calling `stime`
+stime(day1)
+
+##' Pass this object in to `mrgsim` as `tgrid`.  It will override the default `start/end/delta/add` sequence.
 #+
 mod %>% 
   mrgsim(tgrid=day1) %>%
