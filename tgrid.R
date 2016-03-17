@@ -7,6 +7,7 @@
 ##' ---
 library(mrgsolve)
 #+ echo=FALSE
+library(dplyr)
 library(knitr)
 opts_chunk$set(comment='.')
 
@@ -83,7 +84,7 @@ mod %>%
 
 idata <- expand.idata(ID=1:10, GRP=1:3)
 #+
-head(idata)
+idata %>% count(GRP)
 
 ##' 
 ##' We have 3 groups so we need to provide 3 designs
@@ -92,7 +93,7 @@ head(idata)
 des1 <- tgrid(0,24,0.1)
 des2 <- des
 des3 <- c(day1, day1+10*24)
-
+#+
 set.seed(2223)
 #+ fig.height=8
 mod %>%
@@ -102,4 +103,5 @@ mod %>%
   mrgsim(descol="GRP", deslist=list(des1,des2,des3)) %>%
   plot(CP~time|factor(GRP), scales="free", layout=c(1,3))
 
-
+#+
+sessionInfo()
