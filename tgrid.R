@@ -93,13 +93,13 @@ des1 <- tgrid(0,24,0.1)
 des2 <- des
 des3 <- c(day1, day1+10*24)
 
-#+
+#+ fig.height=8
 mod %>%
   idata_set(idata) %>%
   omat(dmat(0.1,0.1,0.1,0.1)) %>%
   carry.out(GRP) %>%
   mrgsim(descol="GRP", deslist=list(des1,des2,des3)) %>%
-  plot(CP~time|factor(GRP), scales="free")
+  plot(CP~time|factor(GRP), scales="free", layout=c(1,3))
 
 
 

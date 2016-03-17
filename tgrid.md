@@ -132,7 +132,7 @@ mod %>%
   omat(dmat(0.1,0.1,0.1,0.1)) %>%
   carry.out(GRP) %>%
   mrgsim(descol="GRP", deslist=list(des1,des2,des3)) %>%
-  plot(CP~time|factor(GRP), scales="free")
+  plot(CP~time|factor(GRP), scales="free", layout=c(1,3))
 ```
 
 ![](tgrid_files/figure-markdown_github/unnamed-chunk-16-1.png)<!-- -->
