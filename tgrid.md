@@ -124,6 +124,8 @@ We have 3 groups so we need to provide 3 designs
 des1 <- tgrid(0,24,0.1)
 des2 <- des
 des3 <- c(day1, day1+10*24)
+
+set.seed(2223)
 ```
 
 ``` r
