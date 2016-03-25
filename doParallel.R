@@ -20,7 +20,7 @@ opts_chunk$set(comment='.', fig.path="img/doParallel-")
 
 ##' I've been optimizing parameters for a large QSP model with a big data set (> 1000 patients) with lots of doses and other 
 ##' discontinuities (like hemodialysis sessions every 3 days for 6 months).  Simulating a single data set takes a 
-##' couple of minutes if we don't parallelize.  That's a problem when optimizing parameters and we have a 
+##' couple of minutes if we don't parallelize.  That's not super convenient when optimizing parameters and we have a 
 ##' lot of repeated simulation to do.  
 ##' When I run on our [Metworx](http://www.metworx.com) system with 32 core master node, I can
 ##' split the data set by `ID` and push each `ID` to a different worker. It speeds things up a lot and I can estimate 6
