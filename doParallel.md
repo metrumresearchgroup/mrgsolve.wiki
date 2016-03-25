@@ -56,6 +56,7 @@ head(exTheoph)
     . 6  1 79.6 4.02 3.82  8.58   0 0.00    0
 
 Create, register, and set up a cluster
+======================================
 
 ``` r
 cl <- makeCluster(4)
@@ -83,7 +84,11 @@ Set up workers You might have to explicitly load the model shared object
 
 ``` r
 clusterCall(cl, function() {
-  .libPaths("~/Rlibs/lib");library(mrgsolve); library(dplyr); library(magrittr); dyn.load(sofile)
+  .libPaths("~/Rlibs/lib")
+  library(mrgsolve)
+  library(dplyr)
+  library(magrittr)
+  dyn.load(sofile)
 })
 ```
 
@@ -144,7 +149,8 @@ head(out)
     . 6     1  3.82 0.15120641
 
 ``` r
-ggplot(out, aes(time,CP,group=ID)) + geom_line() + facet_wrap(~ID)
+ggplot(out, aes(time,CP,group=ID)) + 
+  geom_line() + facet_wrap(~ID)
 ```
 
 ![](doParallel_files/figure-markdown_github/unnamed-chunk-15-1.png)<!-- -->

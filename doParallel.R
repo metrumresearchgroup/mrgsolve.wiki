@@ -54,7 +54,7 @@ head(exTheoph)
 
 
 
-##' Create, register, and set up a cluster
+##' # Create, register, and set up a cluster
 ##' 
 cl <- makeCluster(4)
 #+
@@ -73,7 +73,11 @@ clusterExport(cl, s(tend,tdelta,sofile))
 ##' Set up workers
 ##' You might have to explicitly load the model shared object
 clusterCall(cl, function() {
-  .libPaths("~/Rlibs/lib");library(mrgsolve); library(dplyr); library(magrittr); dyn.load(sofile)
+  .libPaths("~/Rlibs/lib")
+  library(mrgsolve)
+  library(dplyr)
+  library(magrittr)
+  dyn.load(sofile)
 })
 
 ##' 
@@ -99,7 +103,8 @@ stopCluster(cl)
 head(out)
 
 ##'
-ggplot(out, aes(time,CP,group=ID)) + geom_line() + facet_wrap(~ID)
+ggplot(out, aes(time,CP,group=ID)) + 
+  geom_line() + facet_wrap(~ID)
 
 
 
