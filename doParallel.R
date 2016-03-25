@@ -4,11 +4,14 @@
 ##'     variant: markdown_github
 ##' ---
 library(mrgsolve)
-#+ echo=FALSE, message=FALSE
-library(dplyr)
-library(knitr)
 library(doParallel)
 library(ggplot2)
+library(dplyr)
+library(magrittr)
+#+ echo=FALSE, message=FALSE
+
+library(knitr)
+
 
 opts_chunk$set(comment='.', fig.path="img/doParallel-")
 

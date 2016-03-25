@@ -1,6 +1,40 @@
 ``` r
 library(mrgsolve)
+library(doParallel)
 ```
+
+    ## Loading required package: foreach
+
+    ## Loading required package: iterators
+
+    ## Loading required package: parallel
+
+``` r
+library(ggplot2)
+library(dplyr)
+```
+
+    ## 
+    ## Attaching package: 'dplyr'
+
+    ## The following objects are masked from 'package:stats':
+    ## 
+    ##     filter, lag
+
+    ## The following objects are masked from 'package:base':
+    ## 
+    ##     intersect, setdiff, setequal, union
+
+``` r
+library(magrittr)
+```
+
+    ## 
+    ## Attaching package: 'magrittr'
+
+    ## The following object is masked from 'package:mrgsolve':
+    ## 
+    ##     mod
 
 Parallel computation with `mrgsolve` and `doParallel`
 =====================================================
@@ -87,27 +121,27 @@ clusterCall(cl, function() {
 ```
 
     . [[1]]
-    . DLL name: doParallel103304b0e51c4
+    . DLL name: doParallel103c117df05c3
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpcTwT9k/doParallel103304b0e51c4.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpQZrQWG/doParallel103c117df05c3.so
     . Dynamic lookup: TRUE
     . 
     . [[2]]
-    . DLL name: doParallel103304b0e51c4
+    . DLL name: doParallel103c117df05c3
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpcTwT9k/doParallel103304b0e51c4.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpQZrQWG/doParallel103c117df05c3.so
     . Dynamic lookup: TRUE
     . 
     . [[3]]
-    . DLL name: doParallel103304b0e51c4
+    . DLL name: doParallel103c117df05c3
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpcTwT9k/doParallel103304b0e51c4.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpQZrQWG/doParallel103c117df05c3.so
     . Dynamic lookup: TRUE
     . 
     . [[4]]
-    . DLL name: doParallel103304b0e51c4
+    . DLL name: doParallel103c117df05c3
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpcTwT9k/doParallel103304b0e51c4.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpQZrQWG/doParallel103c117df05c3.so
     . Dynamic lookup: TRUE
 
 Run the model in parallel
@@ -169,14 +203,14 @@ sessionInfo()
     . [8] base     
     . 
     . other attached packages:
-    . [1] ggplot2_2.0.0        doParallel_1.0.10    iterators_1.0.8     
-    . [4] foreach_1.4.3        knitr_1.12.3         dplyr_0.4.3         
-    . [7] mrgsolve_0.5.11.9005
+    . [1] knitr_1.12.3         magrittr_1.5         dplyr_0.4.3         
+    . [4] ggplot2_2.0.0        doParallel_1.0.10    iterators_1.0.8     
+    . [7] foreach_1.4.3        mrgsolve_0.5.11.9005
     . 
     . loaded via a namespace (and not attached):
-    .  [1] Rcpp_0.12.3      magrittr_1.5     munsell_0.4.3    colorspace_1.2-6
-    .  [5] R6_2.1.2         plyr_1.8.3       stringr_1.0.0    tools_3.2.3     
-    .  [9] grid_3.2.3       gtable_0.1.2     DBI_0.3.1        htmltools_0.3   
-    . [13] yaml_2.1.13      lazyeval_0.1.10  assertthat_0.1   digest_0.6.9    
-    . [17] formatR_1.2.1    codetools_0.2-11 evaluate_0.8     rmarkdown_0.9.2 
-    . [21] labeling_0.3     stringi_1.0-1    compiler_3.2.3   scales_0.3.0
+    .  [1] Rcpp_0.12.3      munsell_0.4.3    colorspace_1.2-6 R6_2.1.2        
+    .  [5] plyr_1.8.3       stringr_1.0.0    tools_3.2.3      grid_3.2.3      
+    .  [9] gtable_0.1.2     DBI_0.3.1        htmltools_0.3    yaml_2.1.13     
+    . [13] lazyeval_0.1.10  assertthat_0.1   digest_0.6.9     formatR_1.2.1   
+    . [17] codetools_0.2-11 evaluate_0.8     rmarkdown_0.9.2  labeling_0.3    
+    . [21] stringi_1.0-1    compiler_3.2.3   scales_0.3.0
