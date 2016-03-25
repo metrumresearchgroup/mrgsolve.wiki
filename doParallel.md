@@ -1,40 +1,10 @@
 ``` r
 library(mrgsolve)
 library(doParallel)
-```
-
-    ## Loading required package: foreach
-
-    ## Loading required package: iterators
-
-    ## Loading required package: parallel
-
-``` r
 library(ggplot2)
 library(dplyr)
-```
-
-    ## 
-    ## Attaching package: 'dplyr'
-
-    ## The following objects are masked from 'package:stats':
-    ## 
-    ##     filter, lag
-
-    ## The following objects are masked from 'package:base':
-    ## 
-    ##     intersect, setdiff, setequal, union
-
-``` r
 library(magrittr)
 ```
-
-    ## 
-    ## Attaching package: 'magrittr'
-
-    ## The following object is masked from 'package:mrgsolve':
-    ## 
-    ##     mod
 
 Parallel computation with `mrgsolve` and `doParallel`
 =====================================================
@@ -121,27 +91,27 @@ clusterCall(cl, function() {
 ```
 
     . [[1]]
-    . DLL name: doParallel103c117df05c3
+    . DLL name: doParallel10436682c9eba
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpQZrQWG/doParallel103c117df05c3.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpWpiLRG/doParallel10436682c9eba.so
     . Dynamic lookup: TRUE
     . 
     . [[2]]
-    . DLL name: doParallel103c117df05c3
+    . DLL name: doParallel10436682c9eba
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpQZrQWG/doParallel103c117df05c3.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpWpiLRG/doParallel10436682c9eba.so
     . Dynamic lookup: TRUE
     . 
     . [[3]]
-    . DLL name: doParallel103c117df05c3
+    . DLL name: doParallel10436682c9eba
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpQZrQWG/doParallel103c117df05c3.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpWpiLRG/doParallel10436682c9eba.so
     . Dynamic lookup: TRUE
     . 
     . [[4]]
-    . DLL name: doParallel103c117df05c3
+    . DLL name: doParallel10436682c9eba
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpQZrQWG/doParallel103c117df05c3.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpWpiLRG/doParallel10436682c9eba.so
     . Dynamic lookup: TRUE
 
 Run the model in parallel
