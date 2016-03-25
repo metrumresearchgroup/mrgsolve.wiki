@@ -1,0 +1,172 @@
+``` r
+library(mrgsolve)
+```
+
+Parallel computation with `mrgsolve` and `doParallel`
+=====================================================
+
+I've been optimizing parameters for a large QSP model with a big data set (&gt; 1000 patients) with lots of doses and other discontinuities (like hemodialysis sessions every 3 days for 6 months). Simulating a single data set takes a couple of minutes if we don't parallelize. But when I run on our Metworx system with 32 core master node, I can split the data set by `ID` and push each `ID` to a different worker. It speeds things up a lot and I can estimate 6 parameters in 10 or 15 minutes.
+
+Usually, I have been using `mclapply` from the `parallel` package because it is so conveinent and it comes with `R`.
+`mclapply` will only work on Mac or UNIX like systems, not Windows systems. I also wondered about extra overhead asssociated with forking processes to do the simulation every time the optimizer had a new set of parameters to evaluate.
+
+This example shows how to do some simple parallelization with the `doParallel` package. After loading a demo model and data set, we will make and register a cluster. We will set up the workers and export some variables. Then run a simulation in parallel. Finally, we will stop the cluster and look at the results.
+
+Here is our model and our data set
+
+``` r
+mod <- mrgsolve:::house() %>% Req(CP)
+```
+
+PopPK/PD model with some covariates ... but the details aren't really critical for this example.
+
+``` r
+param(mod)
+```
+
+    . 
+    .  Model parameters (N=13):
+    .  name value . name  value
+    .  CL   1     | SEXCL 0.7  
+    .  F1   1     | SEXVC 0.85 
+    .  IC50 10    | VC    20   
+    .  KA   1.2   | WT    70   
+    .  KIN  100   | WTCL  0.75 
+    .  KOUT 2     | WTVC  1    
+    .  SEX  0     | .     .
+
+Data set
+
+``` r
+data(exTheoph)
+```
+
+``` r
+head(exTheoph)
+```
+
+    .   ID   WT Dose time  conc cmt  amt evid
+    . 1  1 79.6 4.02 0.00  0.00   1 4.02    1
+    . 2  1 79.6 4.02 0.25  2.84   0 0.00    0
+    . 3  1 79.6 4.02 0.57  6.57   0 0.00    0
+    . 4  1 79.6 4.02 1.12 10.50   0 0.00    0
+    . 5  1 79.6 4.02 2.02  9.66   0 0.00    0
+    . 6  1 79.6 4.02 3.82  8.58   0 0.00    0
+
+Create and register a cluster
+
+``` r
+cl <- makeCluster(4)
+```
+
+``` r
+registerDoParallel(cl)
+```
+
+Export variables
+
+``` r
+tend <- 240
+tdelta <- 0.1
+sofile <- sodll(mod)
+```
+
+You might need to export some variables to the workers
+
+``` r
+clusterExport(cl, s(tend,tdelta,sofile))
+```
+
+Set up workers You might have to explicitly load the model shared object
+
+``` r
+clusterCall(cl, function() {
+  .libPaths("~/Rlibs/lib");library(mrgsolve); library(dplyr); library(magrittr); dyn.load(sofile)
+})
+```
+
+    . [[1]]
+    . DLL name: mrgsolve
+    . Filename: /Users/kyleb/Rlibs/lib/mrgsolve/libs/mrgsolve.so
+    . Dynamic lookup: TRUE
+    . 
+    . [[2]]
+    . DLL name: mrgsolve
+    . Filename: /Users/kyleb/Rlibs/lib/mrgsolve/libs/mrgsolve.so
+    . Dynamic lookup: TRUE
+    . 
+    . [[3]]
+    . DLL name: mrgsolve
+    . Filename: /Users/kyleb/Rlibs/lib/mrgsolve/libs/mrgsolve.so
+    . Dynamic lookup: TRUE
+    . 
+    . [[4]]
+    . DLL name: mrgsolve
+    . Filename: /Users/kyleb/Rlibs/lib/mrgsolve/libs/mrgsolve.so
+    . Dynamic lookup: TRUE
+
+Run the model in parallel, with each `ID` going to a worker
+
+``` r
+out <- foreach(r=exTheoph %>% split(.$ID)) %dopar% {
+  mod %>%
+    data_set(r) %>%
+    mrgsim %>%
+    as.tbl
+} %>% bind_rows()
+```
+
+``` r
+head(out)
+```
+
+    . Source: local data frame [6 x 3]
+    . 
+    .      ID  time         CP
+    .   (dbl) (dbl)      (dbl)
+    . 1     1  0.00 0.00000000
+    . 2     1  0.25 0.04552274
+    . 3     1  0.57 0.08623515
+    . 4     1  1.12 0.12643119
+    . 5     1  2.02 0.15071550
+    . 6     1  3.82 0.15120641
+
+``` r
+ggplot(out, aes(time,CP,group=ID)) + geom_line() + facet_wrap(~ID)
+```
+
+![](doParallel_files/figure-markdown_github/unnamed-chunk-14-1.png)<!-- -->
+
+Close the cluster down
+
+``` r
+stopCluster(cl)
+```
+
+``` r
+sessionInfo()
+```
+
+    . R version 3.2.3 (2015-12-10)
+    . Platform: x86_64-apple-darwin13.4.0 (64-bit)
+    . Running under: OS X 10.9.5 (Mavericks)
+    . 
+    . locale:
+    . [1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+    . 
+    . attached base packages:
+    . [1] parallel  stats     grDevices utils     datasets  graphics  methods  
+    . [8] base     
+    . 
+    . other attached packages:
+    . [1] ggplot2_2.0.0        doParallel_1.0.10    iterators_1.0.8     
+    . [4] foreach_1.4.3        knitr_1.12.3         dplyr_0.4.3         
+    . [7] mrgsolve_0.5.11.9005
+    . 
+    . loaded via a namespace (and not attached):
+    .  [1] Rcpp_0.12.3      magrittr_1.5     munsell_0.4.3    colorspace_1.2-6
+    .  [5] R6_2.1.2         plyr_1.8.3       stringr_1.0.0    tools_3.2.3     
+    .  [9] grid_3.2.3       gtable_0.1.2     DBI_0.3.1        htmltools_0.3   
+    . [13] yaml_2.1.13      lazyeval_0.1.10  assertthat_0.1   digest_0.6.9    
+    . [17] formatR_1.2.1    codetools_0.2-11 evaluate_0.8     rmarkdown_0.9.2 
+    . [21] labeling_0.3     stringi_1.0-1    compiler_3.2.3   scales_0.3.0

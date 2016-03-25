@@ -1,0 +1,103 @@
+##' ---
+##' output: 
+##'   md_document:
+##'     variant: markdown_github
+##' ---
+library(mrgsolve)
+#+ echo=FALSE, message=FALSE
+library(dplyr)
+library(knitr)
+library(doParallel)
+library(ggplot2)
+
+opts_chunk$set(comment='.', fit.path="img/doParallel-")
+
+
+##' 
+##' # Parallel computation with `mrgsolve` and `doParallel`
+##' 
+
+
+##' I've been optimizing parameters for a large QSP model with a big data set (> 1000 patients) with lots of doses and other 
+##' discontinuities (like hemodialysis sessions every 3 days for 6 months).  Simulating a single data set takes a 
+##' couple of minutes if we don't parallelize.  But when I run on our Metworx system with 32 core master node, I can
+##' split the data set by `ID` and push each `ID` to a different worker. It speeds things up a lot and I can estimate 6
+##' parameters in 10 or 15 minutes. 
+##' 
+##' Usually, I have been using `mclapply` from the `parallel` package because it is so conveinent and it comes with `R`.  
+##' `mclapply` will only work on Mac or UNIX like systems, not Windows systems.  I also wondered about extra overhead
+##' asssociated with forking processes to do the simulation every time the optimizer had a new set of parameters to evaluate.
+##' 
+##' This example shows how to do some simple parallelization with the `doParallel` package.  After loading a demo model
+##' and data set, we will make and register a cluster.  We will set up the workers and export some variables.  Then run 
+##' a simulation in parallel.  Finally, we will stop the cluster and look at the results.
+##' 
+##'   
+
+
+
+##' 
+##' Here is our model and our data set
+##' 
+mod <- mrgsolve:::house() %>% Req(CP)
+##' PopPK/PD model with some covariates ... but the details aren't really critical for this example.
+param(mod)
+
+##' Data set
+data(exTheoph)
+#+
+head(exTheoph)
+
+
+
+##' Create and register a cluster
+##' 
+cl <- makeCluster(4)
+#+
+registerDoParallel(cl)
+
+##' Export variables 
+##' 
+##' 
+tend <- 240
+tdelta <- 0.1
+sofile <- sodll(mod)
+#'
+
+##' You might need to export some variables to the workers
+clusterExport(cl, s(tend,tdelta,sofile))
+##' Set up workers
+##' You might have to explicitly load the model shared object
+clusterCall(cl, function() {
+  .libPaths("~/Rlibs/lib");library(mrgsolve); library(dplyr); library(magrittr); dyn.load(sofile)
+})
+
+##' 
+##' Run the model in parallel, with each `ID` going to a worker
+##' 
+
+out <- foreach(r=exTheoph %>% split(.$ID)) %dopar% {
+  mod %>%
+    data_set(r) %>%
+    mrgsim %>%
+    as.tbl
+} %>% bind_rows()
+
+##' 
+head(out)
+
+##'
+ggplot(out, aes(time,CP,group=ID)) + geom_line() + facet_wrap(~ID)
+
+##' Close the cluster down
+stopCluster(cl)
+
+
+
+
+##' 
+sessionInfo()
+
+
+
+
