@@ -3,13 +3,11 @@ title: "<center><h2>Installation guide: `mrgsolve_0.5.11`</h2></center>"
 date: ""
 author: ''
 output: 
-  html_document:
-    number_sections: yes
+  md_document:
     toc: yes
-    theme: united
-    keep_md: true
-
+    variant: markdown_github
 ---
+![](img/207490_logo_final_color.png)
 
 # Dependencies
 
