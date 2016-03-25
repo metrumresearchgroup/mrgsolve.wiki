@@ -30,7 +30,8 @@ opts_chunk$set(comment='.', fit.path="img/doParallel-")
 ##' `mclapply` will only work on Mac or UNIX like systems, not Windows systems.  I also wondered about extra overhead
 ##' asssociated with forking processes to do the simulation every time the optimizer had a new set of parameters to evaluate.
 ##' 
-##' This example shows how to do some simple parallelization with the `doParallel` package.  After loading a demo model
+##' This example shows how to do some simple parallelization with the `doParallel` package.  `doParallel` will 
+##' allow you to parallelize on Windows systems and it has a different setup that I'll demo here.  After loading a demo model
 ##' and data set, we will make and register a cluster.  We will set up the workers and export some variables.  Then run 
 ##' a simulation in parallel.  Finally, we will stop the cluster and look at the results.
 ##' 

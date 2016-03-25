@@ -11,7 +11,7 @@ When I run on our [Metworx](http://www.metworx.com) system with 32 core master n
 Usually, I have been using `mclapply` from the `parallel` package because it is so conveinent and it comes with `R`.
 `mclapply` will only work on Mac or UNIX like systems, not Windows systems. I also wondered about extra overhead asssociated with forking processes to do the simulation every time the optimizer had a new set of parameters to evaluate.
 
-This example shows how to do some simple parallelization with the `doParallel` package. After loading a demo model and data set, we will make and register a cluster. We will set up the workers and export some variables. Then run a simulation in parallel. Finally, we will stop the cluster and look at the results.
+This example shows how to do some simple parallelization with the `doParallel` package. `doParallel` will allow you to parallelize on Windows systems and it has a different setup that I'll demo here. After loading a demo model and data set, we will make and register a cluster. We will set up the workers and export some variables. Then run a simulation in parallel. Finally, we will stop the cluster and look at the results.
 
 Here is our model and our data set
 
