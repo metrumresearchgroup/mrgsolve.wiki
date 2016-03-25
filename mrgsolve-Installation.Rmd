@@ -7,7 +7,6 @@ output:
     toc: yes
     variant: markdown_github
 ---
-![](img/207490_logo_final_color.png)
 
 # Dependencies
 

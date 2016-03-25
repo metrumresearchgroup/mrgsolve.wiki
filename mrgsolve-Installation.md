@@ -15,8 +15,6 @@
     -   [Test the installation](#test-the-installation)
 -   [Upgrading to a new version](#upgrading-to-a-new-version)
 
-![](img/207490_logo_final_color.png)
-
 Dependencies
 ============
 
