@@ -41,7 +41,7 @@ opts_chunk$set(comment='.', fit.path="img/doParallel-")
 
 
 ##' 
-##' Here is our model and our data set
+##' # A demo model and data set
 ##' 
 mod <- mrgsolve:::house() %>% Req(CP)
 ##' PopPK/PD model with some covariates ... but the details aren't really critical for this example.
@@ -54,7 +54,7 @@ head(exTheoph)
 
 
 
-##' Create and register a cluster
+##' Create, register, and set up a cluster
 ##' 
 cl <- makeCluster(4)
 #+
@@ -77,7 +77,10 @@ clusterCall(cl, function() {
 })
 
 ##' 
-##' Run the model in parallel, with each `ID` going to a worker
+##' # Run the model in parallel
+##' 
+##' We send  each `ID` going to a worker in this example.  There may be other 
+##' strategies for splitting the work that will make more sense in your problem.
 ##' 
 
 out <- foreach(r=exTheoph %>% split(.$ID)) %dopar% {
@@ -87,14 +90,17 @@ out <- foreach(r=exTheoph %>% split(.$ID)) %dopar% {
     as.tbl
 } %>% bind_rows()
 
+
+##' # Close  and summarize
+stopCluster(cl)
+
+
 ##' 
 head(out)
 
 ##'
 ggplot(out, aes(time,CP,group=ID)) + geom_line() + facet_wrap(~ID)
 
-##' Close the cluster down
-stopCluster(cl)
 
 
 

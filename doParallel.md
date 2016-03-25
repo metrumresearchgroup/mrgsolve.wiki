@@ -13,7 +13,8 @@ Usually, I have been using `mclapply` from the `parallel` package because it is 
 
 This example shows how to do some simple parallelization with the `doParallel` package (<https://cran.r-project.org/web/packages/doParallel/> and [see here](http://blog.revolutionanalytics.com/2015/10/updates-to-the-foreach-package-and-its-friends.html)). `doParallel` will allow you to parallelize on Windows systems and it has a different setup that I'll demo here. After loading a demo model and data set, we will make and register a cluster. We will set up the workers and export some variables. Then run a simulation in parallel. Finally, we will stop the cluster and look at the results.
 
-Here is our model and our data set
+A demo model and data set
+=========================
 
 ``` r
 mod <- mrgsolve:::house() %>% Req(CP)
@@ -54,7 +55,7 @@ head(exTheoph)
     . 5  1 79.6 4.02 2.02  9.66   0 0.00    0
     . 6  1 79.6 4.02 3.82  8.58   0 0.00    0
 
-Create and register a cluster
+Create, register, and set up a cluster
 
 ``` r
 cl <- makeCluster(4)
@@ -106,7 +107,10 @@ clusterCall(cl, function() {
     . Filename: /Users/kyleb/Rlibs/lib/mrgsolve/libs/mrgsolve.so
     . Dynamic lookup: TRUE
 
-Run the model in parallel, with each `ID` going to a worker
+Run the model in parallel
+=========================
+
+We send each `ID` going to a worker in this example. There may be other strategies for splitting the work that will make more sense in your problem.
 
 ``` r
 out <- foreach(r=exTheoph %>% split(.$ID)) %dopar% {
@@ -115,6 +119,13 @@ out <- foreach(r=exTheoph %>% split(.$ID)) %dopar% {
     mrgsim %>%
     as.tbl
 } %>% bind_rows()
+```
+
+Close and summarize
+===================
+
+``` r
+stopCluster(cl)
 ```
 
 ``` r
@@ -136,13 +147,7 @@ head(out)
 ggplot(out, aes(time,CP,group=ID)) + geom_line() + facet_wrap(~ID)
 ```
 
-![](doParallel_files/figure-markdown_github/unnamed-chunk-14-1.png)<!-- -->
-
-Close the cluster down
-
-``` r
-stopCluster(cl)
-```
+![](doParallel_files/figure-markdown_github/unnamed-chunk-15-1.png)<!-- -->
 
 ``` r
 sessionInfo()
