@@ -62,7 +62,7 @@ cl <- makeCluster(4)
 registerDoParallel(cl)
 ```
 
-You might need to export some variables to the workers
+My production setup is a little more complicated and I needed to export some variables and functions. You might need to do this too but I don't believe it is absolutely required for this example.
 
 ``` r
 tend <- 240
@@ -87,27 +87,27 @@ clusterCall(cl, function() {
 ```
 
     . [[1]]
-    . DLL name: doParallel102b0485b436
+    . DLL name: doParallel103304b0e51c4
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpMRrasd/doParallel102b0485b436.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpcTwT9k/doParallel103304b0e51c4.so
     . Dynamic lookup: TRUE
     . 
     . [[2]]
-    . DLL name: doParallel102b0485b436
+    . DLL name: doParallel103304b0e51c4
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpMRrasd/doParallel102b0485b436.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpcTwT9k/doParallel103304b0e51c4.so
     . Dynamic lookup: TRUE
     . 
     . [[3]]
-    . DLL name: doParallel102b0485b436
+    . DLL name: doParallel103304b0e51c4
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpMRrasd/doParallel102b0485b436.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpcTwT9k/doParallel103304b0e51c4.so
     . Dynamic lookup: TRUE
     . 
     . [[4]]
-    . DLL name: doParallel102b0485b436
+    . DLL name: doParallel103304b0e51c4
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpMRrasd/doParallel102b0485b436.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpcTwT9k/doParallel103304b0e51c4.so
     . Dynamic lookup: TRUE
 
 Run the model in parallel

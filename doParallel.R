@@ -71,7 +71,9 @@ cl <- makeCluster(4)
 #+
 registerDoParallel(cl)
 
-##' You might need to export some variables to the workers
+##' My production setup is a little more complicated and I needed 
+##' to export some variables and functions. You might need to do this too but 
+##' I don't believe it is absolutely required for this example.
 ##' 
 ##' 
 tend <- 240
@@ -116,9 +118,6 @@ head(out)
 ##'
 ggplot(out, aes(time,CP,group=ID)) + 
   geom_line() + facet_wrap(~ID)
-
-
-
 
 
 ##' 
