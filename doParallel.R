@@ -71,7 +71,7 @@ cl <- makeCluster(4)
 #+
 registerDoParallel(cl)
 
-##' Export variables 
+##' You might need to export some variables to the workers
 ##' 
 ##' 
 tend <- 240
@@ -79,7 +79,7 @@ tdelta <- 0.1
 sofile <- sodll(mod)
 #'
 
-##' You might need to export some variables to the workers
+##' 
 clusterExport(cl, s(tend,tdelta,sofile))
 ##' Set up workers
 ##' You might have to explicitly load the model shared object

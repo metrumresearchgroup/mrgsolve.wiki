@@ -39,7 +39,7 @@ mod <- mread("doParallel", tempdir(),code)
 
     . done.
 
-    . Loading: doParallel101326b15e4f7.so
+    . Loading: doParallel101a63bad595c.so
 
 Data set
 
@@ -70,15 +70,13 @@ cl <- makeCluster(4)
 registerDoParallel(cl)
 ```
 
-Export variables
+You might need to export some variables to the workers
 
 ``` r
 tend <- 240
 tdelta <- 0.1
 sofile <- sodll(mod)
 ```
-
-You might need to export some variables to the workers
 
 ``` r
 clusterExport(cl, s(tend,tdelta,sofile))
@@ -97,27 +95,27 @@ clusterCall(cl, function() {
 ```
 
     . [[1]]
-    . DLL name: doParallel101326b15e4f7
+    . DLL name: doParallel101a63bad595c
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/Rtmpn4qYNK/doParallel101326b15e4f7.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmproIFBU/doParallel101a63bad595c.so
     . Dynamic lookup: TRUE
     . 
     . [[2]]
-    . DLL name: doParallel101326b15e4f7
+    . DLL name: doParallel101a63bad595c
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/Rtmpn4qYNK/doParallel101326b15e4f7.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmproIFBU/doParallel101a63bad595c.so
     . Dynamic lookup: TRUE
     . 
     . [[3]]
-    . DLL name: doParallel101326b15e4f7
+    . DLL name: doParallel101a63bad595c
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/Rtmpn4qYNK/doParallel101326b15e4f7.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmproIFBU/doParallel101a63bad595c.so
     . Dynamic lookup: TRUE
     . 
     . [[4]]
-    . DLL name: doParallel101326b15e4f7
+    . DLL name: doParallel101a63bad595c
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/Rtmpn4qYNK/doParallel101326b15e4f7.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmproIFBU/doParallel101a63bad595c.so
     . Dynamic lookup: TRUE
 
 Run the model in parallel
