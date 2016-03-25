@@ -7,4 +7,4 @@
 * [Simple maximum likelihood estimation](simplefit)
 * [MAP Bayes estimation with mrgsolve](map_bayes)
 * [Sampling designs with time grid objects](tgrid)
-* More gallery models on [metrumrg website](http://metrumresearchgroup.github.io/mrgsolve/gallery.html)
+* [More gallery models](model-gallery)
