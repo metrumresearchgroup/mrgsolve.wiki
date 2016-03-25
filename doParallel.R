@@ -24,7 +24,7 @@ opts_chunk$set(comment='.', fit.path="img/doParallel-")
 ##' lot of repeated simulation to do.  
 ##' When I run on our [Metworx](http://www.metworx.com) system with 32 core master node, I can
 ##' split the data set by `ID` and push each `ID` to a different worker. It speeds things up a lot and I can estimate 6
-##' parameters in 10 or 15 minutes. 
+##' parameters in 10 or 15 minutes using `newuoa` from [minqa](https://cran.r-project.org/web/packages/minqa/). 
 ##' 
 ##' Usually, I have been using `mclapply` from the `parallel` package because it is so conveinent and it comes with `R`.  
 ##' `mclapply` will only work on Mac or UNIX like systems, not Windows systems.  I also wondered about extra overhead
