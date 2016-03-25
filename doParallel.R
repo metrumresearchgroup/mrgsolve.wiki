@@ -43,9 +43,20 @@ opts_chunk$set(comment='.', fig.path="img/doParallel-")
 ##' 
 ##' # A demo model and data set
 ##' 
-mod <- mrgsolve:::house() %>% Req(CP)
-##' PopPK/PD model with some covariates ... but the details aren't really critical for this example.
-param(mod)
+
+code <- '
+  $PARAM CL=1.2, VC=50, KA=1.3
+  $CMT DEPOT CENT
+  $ADVAN2
+  $MAIN 
+    pred_CL = CL;
+    pred_VC = VC;  
+    pred_KA = KA;
+  $TABLE table(CP) = CENT/VC;
+'
+#+
+mod <- mread("doParallel", tempdir(),code)
+
 
 ##' Data set
 data(exTheoph)

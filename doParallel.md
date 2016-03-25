@@ -17,25 +17,29 @@ A demo model and data set
 =========================
 
 ``` r
-mod <- mrgsolve:::house() %>% Req(CP)
+code <- '
+  $PARAM CL=1.2, VC=50, KA=1.3
+  $CMT DEPOT CENT
+  $ADVAN2
+  $MAIN 
+    pred_CL = CL;
+    pred_VC = VC;  
+    pred_KA = KA;
+  $TABLE table(CP) = CENT/VC;
+'
 ```
-
-PopPK/PD model with some covariates ... but the details aren't really critical for this example.
 
 ``` r
-param(mod)
+mod <- mread("doParallel", tempdir(),code)
 ```
 
-    . 
-    .  Model parameters (N=13):
-    .  name value . name  value
-    .  CL   1     | SEXCL 0.7  
-    .  F1   1     | SEXVC 0.85 
-    .  IC50 10    | VC    20   
-    .  KA   1.2   | WT    70   
-    .  KIN  100   | WTCL  0.75 
-    .  KOUT 2     | WTVC  1    
-    .  SEX  0     | .     .
+    . Using ADVAN2
+
+    . Compiling doParallel.cpp.cpp ...
+
+    . done.
+
+    . Loading: doParallel101326b15e4f7.so
 
 Data set
 
@@ -93,23 +97,27 @@ clusterCall(cl, function() {
 ```
 
     . [[1]]
-    . DLL name: mrgsolve
-    . Filename: /Users/kyleb/Rlibs/lib/mrgsolve/libs/mrgsolve.so
+    . DLL name: doParallel101326b15e4f7
+    . Filename:
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/Rtmpn4qYNK/doParallel101326b15e4f7.so
     . Dynamic lookup: TRUE
     . 
     . [[2]]
-    . DLL name: mrgsolve
-    . Filename: /Users/kyleb/Rlibs/lib/mrgsolve/libs/mrgsolve.so
+    . DLL name: doParallel101326b15e4f7
+    . Filename:
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/Rtmpn4qYNK/doParallel101326b15e4f7.so
     . Dynamic lookup: TRUE
     . 
     . [[3]]
-    . DLL name: mrgsolve
-    . Filename: /Users/kyleb/Rlibs/lib/mrgsolve/libs/mrgsolve.so
+    . DLL name: doParallel101326b15e4f7
+    . Filename:
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/Rtmpn4qYNK/doParallel101326b15e4f7.so
     . Dynamic lookup: TRUE
     . 
     . [[4]]
-    . DLL name: mrgsolve
-    . Filename: /Users/kyleb/Rlibs/lib/mrgsolve/libs/mrgsolve.so
+    . DLL name: doParallel101326b15e4f7
+    . Filename:
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/Rtmpn4qYNK/doParallel101326b15e4f7.so
     . Dynamic lookup: TRUE
 
 Run the model in parallel
@@ -137,16 +145,16 @@ stopCluster(cl)
 head(out)
 ```
 
-    . Source: local data frame [6 x 3]
+    . Source: local data frame [6 x 5]
     . 
-    .      ID  time         CP
-    .   (dbl) (dbl)      (dbl)
-    . 1     1  0.00 0.00000000
-    . 2     1  0.25 0.04552274
-    . 3     1  0.57 0.08623515
-    . 4     1  1.12 0.12643119
-    . 5     1  2.02 0.15071550
-    . 6     1  3.82 0.15120641
+    .      ID  time      DEPOT     CENT         CP
+    .   (dbl) (dbl)      (dbl)    (dbl)      (dbl)
+    . 1     1  0.00 4.02000000 0.000000 0.00000000
+    . 2     1  0.25 2.90455996 1.111920 0.02223840
+    . 3     1  0.57 1.91608090 2.087845 0.04175690
+    . 4     1  1.12 0.93733166 3.032026 0.06064052
+    . 5     1  2.02 0.29091676 3.605404 0.07210807
+    . 6     1  3.82 0.02802332 3.708273 0.07416547
 
 ``` r
 ggplot(out, aes(time,CP,group=ID)) + 
