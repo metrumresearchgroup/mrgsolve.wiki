@@ -33,14 +33,6 @@ code <- '
 mod <- mread("doParallel", tempdir(),code)
 ```
 
-    . Using ADVAN2
-
-    . Compiling doParallel.cpp.cpp ...
-
-    . done.
-
-    . Loading: doParallel101a63bad595c.so
-
 Data set
 
 ``` r
@@ -95,27 +87,27 @@ clusterCall(cl, function() {
 ```
 
     . [[1]]
-    . DLL name: doParallel101a63bad595c
+    . DLL name: doParallel1021d1d4edfce
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmproIFBU/doParallel101a63bad595c.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/Rtmpa0ZRcX/doParallel1021d1d4edfce.so
     . Dynamic lookup: TRUE
     . 
     . [[2]]
-    . DLL name: doParallel101a63bad595c
+    . DLL name: doParallel1021d1d4edfce
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmproIFBU/doParallel101a63bad595c.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/Rtmpa0ZRcX/doParallel1021d1d4edfce.so
     . Dynamic lookup: TRUE
     . 
     . [[3]]
-    . DLL name: doParallel101a63bad595c
+    . DLL name: doParallel1021d1d4edfce
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmproIFBU/doParallel101a63bad595c.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/Rtmpa0ZRcX/doParallel1021d1d4edfce.so
     . Dynamic lookup: TRUE
     . 
     . [[4]]
-    . DLL name: doParallel101a63bad595c
+    . DLL name: doParallel1021d1d4edfce
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmproIFBU/doParallel101a63bad595c.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/Rtmpa0ZRcX/doParallel1021d1d4edfce.so
     . Dynamic lookup: TRUE
 
 Run the model in parallel

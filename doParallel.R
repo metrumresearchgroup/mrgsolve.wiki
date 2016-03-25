@@ -54,7 +54,7 @@ code <- '
     pred_KA = KA;
   $TABLE table(CP) = CENT/VC;
 '
-#+
+#+ message=FALSE
 mod <- mread("doParallel", tempdir(),code)
 
 
