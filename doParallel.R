@@ -10,7 +10,7 @@ library(knitr)
 library(doParallel)
 library(ggplot2)
 
-opts_chunk$set(comment='.', fit.path="img/doParallel-")
+opts_chunk$set(comment='.', fig.path="img/doParallel-")
 
 
 ##' 

@@ -153,7 +153,7 @@ ggplot(out, aes(time,CP,group=ID)) +
   geom_line() + facet_wrap(~ID)
 ```
 
-![](doParallel_files/figure-markdown_github/unnamed-chunk-15-1.png)<!-- -->
+![](img/doParallel-unnamed-chunk-15-1.png)<!-- -->
 
 ``` r
 sessionInfo()
