@@ -1,6 +1,18 @@
 ``` r
 library(mrgsolve)
+```
+
+``` r
 library(doParallel)
+```
+
+    ## Loading required package: foreach
+
+    ## Loading required package: iterators
+
+    ## Loading required package: parallel
+
+``` r
 library(ggplot2)
 library(dplyr)
 library(magrittr)
@@ -91,27 +103,27 @@ clusterCall(cl, function() {
 ```
 
     . [[1]]
-    . DLL name: doParallel10436682c9eba
+    . DLL name: doParallel104a97342e281
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpWpiLRG/doParallel10436682c9eba.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpqIv09d/doParallel104a97342e281.so
     . Dynamic lookup: TRUE
     . 
     . [[2]]
-    . DLL name: doParallel10436682c9eba
+    . DLL name: doParallel104a97342e281
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpWpiLRG/doParallel10436682c9eba.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpqIv09d/doParallel104a97342e281.so
     . Dynamic lookup: TRUE
     . 
     . [[3]]
-    . DLL name: doParallel10436682c9eba
+    . DLL name: doParallel104a97342e281
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpWpiLRG/doParallel10436682c9eba.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpqIv09d/doParallel104a97342e281.so
     . Dynamic lookup: TRUE
     . 
     . [[4]]
-    . DLL name: doParallel10436682c9eba
+    . DLL name: doParallel104a97342e281
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpWpiLRG/doParallel10436682c9eba.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpqIv09d/doParallel104a97342e281.so
     . Dynamic lookup: TRUE
 
 Run the model in parallel
@@ -155,7 +167,7 @@ ggplot(out, aes(time,CP,group=ID)) +
   geom_line() + facet_wrap(~ID)
 ```
 
-![](img/doParallel-unnamed-chunk-15-1.png)<!-- -->
+![](img/doParallel-unnamed-chunk-17-1.png)<!-- -->
 
 ``` r
 sessionInfo()

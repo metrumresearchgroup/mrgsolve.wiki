@@ -5,7 +5,9 @@
 ##' ---
 #+ message=FALSE
 library(mrgsolve)
+#+ message=TRUE
 library(doParallel)
+#+ message=FALSE
 library(ggplot2)
 library(dplyr)
 library(magrittr)
