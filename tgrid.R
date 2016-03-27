@@ -53,7 +53,7 @@ mod %>%
   mrgsim(tgrid=day1) %>%
   plot(type='b')
 
-  
+
 ##' 
 ##' Now, look at both day 1 and day 10
 ##' 
@@ -93,6 +93,9 @@ idata %>% count(GRP)
 des1 <- tgrid(0,24,0.1)
 des2 <- des
 des3 <- c(day1, day1+10*24)
+
+
+
 #+
 set.seed(2223)
 #+ fig.height=8
@@ -100,8 +103,10 @@ mod %>%
   idata_set(idata) %>%
   omat(dmat(0.1,0.1,0.1,0.1)) %>%
   carry.out(GRP) %>%
-  mrgsim(descol="GRP", deslist=list(des1,des2,des3)) %>%
+  design(GRP,des1,des2,des3) %>%
+  mrgsim %>%
   plot(CP~time|factor(GRP), scales="free", layout=c(1,3))
+
 
 #+
 sessionInfo()

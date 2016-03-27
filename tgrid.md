@@ -135,7 +135,8 @@ mod %>%
   idata_set(idata) %>%
   omat(dmat(0.1,0.1,0.1,0.1)) %>%
   carry.out(GRP) %>%
-  mrgsim(descol="GRP", deslist=list(des1,des2,des3)) %>%
+  design(GRP,des1,des2,des3) %>%
+  mrgsim %>%
   plot(CP~time|factor(GRP), scales="free", layout=c(1,3))
 ```
 
