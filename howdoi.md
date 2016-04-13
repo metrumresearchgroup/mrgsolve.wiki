@@ -513,9 +513,9 @@ mod
     . -------- mrgsolve model object (unix) --------
     .   Project: /Users/kyleb/git/mrgsolve.wiki
     .   source:        pkpdExample.cpp
-    .   shared object: 100c2e7e7f3d (loaded)
+    .   shared object: 109a1d4e48c0 (loaded)
     . 
-    .   compile date:  04/13 07:57
+    .   compile date:  04/13 08:00
     .   Time:          start: 0 end: 24 delta: 0.25
     .   >              add: <none>
     .   >              tscale: 1
@@ -1078,7 +1078,7 @@ sessionInfo()
 date()
 ```
 
-    . [1] "Wed Apr 13 07:57:23 2016"
+    . [1] "Wed Apr 13 08:00:28 2016"
 
 <hr>
 <center>
