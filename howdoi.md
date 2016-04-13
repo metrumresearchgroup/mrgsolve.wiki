@@ -119,7 +119,6 @@ out
 ```
 
     . Model:  pkpdExample.cpp 
-    . Date:   Thu Mar 24 21:58:33 2016 
     . Dim:    1681 x 6 
     . Time:   0 to 168 
     . ID:     1 
@@ -129,7 +128,9 @@ out
     . [3,]  1  0.2  786.6 212.5 41.84  8.499
     . [4,]  1  0.3  697.7 300.4 36.80 12.016
     . [5,]  1  0.4  618.8 377.9 32.18 15.118
-    . [showing 4 significant digits]
+    . [6,]  1  0.5  548.8 446.3 28.12 17.850
+    . [7,]  1  0.6  486.8 506.4 24.59 20.257
+    . [8,]  1  0.7  431.7 559.3 21.56 22.373
 
 ``` r
 plot(out)
@@ -283,7 +284,6 @@ out
 ```
 
     . Model:  pkpdExample.cpp 
-    . Date:   Thu Mar 24 21:58:34 2016 
     . Dim:    97 x 4 
     . Time:   0 to 24 
     . ID:     1 
@@ -293,7 +293,9 @@ out
     . [3,]  1 0.50 43.33 1.762
     . [4,]  1 0.75 39.27 2.286
     . [5,]  1 1.00 35.94 2.653
-    . [showing 4 significant digits]
+    . [6,]  1 1.25 33.38 2.904
+    . [7,]  1 1.50 31.49 3.069
+    . [8,]  1 1.75 30.14 3.172
 
 `ID` and `time` will show up regardless of what was requested.
 
@@ -511,9 +513,9 @@ mod
     . -------- mrgsolve model object (unix) --------
     .   Project: /Users/kyleb/git/mrgsolve.wiki
     .   source:        pkpdExample.cpp
-    .   shared object: f10f27440e72 (loaded)
+    .   shared object: 100c2e7e7f3d (loaded)
     . 
-    .   compile date:  03/24 21:58
+    .   compile date:  04/13 07:57
     .   Time:          start: 0 end: 24 delta: 0.25
     .   >              add: <none>
     .   >              tscale: 1
@@ -584,34 +586,36 @@ out
 ```
 
     . Model:  pkpdExample.cpp 
-    . Date:   Thu Mar 24 21:58:35 2016 
     . Dim:    132 x 6 
     . Time:   0 to 24.65 
     . ID:     12 
-    .      ID time   GUT  CENT  RESP      CP
-    . [1,]  1 0.00 4.020 0.000 50.00 0.00000
-    . [2,]  1 0.25 2.978 1.030 49.89 0.04120
-    . [3,]  1 0.57 2.028 1.937 49.58 0.07748
-    . [4,]  1 1.12 1.048 2.800 49.05 0.11198
-    . [5,]  1 2.02 0.356 3.247 48.57 0.12990
-    . [showing 4 significant digits]
+    .      ID time      GUT  CENT  RESP      CP
+    . [1,]  1 0.00 4.020000 0.000 50.00 0.00000
+    . [2,]  1 0.25 2.978089 1.030 49.89 0.04120
+    . [3,]  1 0.57 2.028470 1.937 49.58 0.07748
+    . [4,]  1 1.12 1.048417 2.800 49.05 0.11198
+    . [5,]  1 2.02 0.356038 3.247 48.57 0.12990
+    . [6,]  1 3.82 0.041060 3.055 48.48 0.12221
+    . [7,]  1 5.10 0.008838 2.760 48.60 0.11040
+    . [8,]  1 7.03 0.000872 2.336 48.81 0.09344
 
 ``` r
 mod %>% data_set(exTheoph) %>% carry.out(evid) %>% obsonly %>% mrgsim 
 ```
 
     . Model:  pkpdExample.cpp 
-    . Date:   Thu Mar 24 21:58:36 2016 
     . Dim:    120 x 7 
     . Time:   0.25 to 24.65 
     . ID:     12 
-    .      ID time evid     GUT  CENT  RESP      CP
-    . [1,]  1 0.25    0 2.97809 1.030 49.89 0.04120
-    . [2,]  1 0.57    0 2.02847 1.937 49.58 0.07748
-    . [3,]  1 1.12    0 1.04842 2.800 49.05 0.11198
-    . [4,]  1 2.02    0 0.35604 3.247 48.57 0.12990
-    . [5,]  1 3.82    0 0.04106 3.055 48.48 0.12221
-    . [showing 4 significant digits]
+    .      ID time evid       GUT  CENT  RESP      CP
+    . [1,]  1 0.25    0 2.978e+00 1.030 49.89 0.04120
+    . [2,]  1 0.57    0 2.028e+00 1.937 49.58 0.07748
+    . [3,]  1 1.12    0 1.048e+00 2.800 49.05 0.11198
+    . [4,]  1 2.02    0 3.560e-01 3.247 48.57 0.12990
+    . [5,]  1 3.82    0 4.106e-02 3.055 48.48 0.12221
+    . [6,]  1 5.10    0 8.838e-03 2.760 48.60 0.11040
+    . [7,]  1 7.03    0 8.720e-04 2.336 48.81 0.09344
+    . [8,]  1 9.05    0 7.723e-05 1.956 49.00 0.07825
 
 Quick sensitivity analysis
 ==========================
@@ -758,7 +762,6 @@ out
 ```
 
     . Model:  housemodel.cpp 
-    . Date:   Thu Mar 24 21:58:38 2016 
     . Dim:    4820 x 7 
     . Time:   0 to 120 
     . ID:     10 
@@ -768,7 +771,9 @@ out
     . [3,]  1 0.25    0   0   4 34.78 1.184
     . [4,]  1 0.50    0   0   4 26.88 2.138
     . [5,]  1 0.75    0   0   4 20.80 2.905
-    . [showing 4 significant digits]
+    . [6,]  1 1.00    0   0   4 16.56 3.520
+    . [7,]  1 1.25    0   0   4 13.69 4.012
+    . [8,]  1 1.50    0   0   4 11.76 4.405
 
 ``` r
 plot(out, CP~time|factor(FOO), scales="same")
@@ -840,23 +845,24 @@ $CMT GUT CENT
 $SET end=36, delta=0.5
 
 $MAIN
-double CLi = exp(log(TVCL) + 0.75*log(WT/70) + ETA(1));
-double VCi = exp(log(TVVC) +      log(WT/70) + ETA(2));
+double CLi = exp(log(TVCL) + 0.75*log(WT/70) + ECL);
+double VCi = exp(log(TVVC) +      log(WT/70) + EVC);
 
 $ODE
 dxdt_GUT = -KA*GUT;
 dxdt_CENT = KA*GUT - (CLi/VCi)*CENT;
 
 $OMEGA 0 0
+labels=s(ECL,EVC)
 
 $SIGMA 0
+labels=s(RUV)
 
 $TABLE
 table(IPRED) = CENT/VCi;
-table(DV) = table(IPRED)*exp(EPS(1));
-table(ETA1)  = ETA(1);
+table(DV) = table(IPRED)*exp(RUV);
 
-$CAPTURE CLi VCi
+$CAPTURE CLi VCi ECL
 '
 ```
 
@@ -876,23 +882,24 @@ see(mod)
     . $SET end=36, delta=0.5
     . 
     . $MAIN
-    . double CLi = exp(log(TVCL) + 0.75*log(WT/70) + ETA(1));
-    . double VCi = exp(log(TVVC) +      log(WT/70) + ETA(2));
+    . double CLi = exp(log(TVCL) + 0.75*log(WT/70) + ECL);
+    . double VCi = exp(log(TVVC) +      log(WT/70) + EVC);
     . 
     . $ODE
     . dxdt_GUT = -KA*GUT;
     . dxdt_CENT = KA*GUT - (CLi/VCi)*CENT;
     . 
     . $OMEGA 0 0
+    . labels=s(ECL,EVC)
     . 
     . $SIGMA 0
+    . labels=s(RUV)
     . 
     . $TABLE
     . table(IPRED) = CENT/VCi;
-    . table(DV) = table(IPRED)*exp(EPS(1));
-    . table(ETA1)  = ETA(1);
+    . table(DV) = table(IPRED)*exp(RUV);
     . 
-    . $CAPTURE CLi VCi
+    . $CAPTURE CLi VCi ECL
     . 
 
 ETAs are 0 because we haven't set $OMEGA yet
@@ -902,17 +909,18 @@ mod %>% ev(amt=100) %>% mrgsim
 ```
 
     . Model:  popExample.cpp 
-    . Date:   Thu Mar 24 21:58:39 2016 
     . Dim:    74 x 9 
     . Time:   0 to 36 
     . ID:     1 
-    .      ID time    GUT  CENT CLi    DV ETA1 IPRED VCi
-    . [1,]  1  0.0   0.00  0.00   1 0.000    0 0.000  30
-    . [2,]  1  0.0 100.00  0.00   1 0.000    0 0.000  30
-    . [3,]  1  0.5  77.88 21.93   1 0.731    0 0.731  30
-    . [4,]  1  1.0  60.65 38.64   1 1.288    0 1.288  30
-    . [5,]  1  1.5  47.24 51.31   1 1.710    0 1.710  30
-    . [showing 4 significant digits]
+    .      ID time    GUT  CENT CLi    DV ECL IPRED VCi
+    . [1,]  1  0.0   0.00  0.00   1 0.000   0 0.000  30
+    . [2,]  1  0.0 100.00  0.00   1 0.000   0 0.000  30
+    . [3,]  1  0.5  77.88 21.93   1 0.731   0 0.731  30
+    . [4,]  1  1.0  60.65 38.64   1 1.288   0 1.288  30
+    . [5,]  1  1.5  47.24 51.31   1 1.710   0 1.710  30
+    . [6,]  1  2.0  36.79 60.82   1 2.027   0 2.027  30
+    . [7,]  1  2.5  28.65 67.88   1 2.263   0 2.263  30
+    . [8,]  1  3.0  22.31 73.04   1 2.435   0 2.435  30
 
 Add a correlation matrix to the model object. The matrix must be 2x2 (as we coded in the control stream) or an error will result.
 
@@ -933,9 +941,9 @@ omat(out)
 ```
 
     . $...
-    .          [,1]      [,2]
-    . 1:  0.1000000 0.1212436
-    . 2:  0.1212436 0.3000000
+    .            [,1]      [,2]
+    . ECL:  0.1000000 0.1212436
+    . EVC:  0.1212436 0.3000000
 
 ``` r
 cov2cor(as.matrix(omat(out)))
@@ -952,9 +960,9 @@ omat(mod)
 ```
 
     . $...
-    .     [,1] [,2]
-    . 1:     0    0
-    . 2:     0    0
+    .       [,1] [,2]
+    . ECL:     0    0
+    . EVC:     0    0
 
 ``` r
 mod <- mod %>% omat(cmat(0.1, 0.7, 0.3))
@@ -962,9 +970,9 @@ omat(mod)
 ```
 
     . $...
-    .          [,1]      [,2]
-    . 1:  0.1000000 0.1212436
-    . 2:  0.1212436 0.3000000
+    .            [,1]      [,2]
+    . ECL:  0.1000000 0.1212436
+    . EVC:  0.1212436 0.3000000
 
 Do sensitivity analysis
 -----------------------
@@ -1012,12 +1020,12 @@ limit(out, WT==70)
     . [ WT TVVC TVCL ]
     . 
     . Head:
-    .      ID time WT TVVC TVCL      GUT      CENT CLi        DV ETA1     IPRED
-    . [1,]  4  0.0 70   10  0.9   0.0000   0.00000 0.9  0.000000    0  0.000000
-    . [2,]  4  0.0 70   10  0.9 300.0000   0.00000 0.9  0.000000    0  0.000000
-    . [3,]  4  0.5 70   10  0.9 233.6402  64.82806 0.9  6.482806    0  6.482806
-    . [4,]  4  1.0 70   10  0.9 181.9592 112.46361 0.9 11.246361    0 11.246361
-    . [5,]  4  1.5 70   10  0.9 141.7100 146.83513 0.9 14.683513    0 14.683513
+    .      ID time WT TVVC TVCL      GUT      CENT CLi        DV ECL     IPRED
+    . [1,]  4  0.0 70   10  0.9   0.0000   0.00000 0.9  0.000000   0  0.000000
+    . [2,]  4  0.0 70   10  0.9 300.0000   0.00000 0.9  0.000000   0  0.000000
+    . [3,]  4  0.5 70   10  0.9 233.6402  64.82806 0.9  6.482806   0  6.482806
+    . [4,]  4  1.0 70   10  0.9 181.9592 112.46361 0.9 11.246361   0 11.246361
+    . [5,]  4  1.5 70   10  0.9 141.7100 146.83513 0.9 14.683513   0 14.683513
     .      VCi
     . [1,]  10
     . [2,]  10
@@ -1055,22 +1063,22 @@ sessionInfo()
     . [1] stats     grDevices utils     datasets  graphics  methods   base     
     . 
     . other attached packages:
-    . [1] magrittr_1.5         mrgsolve_0.5.11.9005 dplyr_0.4.3         
-    . [4] ggplot2_2.0.0        knitr_1.12.3         lattice_0.20-33     
+    . [1] magrittr_1.5         mrgsolve_0.5.12.9000 dplyr_0.4.3         
+    . [4] ggplot2_2.1.0        knitr_1.12.3         lattice_0.20-33     
     . 
     . loaded via a namespace (and not attached):
-    .  [1] Rcpp_0.12.3      munsell_0.4.3    colorspace_1.2-6 R6_2.1.2        
+    .  [1] Rcpp_0.12.4      munsell_0.4.3    colorspace_1.2-6 R6_2.1.2        
     .  [5] stringr_1.0.0    plyr_1.8.3       tools_3.2.3      parallel_3.2.3  
-    .  [9] grid_3.2.3       gtable_0.1.2     DBI_0.3.1        htmltools_0.3   
+    .  [9] grid_3.2.3       gtable_0.2.0     DBI_0.3.1        htmltools_0.3.5 
     . [13] yaml_2.1.13      lazyeval_0.1.10  digest_0.6.9     assertthat_0.1  
-    . [17] reshape2_1.4.1   formatR_1.2.1    evaluate_0.8     rmarkdown_0.9.2 
-    . [21] labeling_0.3     stringi_1.0-1    scales_0.3.0
+    . [17] reshape2_1.4.1   formatR_1.3      evaluate_0.8.3   rmarkdown_0.9.5 
+    . [21] labeling_0.3     stringi_1.0-1    scales_0.4.0
 
 ``` r
 date()
 ```
 
-    . [1] "Thu Mar 24 21:58:41 2016"
+    . [1] "Wed Apr 13 07:57:23 2016"
 
 <hr>
 <center>
