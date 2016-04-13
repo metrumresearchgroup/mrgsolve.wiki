@@ -513,9 +513,9 @@ mod
     . -------- mrgsolve model object (unix) --------
     .   Project: /Users/kyleb/git/mrgsolve.wiki
     .   source:        pkpdExample.cpp
-    .   shared object: 109a1d4e48c0 (loaded)
+    .   shared object: 10f12590b446 (loaded)
     . 
-    .   compile date:  04/13 08:00
+    .   compile date:  04/13 08:01
     .   Time:          start: 0 end: 24 delta: 0.25
     .   >              add: <none>
     .   >              tscale: 1
@@ -845,24 +845,23 @@ $CMT GUT CENT
 $SET end=36, delta=0.5
 
 $MAIN
-double CLi = exp(log(TVCL) + 0.75*log(WT/70) + ECL);
-double VCi = exp(log(TVVC) +      log(WT/70) + EVC);
+double CLi = exp(log(TVCL) + 0.75*log(WT/70) + ETA(1));
+double VCi = exp(log(TVVC) +      log(WT/70) + ETA(2));
 
 $ODE
 dxdt_GUT = -KA*GUT;
 dxdt_CENT = KA*GUT - (CLi/VCi)*CENT;
 
 $OMEGA 0 0
-labels=s(ECL,EVC)
 
 $SIGMA 0
-labels=s(RUV)
 
 $TABLE
 table(IPRED) = CENT/VCi;
-table(DV) = table(IPRED)*exp(RUV);
+table(DV) = table(IPRED)*exp(EPS(1));
+table(ETA1) = ETA(1);
 
-$CAPTURE CLi VCi ECL
+$CAPTURE CLi VCi
 '
 ```
 
@@ -882,24 +881,23 @@ see(mod)
     . $SET end=36, delta=0.5
     . 
     . $MAIN
-    . double CLi = exp(log(TVCL) + 0.75*log(WT/70) + ECL);
-    . double VCi = exp(log(TVVC) +      log(WT/70) + EVC);
+    . double CLi = exp(log(TVCL) + 0.75*log(WT/70) + ETA(1));
+    . double VCi = exp(log(TVVC) +      log(WT/70) + ETA(2));
     . 
     . $ODE
     . dxdt_GUT = -KA*GUT;
     . dxdt_CENT = KA*GUT - (CLi/VCi)*CENT;
     . 
     . $OMEGA 0 0
-    . labels=s(ECL,EVC)
     . 
     . $SIGMA 0
-    . labels=s(RUV)
     . 
     . $TABLE
     . table(IPRED) = CENT/VCi;
-    . table(DV) = table(IPRED)*exp(RUV);
+    . table(DV) = table(IPRED)*exp(EPS(1));
+    . table(ETA1) = ETA(1);
     . 
-    . $CAPTURE CLi VCi ECL
+    . $CAPTURE CLi VCi
     . 
 
 ETAs are 0 because we haven't set $OMEGA yet
@@ -912,15 +910,15 @@ mod %>% ev(amt=100) %>% mrgsim
     . Dim:    74 x 9 
     . Time:   0 to 36 
     . ID:     1 
-    .      ID time    GUT  CENT CLi    DV ECL IPRED VCi
-    . [1,]  1  0.0   0.00  0.00   1 0.000   0 0.000  30
-    . [2,]  1  0.0 100.00  0.00   1 0.000   0 0.000  30
-    . [3,]  1  0.5  77.88 21.93   1 0.731   0 0.731  30
-    . [4,]  1  1.0  60.65 38.64   1 1.288   0 1.288  30
-    . [5,]  1  1.5  47.24 51.31   1 1.710   0 1.710  30
-    . [6,]  1  2.0  36.79 60.82   1 2.027   0 2.027  30
-    . [7,]  1  2.5  28.65 67.88   1 2.263   0 2.263  30
-    . [8,]  1  3.0  22.31 73.04   1 2.435   0 2.435  30
+    .      ID time    GUT  CENT CLi    DV ETA1 IPRED VCi
+    . [1,]  1  0.0   0.00  0.00   1 0.000    0 0.000  30
+    . [2,]  1  0.0 100.00  0.00   1 0.000    0 0.000  30
+    . [3,]  1  0.5  77.88 21.93   1 0.731    0 0.731  30
+    . [4,]  1  1.0  60.65 38.64   1 1.288    0 1.288  30
+    . [5,]  1  1.5  47.24 51.31   1 1.710    0 1.710  30
+    . [6,]  1  2.0  36.79 60.82   1 2.027    0 2.027  30
+    . [7,]  1  2.5  28.65 67.88   1 2.263    0 2.263  30
+    . [8,]  1  3.0  22.31 73.04   1 2.435    0 2.435  30
 
 Add a correlation matrix to the model object. The matrix must be 2x2 (as we coded in the control stream) or an error will result.
 
@@ -941,9 +939,9 @@ omat(out)
 ```
 
     . $...
-    .            [,1]      [,2]
-    . ECL:  0.1000000 0.1212436
-    . EVC:  0.1212436 0.3000000
+    .          [,1]      [,2]
+    . 1:  0.1000000 0.1212436
+    . 2:  0.1212436 0.3000000
 
 ``` r
 cov2cor(as.matrix(omat(out)))
@@ -960,9 +958,9 @@ omat(mod)
 ```
 
     . $...
-    .       [,1] [,2]
-    . ECL:     0    0
-    . EVC:     0    0
+    .     [,1] [,2]
+    . 1:     0    0
+    . 2:     0    0
 
 ``` r
 mod <- mod %>% omat(cmat(0.1, 0.7, 0.3))
@@ -970,9 +968,9 @@ omat(mod)
 ```
 
     . $...
-    .            [,1]      [,2]
-    . ECL:  0.1000000 0.1212436
-    . EVC:  0.1212436 0.3000000
+    .          [,1]      [,2]
+    . 1:  0.1000000 0.1212436
+    . 2:  0.1212436 0.3000000
 
 Do sensitivity analysis
 -----------------------
@@ -1020,12 +1018,12 @@ limit(out, WT==70)
     . [ WT TVVC TVCL ]
     . 
     . Head:
-    .      ID time WT TVVC TVCL      GUT      CENT CLi        DV ECL     IPRED
-    . [1,]  4  0.0 70   10  0.9   0.0000   0.00000 0.9  0.000000   0  0.000000
-    . [2,]  4  0.0 70   10  0.9 300.0000   0.00000 0.9  0.000000   0  0.000000
-    . [3,]  4  0.5 70   10  0.9 233.6402  64.82806 0.9  6.482806   0  6.482806
-    . [4,]  4  1.0 70   10  0.9 181.9592 112.46361 0.9 11.246361   0 11.246361
-    . [5,]  4  1.5 70   10  0.9 141.7100 146.83513 0.9 14.683513   0 14.683513
+    .      ID time WT TVVC TVCL      GUT      CENT CLi        DV ETA1     IPRED
+    . [1,]  4  0.0 70   10  0.9   0.0000   0.00000 0.9  0.000000    0  0.000000
+    . [2,]  4  0.0 70   10  0.9 300.0000   0.00000 0.9  0.000000    0  0.000000
+    . [3,]  4  0.5 70   10  0.9 233.6402  64.82806 0.9  6.482806    0  6.482806
+    . [4,]  4  1.0 70   10  0.9 181.9592 112.46361 0.9 11.246361    0 11.246361
+    . [5,]  4  1.5 70   10  0.9 141.7100 146.83513 0.9 14.683513    0 14.683513
     .      VCi
     . [1,]  10
     . [2,]  10
@@ -1078,7 +1076,7 @@ sessionInfo()
 date()
 ```
 
-    . [1] "Wed Apr 13 08:00:28 2016"
+    . [1] "Wed Apr 13 08:02:07 2016"
 
 <hr>
 <center>
