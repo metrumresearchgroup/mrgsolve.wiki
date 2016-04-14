@@ -39,7 +39,7 @@ list.files(path, recursive=TRUE)
 code <- '
 $NMXML
 run = 1005
-project=get("path", .GlobalEnv)
+project=path
 theta=TRUE, omega=TRUE,sigma=TRUE
 olabels = s(ECL, EVC, EKA)
 slabels = s(PROP, ADD)

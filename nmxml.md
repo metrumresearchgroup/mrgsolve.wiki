@@ -28,7 +28,7 @@ We can create a `mrgsolve` control stream that will import `THETA`, `OMEGA` and 
 code <- '
 $NMXML
 run = 1005
-project=get("path", .GlobalEnv)
+project=path
 theta=TRUE, omega=TRUE,sigma=TRUE
 olabels = s(ECL, EVC, EKA)
 slabels = s(PROP, ADD)
@@ -65,11 +65,11 @@ mod
     . 
     . 
     . -------- mrgsolve model object (unix) --------
-    .   Project: /private/var/fol...dbsj0x4637ptj4hnd7kg900000gp/T/Rtmpui4mxH
+    .   Project: /private/var/fol...dbsj0x4637ptj4hnd7kg900000gp/T/Rtmp5sGGXi
     .   source:        nmxml.cpp
-    .   shared object: 13277e79a930 (loaded)
+    .   shared object: 13666f8da60f (loaded)
     . 
-    .   compile date:  04/14 14:26
+    .   compile date:  04/14 14:27
     .   Time:          start: 0 end: 96 delta: 0.1
     .   >              add: <none>
     .   >              tscale: 1
