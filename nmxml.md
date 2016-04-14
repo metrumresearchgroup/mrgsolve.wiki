@@ -50,6 +50,8 @@ $SET delta=0.1, end=96
 '
 ```
 
+**NOTE**: in order to use this code, we need to install the `XML` package.
+
 ``` r
 mod <- mcode("nmxml", code, warn=FALSE ,quiet=TRUE)
 ```
@@ -63,11 +65,11 @@ mod
     . 
     . 
     . -------- mrgsolve model object (unix) --------
-    .   Project: /private/var/fol...dbsj0x4637ptj4hnd7kg900000gp/T/RtmpwRPfmQ
+    .   Project: /private/var/fol...dbsj0x4637ptj4hnd7kg900000gp/T/Rtmpui4mxH
     .   source:        nmxml.cpp
-    .   shared object: 12eddcb5aaf (loaded)
+    .   shared object: 13277e79a930 (loaded)
     . 
-    .   compile date:  04/14 14:24
+    .   compile date:  04/14 14:26
     .   Time:          start: 0 end: 96 delta: 0.1
     .   >              add: <none>
     .   >              tscale: 1
