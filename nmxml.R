@@ -41,8 +41,8 @@ $NMXML
 run = 1005
 project=get("path", .GlobalEnv)
 theta=TRUE, omega=TRUE,sigma=TRUE
-olabels = s("ECL", "EVC", "EKA")
-slabels = s("PROP", "ADD")
+olabels = s(ECL, EVC, EKA)
+slabels = s(PROP, ADD)
 
 $MAIN
 pred_CL = THETA1*exp(ECL);

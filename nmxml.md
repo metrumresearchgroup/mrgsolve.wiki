@@ -30,8 +30,8 @@ $NMXML
 run = 1005
 project=get("path", .GlobalEnv)
 theta=TRUE, omega=TRUE,sigma=TRUE
-olabels = s("ECL", "EVC", "EKA")
-slabels = s("PROP", "ADD")
+olabels = s(ECL, EVC, EKA)
+slabels = s(PROP, ADD)
 
 $MAIN
 pred_CL = THETA1*exp(ECL);
@@ -63,11 +63,11 @@ mod
     . 
     . 
     . -------- mrgsolve model object (unix) --------
-    .   Project: /private/var/fol...dbsj0x4637ptj4hnd7kg900000gp/T/RtmpG7bcMT
+    .   Project: /private/var/fol...dbsj0x4637ptj4hnd7kg900000gp/T/RtmpwRPfmQ
     .   source:        nmxml.cpp
-    .   shared object: 12ac21ad5a83 (loaded)
+    .   shared object: 12eddcb5aaf (loaded)
     . 
-    .   compile date:  04/14 14:22
+    .   compile date:  04/14 14:24
     .   Time:          start: 0 end: 96 delta: 0.1
     .   >              add: <none>
     .   >              tscale: 1
