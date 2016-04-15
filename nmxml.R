@@ -57,7 +57,7 @@ $CMT GUT CENT PERIPH
 $TABLE
 table(CP) = (CENT/pred_V2)*(1+PROP) + ADD;
 
-$SET delta=0.1, end=96
+$SET delta=4, end=96
 '
 
 ##' __NOTE__: in order to use this code, we need to install the `XML` package.

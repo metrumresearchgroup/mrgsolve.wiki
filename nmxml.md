@@ -46,7 +46,7 @@ $CMT GUT CENT PERIPH
 $TABLE
 table(CP) = (CENT/pred_V2)*(1+PROP) + ADD;
 
-$SET delta=0.1, end=96
+$SET delta=4, end=96
 '
 ```
 
@@ -65,12 +65,12 @@ mod
     . 
     . 
     . -------- mrgsolve model object (unix) --------
-    .   Project: /private/var/fol...dbsj0x4637ptj4hnd7kg900000gp/T/Rtmp5sGGXi
+    .   Project: /private/var/fol...dbsj0x4637ptj4hnd7kg900000gp/T/Rtmp9jocM1
     .   source:        nmxml.cpp
-    .   shared object: 13666f8da60f (loaded)
+    .   shared object: 2a077ce57f6b (loaded)
     . 
-    .   compile date:  04/14 14:27
-    .   Time:          start: 0 end: 96 delta: 0.1
+    .   compile date:  04/15 00:06
+    .   Time:          start: 0 end: 96 delta: 4
     .   >              add: <none>
     .   >              tscale: 1
     . 
@@ -141,7 +141,7 @@ devtools::session_info()
     .  language (EN)                        
     .  collate  en_US.UTF-8                 
     .  tz       America/Chicago             
-    .  date     2016-04-14
+    .  date     2016-04-15
 
     . Packages ------------------------------------------------------------------
 
