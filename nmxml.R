@@ -55,7 +55,7 @@ $ADVAN4
 $CMT GUT CENT PERIPH
 
 $TABLE
-table(CP) = (CENT/pred_V2)*(1+PROP) + ADD/5;
+table(CP) = (CENT/pred_V2)*(1+PROP) + ADD/50;
 
 $SET delta=4, end=96
 '
