@@ -44,7 +44,7 @@ $ADVAN4
 $CMT GUT CENT PERIPH
 
 $TABLE
-table(CP) = (CENT/pred_V2)*(1+PROP) + ADD/50;
+table(CP) = (CENT/pred_V2)*(1+PROP) + ADD/5;
 
 $SET delta=4, end=96
 '
@@ -65,11 +65,11 @@ mod
     . 
     . 
     . -------- mrgsolve model object (unix) --------
-    .   Project: /private/var/fol...dbsj0x4637ptj4hnd7kg900000gp/T/Rtmp3G4eW1
+    .   Project: /private/var/fol...dbsj0x4637ptj4hnd7kg900000gp/T/Rtmpy4dbjk
     .   source:        nmxml.cpp
-    .   shared object: 2a796d0508df (loaded)
+    .   shared object: 2aac4dc02586 (loaded)
     . 
-    .   compile date:  04/15 00:08
+    .   compile date:  04/15 00:09
     .   Time:          start: 0 end: 96 delta: 4
     .   >              add: <none>
     .   >              tscale: 1
