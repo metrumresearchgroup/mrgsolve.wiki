@@ -25,9 +25,9 @@ knitr::opts_chunk$set(fig.align="center")
 
 ##' # Two compartment model with analytical solution
 ##' 
-##' * Use `$PKMODEL`, with `ncmt` = 2
-##' * Must specify `depot` = `TRUE` for parenteral dosing
-##' * For 2-compartment model, the default parameterization is: `CL/V2/Q/V3`; add `KA` if `depot` = `TRUE`
+##' * Use `$PKMODEL`, with `ncmt = 2`
+##' * Must specify `depot = TRUE` for parenteral dosing
+##' * For 2-compartment model, the default parameterization is: `CL/V2/Q/V3`; add `KA` if `depot = TRUE`
 
 code <- '
 $PARAM TVCL=2.5, TVVC=80, TVQ =8, TVVP = 100, TVKA=1
