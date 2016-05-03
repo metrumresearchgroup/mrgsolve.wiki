@@ -1,7 +1,4 @@
 ##' ---
-##' author: "Metrum Research Group, LLC"
-##' date: ""
-##' title: "PK model with analytical solution"
 ##' output: 
 ##'   md_document:
 ##'     variant: markdown_github
