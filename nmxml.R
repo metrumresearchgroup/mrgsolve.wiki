@@ -52,7 +52,7 @@ double KA = THETA3*exp(EKA);
 double Q = THETA4;
 double V3 = THETA5;
 
-$PMODEL ncmt=2, depot=TRUE
+$PKMODEL ncmt=2, depot=TRUE
 
 $CMT GUT CENT PERIPH
 

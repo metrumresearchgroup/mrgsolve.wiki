@@ -40,7 +40,8 @@ double KA = THETA3*exp(EKA);
 double Q = THETA4;
 double V3 = THETA5;
 
-$PMODEL ncmt=2, depot=TRUE
+$PKMODEL ncmt=2, depot=TRUE
+
 $CMT GUT CENT PERIPH
 
 $TABLE
@@ -65,11 +66,11 @@ mod
     . 
     . 
     . -------- mrgsolve model object (unix) --------
-    .   Project: /private/var/fol...dbsj0x4637ptj4hnd7kg900000gp/T/RtmpVqxRom
+    .   Project: /private/var/fol...dbsj0x4637ptj4hnd7kg900000gp/T/Rtmpttqiij
     .   source:        nmxml.cpp
-    .   shared object: af151c66c6fb (loaded)
+    .   shared object: d2f914c466fd (loaded)
     . 
-    .   compile date:  05/03 08:12
+    .   compile date:  05/03 15:48
     .   Time:          start: 0 end: 96 delta: 4
     .   >              add: <none>
     .   >              tscale: 1
