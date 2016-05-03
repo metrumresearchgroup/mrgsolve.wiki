@@ -107,6 +107,44 @@ mod %>%
 
 <img src="img/analytical-unnamed-chunk-12-1.png" style="display: block; margin: auto;" />
 
+Use `pkmodel()` for simple PK model implementation
+==================================================
+
+``` r
+mod <- pkmodel(ncmt=2, depot=TRUE) %>% Req(CP)
+```
+
+``` r
+param(mod)
+```
+
+    . 
+    .  Model parameters (N=5):
+    .  name value . name value
+    .  CL   1     | V2   20   
+    .  KA   1.1   | V3   100  
+    .  Q    20    | .    .
+
+``` r
+init(mod)
+```
+
+    . 
+    .  Model initial conditions (N=3):
+    .  name        value . name         value
+    .  CENT (2)    0     | PERIPH (3)   0    
+    .  DEPOT (1)   0     | . ...        .
+
+``` r
+mod %>%
+  param(V2 = 12, V3 = 200, Q=1) %>%
+  ev(amt=800, rate=4, cmt=2) %>%
+  mrgsim(end=3*480, delta=0.1) %>%
+  plot(log(CP) ~ .)
+```
+
+<img src="img/analytical-unnamed-chunk-16-1.png" style="display: block; margin: auto;" />
+
 `sessionInfo`
 
 ``` r

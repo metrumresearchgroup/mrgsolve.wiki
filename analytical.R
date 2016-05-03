@@ -103,6 +103,26 @@ mod %>%
   plot
 
 
+##' # Use `pkmodel()` for simple PK model implementation
+##' 
+mod <- pkmodel(ncmt=2, depot=TRUE) %>% Req(CP)
+
+#+
+param(mod)
+
+#+ 
+init(mod)
+#+
+
+mod %>%
+  param(V2 = 12, V3 = 200, Q=1) %>%
+  ev(amt=800, rate=4, cmt=2) %>%
+  mrgsim(end=3*480, delta=0.1) %>%
+  plot(log(CP) ~ .)
+
+  
+
+
 
 ##' `sessionInfo`
 sessionInfo()
