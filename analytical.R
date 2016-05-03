@@ -25,46 +25,78 @@ knitr::opts_chunk$set(fig.align="center")
 
 ##' # Two compartment model with analytical solution
 ##' 
-##' * Set `pred_CL`, `pred_V2`, `pred_Q`, and `pred_V3` in `$MAIN`
-##' * Optionally set `pred_KA` (if model has first-order absorption)
-##' * You __must__ declare 3 compartments
-##'     * You chose the names
-##'     * First: dosing depot, second: central, third: peripheral
-##' * Include `$ADVAN4` block
-##' * For one compartment model
-##'     * Include `$ADVAN2` block
-##'     * Set `pred_CL`, `pred_VC`, and maybe `pred_KA`
-##' 
+##' * Use `$PKMODEL`, with `ncmt` = 2
+##' * Must specify `depot` = `TRUE` for parenteral dosing
+##' * For 2-compartment model, the default parameterization is: `CL/V2/Q/V3`; add `KA` if `depot` = `TRUE`
+
 code <- '
 $PARAM TVCL=2.5, TVVC=80, TVQ =8, TVVP = 100, TVKA=1
 
 $CMT GUT CENT PERIPH
 
-$ADVAN4
+$PKMODEL ncmt=2, depot=TRUE
 
 $MAIN
-pred_CL = TVCL*exp(ETA(1));
-pred_V2 = TVVC;
-pred_Q =  TVQ;
-pred_V3 = TVVP*exp(ETA(2));
-pred_KA = TVKA*exp(ETA(3));
+double CL = TVCL*exp(ETA(1));
+double V2 = TVVC;
+double Q =  TVQ;
+double V3 = TVVP*exp(ETA(2));
+double KA = TVKA*exp(ETA(3));
 
 $OMEGA cor=TRUE
 0.2
 0.4 0.5
 0.1 0.1 0.2
 
-$TABLE table(CP) = CENT/pred_V2;
+$TABLE table(CP) = CENT/V2;
 '
 
 #+ message=FALSE
-mod <- mread("analytical", tempdir(), code)
+mod <- mcode("analytical-2", code)
 
 
 ##' # A population data set
 data <- expand.ev(ID=1:10, amt=1000, cmt=2, rate=50, ii=48, addl=4)
 #+
 ##' # Simulate
+set.seed(1987)
+#+
+mod %>% 
+  data_set(data) %>% 
+  Req(CP) %>%
+  mrgsim(end=480) %>% 
+  plot
+
+
+##' # One compartment model
+##' 
+##' * The default parameterization is `CL/V` and `KA` if `depot=TRUE`
+##' * In this example, we change the parameterization to `CLi/Vi/KAi` by setting `trans=11`
+##' 
+##' 
+
+code <- '
+$PARAM CL=2.5, V=80, KA=1
+
+$CMT GUT CENT 
+
+$PKMODEL ncmt=1, depot=TRUE, trans=11
+
+$MAIN
+double CLi = CL*exp(ETA(1));
+double Vi =  V;
+double KAi = KA*exp(ETA(2));
+
+$OMEGA cor=TRUE
+0.2
+0.4 0.5
+
+$TABLE table(CP) = CENT/V;
+'
+
+#+ message=FALSE
+mod <- mcode("analytical-1", code)
+
 set.seed(1987)
 #+
 mod %>% 

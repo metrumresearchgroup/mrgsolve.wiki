@@ -8,15 +8,9 @@ library(magrittr)
 Two compartment model with analytical solution
 ==============================================
 
--   Set `pred_CL`, `pred_V2`, `pred_Q`, and `pred_V3` in `$MAIN`
--   Optionally set `pred_KA` (if model has first-order absorption)
--   You **must** declare 3 compartments
-    -   You chose the names
-    -   First: dosing depot, second: central, third: peripheral
--   Include `$ADVAN4` block
--   For one compartment model
-    -   Include `$ADVAN2` block
-    -   Set `pred_CL`, `pred_VC`, and maybe `pred_KA`
+-   Use `$PKMODEL`, with `ncmt` = 2
+-   Must specify `depot` = `TRUE` for parenteral dosing
+-   For 2-compartment model, the default parameterization is: `CL/V2/Q/V3`; add `KA` if `depot` = `TRUE`
 
 ``` r
 code <- '
@@ -24,26 +18,26 @@ $PARAM TVCL=2.5, TVVC=80, TVQ =8, TVVP = 100, TVKA=1
 
 $CMT GUT CENT PERIPH
 
-$ADVAN4
+$PKMODEL ncmt=2, depot=TRUE
 
 $MAIN
-pred_CL = TVCL*exp(ETA(1));
-pred_V2 = TVVC;
-pred_Q =  TVQ;
-pred_V3 = TVVP*exp(ETA(2));
-pred_KA = TVKA*exp(ETA(3));
+double CL = TVCL*exp(ETA(1));
+double V2 = TVVC;
+double Q =  TVQ;
+double V3 = TVVP*exp(ETA(2));
+double KA = TVKA*exp(ETA(3));
 
 $OMEGA cor=TRUE
 0.2
 0.4 0.5
 0.1 0.1 0.2
 
-$TABLE table(CP) = CENT/pred_V2;
+$TABLE table(CP) = CENT/V2;
 '
 ```
 
 ``` r
-mod <- mread("analytical", tempdir(), code)
+mod <- mcode("analytical-2", code)
 ```
 
 A population data set
@@ -68,7 +62,50 @@ mod %>%
   plot
 ```
 
-<img src="analytical_files/figure-markdown_github/unnamed-chunk-9-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="analytical_files/figure-markdown_github/unnamed-chunk-9-1.png" style="display: block; margin: auto;" />
+
+One compartment model
+=====================
+
+-   The default parameterization is `CL/V` and `KA` if `depot=TRUE`
+-   In this example, we change the parameterization to `CLi/Vi/KAi` by setting `trans=11`
+
+``` r
+code <- '
+$PARAM CL=2.5, V=80, KA=1
+
+$CMT GUT CENT 
+
+$PKMODEL ncmt=1, depot=TRUE, trans=11
+
+$MAIN
+double CLi = CL*exp(ETA(1));
+double Vi =  V;
+double KAi = KA*exp(ETA(2));
+
+$OMEGA cor=TRUE
+0.2
+0.4 0.5
+
+$TABLE table(CP) = CENT/V;
+'
+```
+
+``` r
+mod <- mcode("analytical-1", code)
+
+set.seed(1987)
+```
+
+``` r
+mod %>% 
+  data_set(data) %>% 
+  Req(CP) %>%
+  mrgsim(end=480) %>% 
+  plot
+```
+
+<img src="analytical_files/figure-markdown_github/unnamed-chunk-12-1.png" style="display: block; margin: auto;" />
 
 `sessionInfo`
 
@@ -88,11 +125,11 @@ sessionInfo()
     . 
     . other attached packages:
     . [1] magrittr_1.5         dplyr_0.4.3          rbenchmark_1.0.0    
-    . [4] mrgsolve_0.5.11.9005 knitr_1.12.3        
+    . [4] mrgsolve_0.5.12.9000 knitr_1.12.27       
     . 
     . loaded via a namespace (and not attached):
-    .  [1] Rcpp_0.12.3     lattice_0.20-33 digest_0.6.9    assertthat_0.1 
-    .  [5] grid_3.2.3      R6_2.1.2        DBI_0.3.1       formatR_1.2.1  
-    .  [9] evaluate_0.8    stringi_1.0-1   lazyeval_0.1.10 rmarkdown_0.9.2
+    .  [1] Rcpp_0.12.4     lattice_0.20-33 digest_0.6.9    assertthat_0.1 
+    .  [5] grid_3.2.3      R6_2.1.2        DBI_0.3.1       formatR_1.3    
+    .  [9] evaluate_0.8.3  stringi_1.0-1   lazyeval_0.1.10 rmarkdown_0.9.6
     . [13] tools_3.2.3     stringr_1.0.0   yaml_2.1.13     parallel_3.2.3 
-    . [17] htmltools_0.3
+    . [17] htmltools_0.3.5
