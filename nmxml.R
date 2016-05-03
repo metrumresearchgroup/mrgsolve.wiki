@@ -11,7 +11,7 @@
 
 #+ echo=FALSE
 library(knitr)
-opts_chunk$set(comment='.')
+opts_chunk$set(comment='.', fig.path="img/nmxml-")
 
 
 #+ message=FALSE
@@ -19,6 +19,7 @@ library(mrgsolve)
 library(rbenchmark)
 library(dplyr)
 library(magrittr)
+
 
 #+ echo=FALSE
 knitr::opts_chunk$set(fig.align="center",fig.path="img/nmxml-")
@@ -45,17 +46,17 @@ olabels = s(ECL, EVC, EKA)
 slabels = s(PROP, ADD)
 
 $MAIN
-pred_CL = THETA1*exp(ECL);
-pred_V2 = THETA2*exp(EVC);
-pred_KA = THETA3*exp(EKA);
-pred_Q = THETA4;
-pred_V3 = THETA5;
+double CL = THETA1*exp(ECL);
+double V2 = THETA2*exp(EVC);
+double KA = THETA3*exp(EKA);
+double Q = THETA4;
+double V3 = THETA5;
 
-$ADVAN4
+$PMODEL ncmt=2, depot=TRUE
 $CMT GUT CENT PERIPH
 
 $TABLE
-table(CP) = (CENT/pred_V2)*(1+PROP) + ADD/5;
+table(CP) = (CENT/V2)*(1+PROP) + ADD/5;
 
 $SET delta=4, end=96
 '
@@ -63,7 +64,7 @@ $SET delta=4, end=96
 ##' __NOTE__: in order to use this code, we need to install the `XML` package.
 
 #+
-mod <- mcode("nmxml", code, warn=FALSE ,quiet=TRUE)
+mod <- mcode("nmxml", code, quiet=TRUE)
 #+
 mod
 #+

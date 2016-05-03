@@ -34,17 +34,17 @@ olabels = s(ECL, EVC, EKA)
 slabels = s(PROP, ADD)
 
 $MAIN
-pred_CL = THETA1*exp(ECL);
-pred_V2 = THETA2*exp(EVC);
-pred_KA = THETA3*exp(EKA);
-pred_Q = THETA4;
-pred_V3 = THETA5;
+double CL = THETA1*exp(ECL);
+double V2 = THETA2*exp(EVC);
+double KA = THETA3*exp(EKA);
+double Q = THETA4;
+double V3 = THETA5;
 
-$ADVAN4
+$PMODEL ncmt=2, depot=TRUE
 $CMT GUT CENT PERIPH
 
 $TABLE
-table(CP) = (CENT/pred_V2)*(1+PROP) + ADD/5;
+table(CP) = (CENT/V2)*(1+PROP) + ADD/5;
 
 $SET delta=4, end=96
 '
@@ -53,7 +53,7 @@ $SET delta=4, end=96
 **NOTE**: in order to use this code, we need to install the `XML` package.
 
 ``` r
-mod <- mcode("nmxml", code, warn=FALSE ,quiet=TRUE)
+mod <- mcode("nmxml", code, quiet=TRUE)
 ```
 
     . Loading required namespace: XML
@@ -65,11 +65,11 @@ mod
     . 
     . 
     . -------- mrgsolve model object (unix) --------
-    .   Project: /private/var/fol...dbsj0x4637ptj4hnd7kg900000gp/T/Rtmpy4dbjk
+    .   Project: /private/var/fol...dbsj0x4637ptj4hnd7kg900000gp/T/RtmpVqxRom
     .   source:        nmxml.cpp
-    .   shared object: 2aac4dc02586 (loaded)
+    .   shared object: af151c66c6fb (loaded)
     . 
-    .   compile date:  04/15 00:09
+    .   compile date:  05/03 08:12
     .   Time:          start: 0 end: 96 delta: 4
     .   >              add: <none>
     .   >              tscale: 1
@@ -126,7 +126,7 @@ mod %>%
   plot
 ```
 
-<img src="img/nmxml-unnamed-chunk-12-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/nmxml-unnamed-chunk-12-1.png" style="display: block; margin: auto;" />
 
 ``` r
 devtools::session_info()
@@ -141,30 +141,30 @@ devtools::session_info()
     .  language (EN)                        
     .  collate  en_US.UTF-8                 
     .  tz       America/Chicago             
-    .  date     2016-04-15
+    .  date     2016-05-03
 
     . Packages ------------------------------------------------------------------
 
-    .  package    * version     date       source        
-    .  assertthat   0.1         2013-11-08 local         
-    .  DBI          0.3.1       2014-09-24 CRAN (R 3.1.1)
-    .  devtools     1.10.0      2016-01-23 CRAN (R 3.2.1)
-    .  digest       0.6.9       2016-01-08 CRAN (R 3.2.1)
-    .  dplyr      * 0.4.3       2015-09-01 CRAN (R 3.2.1)
-    .  evaluate     0.8.3       2016-03-05 CRAN (R 3.2.3)
-    .  formatR      1.3         2016-03-05 CRAN (R 3.2.3)
-    .  htmltools    0.3.5       2016-03-21 CRAN (R 3.2.3)
-    .  knitr      * 1.12.3      2016-01-22 CRAN (R 3.2.1)
-    .  lattice      0.20-33     2015-07-14 CRAN (R 3.2.3)
-    .  lazyeval     0.1.10      2015-01-02 CRAN (R 3.1.2)
-    .  magrittr   * 1.5         2014-11-22 CRAN (R 3.1.2)
-    .  memoise      1.0.0       2016-01-29 CRAN (R 3.2.1)
-    .  mrgsolve   * 0.5.12.9000 2016-04-14 local         
-    .  R6           2.1.2       2016-01-26 CRAN (R 3.2.3)
-    .  rbenchmark * 1.0.0       2012-08-30 CRAN (R 3.0.3)
-    .  Rcpp         0.12.4      2016-03-26 CRAN (R 3.2.3)
-    .  rmarkdown    0.9.5       2016-02-22 CRAN (R 3.2.3)
-    .  stringi      1.0-1       2015-10-22 CRAN (R 3.2.1)
-    .  stringr      1.0.0       2015-04-30 CRAN (R 3.1.3)
-    .  XML          3.98-1.4    2016-03-01 CRAN (R 3.2.3)
+    .  package    * version     date       source                            
+    .  assertthat   0.1         2013-11-08 local                             
+    .  DBI          0.3.1       2014-09-24 CRAN (R 3.1.1)                    
+    .  devtools     1.10.0      2016-01-23 CRAN (R 3.2.1)                    
+    .  digest       0.6.9       2016-01-08 CRAN (R 3.2.1)                    
+    .  dplyr      * 0.4.3       2015-09-01 CRAN (R 3.2.1)                    
+    .  evaluate     0.8.3       2016-03-05 CRAN (R 3.2.3)                    
+    .  formatR      1.3         2016-03-05 CRAN (R 3.2.3)                    
+    .  htmltools    0.3.5       2016-03-21 CRAN (R 3.2.3)                    
+    .  knitr      * 1.12.27     2016-04-30 Github (yihui/knitr@77de0a4)      
+    .  lattice      0.20-33     2015-07-14 CRAN (R 3.2.3)                    
+    .  lazyeval     0.1.10      2015-01-02 CRAN (R 3.1.2)                    
+    .  magrittr   * 1.5         2014-11-22 CRAN (R 3.1.2)                    
+    .  memoise      1.0.0       2016-01-29 CRAN (R 3.2.1)                    
+    .  mrgsolve   * 0.5.12.9000 2016-05-02 local                             
+    .  R6           2.1.2       2016-01-26 CRAN (R 3.2.3)                    
+    .  rbenchmark * 1.0.0       2012-08-30 CRAN (R 3.0.3)                    
+    .  Rcpp         0.12.4      2016-03-26 CRAN (R 3.2.3)                    
+    .  rmarkdown    0.9.6       2016-04-30 Github (rstudio/rmarkdown@e07c5f6)
+    .  stringi      1.0-1       2015-10-22 CRAN (R 3.2.1)                    
+    .  stringr      1.0.0       2015-04-30 CRAN (R 3.1.3)                    
+    .  XML          3.98-1.4    2016-03-01 CRAN (R 3.2.3)                    
     .  yaml         2.1.13      2014-06-12 CRAN (R 3.0.2)
