@@ -23,7 +23,7 @@ knitr::opts_chunk$set(fig.align="center", fig.path="img/analytical-")
 ##' # Two compartment model with analytical solution
 ##' 
 ##' * Use `$PKMODEL`, with `ncmt = 2`
-##' * Must specify `depot = TRUE` for parenteral dosing
+##' * Must specify `depot = TRUE` for dosing compartment
 ##' * For 2-compartment model, the default parameterization is: `CL/V2/Q/V3`; add `KA` if `depot = TRUE`
 
 code <- '
