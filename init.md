@@ -2,6 +2,10 @@
 library(mrgsolve)
 ```
 
+    . mrgsolve: Community Edition
+
+    . www.github.com/metrumresearchgroup
+
 Summary
 =======
 
@@ -67,7 +71,7 @@ Note:
 mod %>% mrgsim %>% plot
 ```
 
-![](init_files/figure-markdown_github/unnamed-chunk-6-1.png)<!-- -->
+![](img/init-unnamed-chunk-6-1.png)
 
 **Next, we update the base initial condition for `A` to 50**
 
@@ -79,7 +83,7 @@ Note:
 mod %>% init(A = 50) %>% mrgsim %>% plot
 ```
 
-![](init_files/figure-markdown_github/unnamed-chunk-7-1.png)<!-- -->
+![](img/init-unnamed-chunk-7-1.png)
 
 **Now, turn on `IFLAG`**
 
@@ -92,13 +96,13 @@ Note:
 mod %>% param(IFLAG=1) %>% mrgsim %>% plot
 ```
 
-![](init_files/figure-markdown_github/unnamed-chunk-8-1.png)<!-- -->
+![](img/init-unnamed-chunk-8-1.png)
 
 ``` r
 mod %>% param(IFLAG=1, BASE=300) %>% mrgsim %>% plot
 ```
 
-![](init_files/figure-markdown_github/unnamed-chunk-9-1.png)<!-- -->
+![](img/init-unnamed-chunk-9-1.png)
 
 Example PK/PD model with initial condition
 ==========================================
@@ -131,7 +135,7 @@ The initial condition is set to 40 per the values of `KIN` and `KOUT`
 mod %>% mrgsim %>% plot
 ```
 
-![](init_files/figure-markdown_github/unnamed-chunk-12-1.png)<!-- -->
+![](img/init-unnamed-chunk-12-1.png)
 
 Even when we change `RESP_0` in `R`, the calculation in `$MAIN` gets the final say
 
@@ -140,7 +144,6 @@ mod %>% init(RESP=1E9) %>% mrgsim
 ```
 
     . Model:  init2.cpp 
-    . Date:   Tue Mar 15 17:27:49 2016 
     . Dim:    25 x 3 
     . Time:   0 to 24 
     . ID:     1 
@@ -150,7 +153,9 @@ mod %>% init(RESP=1E9) %>% mrgsim
     . [3,]  1    2   40
     . [4,]  1    3   40
     . [5,]  1    4   40
-    . [showing 4 significant digits]
+    . [6,]  1    5   40
+    . [7,]  1    6   40
+    . [8,]  1    7   40
 
 Remember: calling `init` will let you check to see what is going on
 ===================================================================
@@ -230,7 +235,7 @@ out <-
 plot(out, CENT~.)
 ```
 
-![](init_files/figure-markdown_github/unnamed-chunk-19-1.png)<!-- -->
+![](img/init-unnamed-chunk-19-1.png)
 
 `sessionInfo`
 =============
@@ -250,11 +255,11 @@ sessionInfo()
     . [1] stats     grDevices utils     datasets  graphics  methods   base     
     . 
     . other attached packages:
-    . [1] mrgsolve_0.5.11.9005 knitr_1.12.3        
+    . [1] mrgsolve_0.5.12.9000 knitr_1.12.27       
     . 
     . loaded via a namespace (and not attached):
-    .  [1] Rcpp_0.12.3     lattice_0.20-33 digest_0.6.9    dplyr_0.4.3    
+    .  [1] Rcpp_0.12.4     lattice_0.20-33 digest_0.6.9    dplyr_0.4.3    
     .  [5] assertthat_0.1  grid_3.2.3      R6_2.1.2        DBI_0.3.1      
-    .  [9] formatR_1.2.1   magrittr_1.5    evaluate_0.8    stringi_1.0-1  
-    . [13] lazyeval_0.1.10 rmarkdown_0.9.2 tools_3.2.3     stringr_1.0.0  
-    . [17] yaml_2.1.13     parallel_3.2.3  htmltools_0.3
+    .  [9] formatR_1.3     magrittr_1.5    evaluate_0.8.3  stringi_1.0-1  
+    . [13] lazyeval_0.1.10 rmarkdown_0.9.6 tools_3.2.3     stringr_1.0.0  
+    . [17] yaml_2.1.13     parallel_3.2.3  htmltools_0.3.5

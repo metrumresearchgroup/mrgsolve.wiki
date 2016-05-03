@@ -2,6 +2,10 @@
 library(mrgsolve)
 ```
 
+    ## mrgsolve: Community Edition
+
+    ## www.github.com/metrumresearchgroup
+
 ### About this example
 
 -   We must initialize `TOD` in `$GLOBAL` so that it has some value from the get-go
@@ -49,13 +53,13 @@ out <- mod %>% ev(amt=1000, ii=72, addl=3) %>% mrgsim(end=240, delta=0.1)
 plot(out)
 ```
 
-![](time-varying-ka_files/figure-markdown_github/unnamed-chunk-6-1.png)<!-- -->
+![](img/time-varying-kaunnamed-chunk-6-1.png)
 
 ``` r
 out %>% plot(KA~.)
 ```
 
-![](time-varying-ka_files/figure-markdown_github/unnamed-chunk-7-1.png)<!-- -->
+![](img/time-varying-kaunnamed-chunk-7-1.png)
 
 ``` r
 sessionInfo()
@@ -72,11 +76,11 @@ sessionInfo()
     . [1] stats     grDevices utils     datasets  graphics  methods   base     
     . 
     . other attached packages:
-    . [1] knitr_1.12.3         mrgsolve_0.5.11.9005
+    . [1] knitr_1.12.27        mrgsolve_0.5.12.9000
     . 
     . loaded via a namespace (and not attached):
-    .  [1] Rcpp_0.12.3     lattice_0.20-33 digest_0.6.9    dplyr_0.4.3    
+    .  [1] Rcpp_0.12.4     lattice_0.20-33 digest_0.6.9    dplyr_0.4.3    
     .  [5] assertthat_0.1  grid_3.2.3      R6_2.1.2        DBI_0.3.1      
-    .  [9] formatR_1.2.1   magrittr_1.5    evaluate_0.8    stringi_1.0-1  
-    . [13] lazyeval_0.1.10 rmarkdown_0.9.2 tools_3.2.3     stringr_1.0.0  
-    . [17] yaml_2.1.13     parallel_3.2.3  htmltools_0.3
+    .  [9] formatR_1.3     magrittr_1.5    evaluate_0.8.3  stringi_1.0-1  
+    . [13] lazyeval_0.1.10 rmarkdown_0.9.6 tools_3.2.3     stringr_1.0.0  
+    . [17] yaml_2.1.13     parallel_3.2.3  htmltools_0.3.5

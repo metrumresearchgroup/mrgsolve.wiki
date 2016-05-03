@@ -158,7 +158,7 @@ ggplot(data=df) +
   geom_point(aes(time,conc)) + ylab("Concentration") 
 ```
 
-![](simplefit_files/figure-markdown_github/unnamed-chunk-13-1.png)<!-- -->
+![](img/simplefit-unnamed-chunk-13-1.png)
 
 `sessionInfo`
 =============
@@ -178,13 +178,13 @@ sessionInfo()
     . [1] stats     grDevices utils     datasets  graphics  methods   base     
     . 
     . other attached packages:
-    . [1] knitr_1.12.3         ggplot2_2.0.0        mrgsolve_0.5.11.9005
+    . [1] knitr_1.12.27        ggplot2_2.1.0        mrgsolve_0.5.12.9000
     . [4] magrittr_1.5         dplyr_0.4.3         
     . 
     . loaded via a namespace (and not attached):
-    .  [1] Rcpp_0.12.3      digest_0.6.9     assertthat_0.1   plyr_1.8.3      
-    .  [5] grid_3.2.3       R6_2.1.2         gtable_0.1.2     DBI_0.3.1       
-    .  [9] formatR_1.2.1    scales_0.3.0     evaluate_0.8     stringi_1.0-1   
-    . [13] lazyeval_0.1.10  rmarkdown_0.9.2  labeling_0.3     tools_3.2.3     
+    .  [1] Rcpp_0.12.4      digest_0.6.9     assertthat_0.1   plyr_1.8.3      
+    .  [5] grid_3.2.3       R6_2.1.2         gtable_0.2.0     DBI_0.3.1       
+    .  [9] formatR_1.3      scales_0.4.0     evaluate_0.8.3   stringi_1.0-1   
+    . [13] lazyeval_0.1.10  rmarkdown_0.9.6  labeling_0.3     tools_3.2.3     
     . [17] stringr_1.0.0    munsell_0.4.3    yaml_2.1.13      parallel_3.2.3  
-    . [21] colorspace_1.2-6 htmltools_0.3
+    . [21] colorspace_1.2-6 htmltools_0.3.5

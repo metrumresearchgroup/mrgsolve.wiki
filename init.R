@@ -11,7 +11,7 @@
 
 #+ echo=FALSE
 library(knitr)
-opts_chunk$set(comment='.')
+opts_chunk$set(comment='.',fig.path="img/init-")
 
 
 #+

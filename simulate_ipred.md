@@ -3,7 +3,7 @@ library(MASS)
 library(mrgsolve)
 library(dplyr)
 library(knitr)
-opts_chunk$set(comment='.', fig.align="center", fig.width=6, fig.height=4)
+opts_chunk$set(comment='.', fig.align="center", fig.width=6, fig.height=4, fig.path="img/simulate_ipred-")
 ```
 
 ``` r
@@ -21,7 +21,7 @@ mod <- mrgsolve:::house()
 mod %>% Req(CP) %>% ev(amt=1000) %>% mrgsim %>% plot
 ```
 
-<img src="simulate_ipred_files/figure-markdown_github/unnamed-chunk-3-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/simulate_ipred-unnamed-chunk-3-1.png" style="display: block; margin: auto;" />
 
 Approach 1
 ==========
@@ -83,7 +83,7 @@ out1 <-
 out1 %>% plot
 ```
 
-<img src="simulate_ipred_files/figure-markdown_github/unnamed-chunk-7-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/simulate_ipred-unnamed-chunk-7-1.png" style="display: block; margin: auto;" />
 
 Approach 2
 ==========
@@ -170,7 +170,7 @@ out3 <-
 out3 %>% plot
 ```
 
-<img src="simulate_ipred_files/figure-markdown_github/unnamed-chunk-14-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/simulate_ipred-unnamed-chunk-14-1.png" style="display: block; margin: auto;" />
 
 Approach 3
 ==========
@@ -257,7 +257,7 @@ out4 <-
 plot(out4)
 ```
 
-<img src="simulate_ipred_files/figure-markdown_github/unnamed-chunk-20-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/simulate_ipred-unnamed-chunk-20-1.png" style="display: block; margin: auto;" />
 
 Let `mrgsolve` fill in the observations
 
@@ -272,4 +272,4 @@ out5 <-
 plot(out5)
 ```
 
-<img src="simulate_ipred_files/figure-markdown_github/unnamed-chunk-21-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/simulate_ipred-unnamed-chunk-21-1.png" style="display: block; margin: auto;" />

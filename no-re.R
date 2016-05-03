@@ -8,7 +8,7 @@
 library(mrgsolve)
 #+ echo=FALSE
 library(knitr)
-opts_chunk$set(comment='.')
+opts_chunk$set(comment='.', fig.path="img/no-re")
 
 ##' # About
 ##' This vignette shows how to take a model with `$OMEGA` and / or `$SIGMA` blocks and simulate

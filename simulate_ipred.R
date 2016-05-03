@@ -13,7 +13,7 @@ library(MASS)
 library(mrgsolve)
 library(dplyr)
 library(knitr)
-opts_chunk$set(comment='.', fig.align="center", fig.width=6, fig.height=4)
+opts_chunk$set(comment='.', fig.align="center", fig.width=6, fig.height=4, fig.path="img/simulate_ipred-")
 
 #+ results="hide"
 data(extran3)

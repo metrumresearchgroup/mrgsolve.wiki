@@ -9,7 +9,7 @@ library(mrgsolve)
 #+ echo=FALSE, message=FALSE
 library(dplyr)
 library(knitr)
-opts_chunk$set(comment='.')
+opts_chunk$set(comment='.', fig.path="img/tgrid-")
 
 ##' 
 ##' # Time Grid Objects in mrgsolve
