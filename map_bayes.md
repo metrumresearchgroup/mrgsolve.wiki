@@ -24,26 +24,26 @@ $SET request=""
 
 $PARAM TVCL=1.5, TVVC=23.4, ETA1=0, ETA2=0
 
-$CMT GUT CENT
+$CMT CENT
 
-$ADVAN2
+$PKMODEL ncmt=1
 
 $OMEGA 0 0
 $SIGMA 0
 
 $MAIN
-pred_CL = TVCL*exp(ETA1 + ETA(1));
-pred_VC = TVVC*exp(ETA2 + ETA(2));
+double CL = TVCL*exp(ETA1 + ETA(1));
+double V =  TVVC*exp(ETA2 + ETA(2));
 
 $TABLE 
-table(DV) = (CENT/pred_VC)*(1+EPS(1));
+table(DV) = (CENT/V)*(1+EPS(1));
 table(ETA1) = ETA(1);
 table(ETA2) = ETA(2);
 '
 ```
 
 ``` r
-mod <- mread("map", tempdir(), code)
+mod <- mcode("map", code)
 ```
 
 First, simulate some data
@@ -63,7 +63,7 @@ sigma <- matrix(0.0032)
 Just a single dose to `CENT`
 
 ``` r
-dose <- ev(amt=750,cmt=2)
+dose <- ev(amt=750,cmt=1)
 ```
 
 Take these times
@@ -90,16 +90,14 @@ sim
 ```
 
     . Model:  map.cpp 
-    . Date:   Tue Mar 15 17:27:02 2016 
     . Dim:    4 x 8 
     . Time:   0 to 24 
     . ID:     1 
     .      ID time evid amt cmt     DV   ETA1    ETA2
-    . [1,]  1  0.0    1 750   2 41.067 0.5196 -0.2728
+    . [1,]  1  0.0    1 750   1 41.067 0.5196 -0.2728
     . [2,]  1  0.5    0   0   0 42.749 0.5196 -0.2728
     . [3,]  1 12.0    0   0   0  6.932 0.5196 -0.2728
     . [4,]  1 24.0    0   0   0  1.375 0.5196 -0.2728
-    . [showing 4 significant digits]
 
 Create input for optimization
 =============================
@@ -122,7 +120,7 @@ data
 ```
 
     .   ID time evid amt cmt        DV
-    . 1  1  0.0    1 750   2 41.067037
+    . 1  1  0.0    1 750   1 41.067037
     . 2  1  0.5    0   0   0 42.749445
     . 3  1 12.0    0   0   0  6.932391
     . 4  1 24.0    0   0   0  1.374557
@@ -232,4 +230,4 @@ ggplot() +
   geom_point(data=data %>% filter(evid==0), aes(time,DV), col="darkslateblue",size=3)
 ```
 
-![](map_bayes_files/figure-markdown_github/unnamed-chunk-21-1.png)<!-- -->
+![](img/map_bayes-unnamed-chunk-21-1.png)

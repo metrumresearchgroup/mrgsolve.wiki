@@ -36,25 +36,25 @@ $SET request=""
 
 $PARAM TVCL=1.5, TVVC=23.4, ETA1=0, ETA2=0
 
-$CMT GUT CENT
+$CMT CENT
 
-$ADVAN2
+$PKMODEL ncmt=1
 
 $OMEGA 0 0
 $SIGMA 0
 
 $MAIN
-pred_CL = TVCL*exp(ETA1 + ETA(1));
-pred_VC = TVVC*exp(ETA2 + ETA(2));
+double CL = TVCL*exp(ETA1 + ETA(1));
+double V =  TVVC*exp(ETA2 + ETA(2));
 
 $TABLE 
-table(DV) = (CENT/pred_VC)*(1+EPS(1));
+table(DV) = (CENT/V)*(1+EPS(1));
 table(ETA1) = ETA(1);
 table(ETA2) = ETA(2);
 '
 
 #+ message=FALSE
-mod <- mread("map", tempdir(), code)
+mod <- mcode("map", code)
 
 
 ##' # First, simulate some data
@@ -70,7 +70,7 @@ omega.inv <- solve(omega)
 sigma <- matrix(0.0032)
 
 ##' Just a single dose to `CENT`
-dose <- ev(amt=750,cmt=2)
+dose <- ev(amt=750,cmt=1)
 
 ##' Take these times
 sampl <- c(0.5,12,24)
