@@ -21,7 +21,7 @@ library(dplyr)
 library(magrittr)
 
 #+ echo=FALSE
-knitr::opts_chunk$set(fig.align="center")
+knitr::opts_chunk$set(fig.align="center", fig.path="img/analytical-")
 
 ##' # Two compartment model with analytical solution
 ##' 

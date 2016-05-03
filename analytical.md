@@ -62,7 +62,7 @@ mod %>%
   plot
 ```
 
-<img src="analytical_files/figure-markdown_github/unnamed-chunk-9-1.png" style="display: block; margin: auto;" />
+<img src="img/analytical-unnamed-chunk-9-1.png" style="display: block; margin: auto;" />
 
 One compartment model
 =====================
@@ -105,7 +105,7 @@ mod %>%
   plot
 ```
 
-<img src="analytical_files/figure-markdown_github/unnamed-chunk-12-1.png" style="display: block; margin: auto;" />
+<img src="img/analytical-unnamed-chunk-12-1.png" style="display: block; margin: auto;" />
 
 `sessionInfo`
 
