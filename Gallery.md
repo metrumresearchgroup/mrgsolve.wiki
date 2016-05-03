@@ -7,4 +7,5 @@
 * [Simple maximum likelihood estimation](simplefit)
 * [MAP Bayes estimation with mrgsolve](map_bayes)
 * [Sampling designs with time grid objects](tgrid)
+* [Import final estimates from NONMEM with `nmxml`](nmxml)
 * [More gallery models](model-gallery)
