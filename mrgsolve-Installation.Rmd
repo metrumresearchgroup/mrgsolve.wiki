@@ -8,6 +8,16 @@ output:
     variant: markdown_github
 ---
 
+# Obtaining `mrgsolve`
+
+* Get the latest release [here](https://github.com/metrumresearchgroup/mrgsolve/releases)
+* Get the development version with the `devtools` package:
+```{r,eval=FALSE}
+library(devtools)
+devtools::install_github("metrumresearchgroup/mrgsolve", subdir="rdev")
+```
+
+
 # Dependencies
 
 ## Installing packages in `R`

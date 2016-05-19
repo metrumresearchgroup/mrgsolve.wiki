@@ -1,3 +1,4 @@
+-   [Obtaining `mrgsolve`](#obtaining-mrgsolve)
 -   [Dependencies](#dependencies)
     -   [Installing packages in `R`](#installing-packages-in-r)
     -   [Required packages](#required-packages)
@@ -14,6 +15,17 @@
     -   [Install `mrgsolve`](#install-mrgsolve)
     -   [Test the installation](#test-the-installation)
 -   [Upgrading to a new version](#upgrading-to-a-new-version)
+
+Obtaining `mrgsolve`
+====================
+
+-   Get the latest release [here](https://github.com/metrumresearchgroup/mrgsolve/releases)
+-   Get the development version with the `devtools` package:
+
+``` r
+library(devtools)
+devtools::install_github("metrumresearchgroup/mrgsolve", subdir="rdev")
+```
 
 Dependencies
 ============
@@ -129,13 +141,13 @@ install("dplyr")
 Install `mrgsolve`
 ------------------
 
-To install version `0.5.12` from the source tarball, run:
+To install version `0.5.11` from the source tarball, run:
 
 ``` r
-install.packages("mrgsolve_0.5.12.tar.gz", repos=NULL, type="source")
+install.packages("mrgsolve_0.5.11.tar.gz", repos=NULL, type="source")
 ```
 
-Note that `repos` is set to `NULL` and we are telling `R` that the package is `source`, not `binary`. Also, we assume that the `mrgsolve_0.5.12.tar.gz` file is in the current working directory.
+Note that `repos` is set to `NULL` and we are telling `R` that the package is `source`, not `binary`. Also, we assume that the `mrgsolve_0.5.11.tar.gz` file is in the current working directory.
 
 To install other versions of `mrgsolve`, use the appropriate version number in for the tarball that you are trying to install (e.g. `mrgsolve_a.b.xyz.tar.gz`).
 
