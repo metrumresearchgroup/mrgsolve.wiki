@@ -81,7 +81,7 @@ See <https://cran.r-project.org/doc/manuals/R-admin.html#The-Windows-toolset>. *
     -   Get a version that is compatible with your version of `R`
     -   Stay away from any version that is not "frozen"
     -   Whenever you change or reinstall Rtools, also re-install `Rcpp`, `RcppArmadillo` and `mrgsolve` from source (e.g. `install.packages(c("Rcpp", "RcppArmadillo"), type="source")`)
--   Compilers that do not come from the `Rtools` installer will not work when building packages for `R`. Do not even try it. **It won't work**.
+-   Compilers that do not come from the `Rtools` installer will not work when building packages for `R`. Do not even try it. **It won't work**. Make sure you are using compilers supplied by `Rtools`.
 -   After installing `Rtools`, make sure all of the required tools are properly set in your `PATH` so that `R` can find them. This is by far the most common problem that Windows users encounter when trying to install `Rtools`. [Here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues#set-a-path-for-your-r-session) is an example of how you can check and set your path in `R`. These types of changes are not persistent across `R` sessions unless you put them into your `.Renviron`file. Best practice is to let the `Rtools` installer set the path. If that is not possible go and set a system environment variable to make sure that **all** of the needed directories can be found by `R` (there are several).
 -   Make sure the `Rtools` tool chain comes **first** in your path (before any other compilers).
 -   Common error messages from incorrect Windows installs can be found [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues#error-messages-you-might-encounter)
