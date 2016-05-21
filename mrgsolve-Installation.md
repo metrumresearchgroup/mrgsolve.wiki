@@ -5,6 +5,7 @@
     -   [Suggested packages](#suggested-packages)
 -   [Compilers](#compilers)
     -   [Windows users](#windows-users)
+        -   [Please take special note](#please-take-special-note)
     -   [Mac OSX users](#mac-osx-users)
         -   [If using `R` binary from CRAN](#if-using-r-binary-from-cran)
         -   [If using `R` installed from `homebrew`](#if-using-r-installed-from-homebrew)
@@ -73,6 +74,15 @@ Windows users
 -------------
 
 See <https://cran.r-project.org/doc/manuals/R-admin.html#The-Windows-toolset>. **Read this entire appendix very carefully**. Follow the link to the Rtools website (<https://cran.r-project.org/bin/windows/Rtools/>) and read that page carefully as well.
+
+### Please take special note
+
+-   You will need to download and install [Rtools](https://cran.r-project.org/bin/windows/Rtools/)
+    -   Get a version that is compatible with your version of `R`
+    -   Stay away from any version that is not "frozen"
+    -   Whenever you change or reinstall Rtools, also re-install `Rcpp`, `RcppArmadillo` and `mrgsolve` from source (e.g. `install.packages(c("Rcpp", "RcppArmadillo"), type="source")`)
+-   After installing `Rtools`, make sure all of the required tools are properly set in your `PATH` so that `R` can find them. This is by far the most common problem that Windows users encounter when trying to install `Rtools`.
+-   Common error messages from incorrect Windows installs can be found [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues#error-messages-you-might-encounter)
 
 Mac OSX users
 -------------

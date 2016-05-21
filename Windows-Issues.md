@@ -3,7 +3,8 @@ Please share your experience with `mrgsolve` on Windows platform.  `mrgsolve` wi
 
 # Error messages you might encounter
 
-## When `R` cannot find one of the tools to build the shared object
+When `R` cannot find one of the tools to build the shared object, the 
+error message might look like this:
 
 ```
 > mod <- mcode("test",code=code)
@@ -14,6 +15,8 @@ Warning: Compile did not succeed.  Returning NULL.
 Warning message:
 running command 'R CMD SHLIB  --preclean C:/Users/kyle/AppData/Local/Temp/RtmpsLHco7/test.cpp.cpp -o C:/Users/kyle/AppData/Local/Temp/RtmpsLHco7/test23fc7d0c13bb.dll' had status 1 
 ```
+
+Note that we get warnings from make but not even any messages from the compiler.  Look for `status 127`.
 
 
 # Set a path for your `R` session
