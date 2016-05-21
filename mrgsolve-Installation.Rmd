@@ -61,6 +61,16 @@ The compilers will be used to compile `C++` and `FORTRAN` code inside the `mrgso
 ## Windows users
 See https://cran.r-project.org/doc/manuals/R-admin.html#The-Windows-toolset.  __Read this entire appendix very carefully__.  Follow the link to the Rtools website (https://cran.r-project.org/bin/windows/Rtools/) and read that page carefully as well.
 
+### Please take special note
+* You will need to download and install [Rtools](https://cran.r-project.org/bin/windows/Rtools/)
+    * Get a version that is compatible with your version of `R`
+    * Stay away from any version that is not "frozen"
+    * Whenever you change or reinstall Rtools, also re-install `Rcpp`, `RcppArmadillo` and `mrgsolve` from source (e.g. `install.packages(c("Rcpp", "RcppArmadillo"), type="source")`)
+* After installing `Rtools`, make sure all of the required tools are properly set in your `PATH` so that `R` can find them.  This is by far the most common problem that Windows users encounter when
+trying to install `Rtools`. 
+* Common error messages from incorrect Windows installs can be found [here]()
+
+
 ## Mac OSX users
 ### If using `R` binary from CRAN
 A suitable `C++` compiler is available in Xcode (https://developer.apple.com/xcode/).  Be sure to download

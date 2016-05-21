@@ -1,30 +1,39 @@
 # Issues with using `mrgsolve` on Windows platforms
 Please share your experience with `mrgsolve` on Windows platform.  `mrgsolve` will work on Windows, but we are not every day Windows users.  If you are a Windows user, any feedback you can provide (on the [Google Group](https://groups.google.com/a/metrumrg.com/forum/#!forum/mrgsolve)) would be greatly appreciated.
 
+# Error messages you might encounter
+
+## When `R` cannot find one of the tools to build the shared object
+
+```
+> mod <- mcode("test",code=code)
+Compiling test.cpp.cpp ... Warning messages:
+1: running command 'make -f "C:/PROGRA~1/R/R-32~1.5/etc/x64/Makeconf" -f "C:/PROGRA~1/R/R-32~1.5/share/make/winshlib.mk" SHLIB_LDFLAGS='$(SHLIB_CXXLDFLAGS)' SHLIB_LD='$(SHLIB_CXXLD)' SHLIB="C:/Users/kyle/AppData/Local/Temp/RtmpsLHco7/test23fc7d0c13bb.dll" WIN=64 TCLBIN=64 OBJECTS="C:/Users/kyle/AppData/Local/Temp/RtmpsLHco7/test.cpp.o" shlib-clean' had status 127 
+2: running command 'make -f "C:/PROGRA~1/R/R-32~1.5/etc/x64/Makeconf" -f "C:/PROGRA~1/R/R-32~1.5/share/make/winshlib.mk" SHLIB_LDFLAGS='$(SHLIB_CXXLDFLAGS)' SHLIB_LD='$(SHLIB_CXXLD)' SHLIB="C:/Users/kyle/AppData/Local/Temp/RtmpsLHco7/test23fc7d0c13bb.dll" WIN=64 TCLBIN=64 OBJECTS="C:/Users/kyle/AppData/Local/Temp/RtmpsLHco7/test.cpp.o"' had status 127 
+Warning: Compile did not succeed.  Returning NULL.
+Warning message:
+running command 'R CMD SHLIB  --preclean C:/Users/kyle/AppData/Local/Temp/RtmpsLHco7/test.cpp.cpp -o C:/Users/kyle/AppData/Local/Temp/RtmpsLHco7/test23fc7d0c13bb.dll' had status 1 
+```
+
 
 # Set a path for your `R` session
 You might try this to get Rtools directories into your path if you lack administrative access to your computer.  Another (better?) alternative is to use the `installr` package (https://cran.r-project.org/web/packages/installr/) [as suggested on the discussion group](https://groups.google.com/a/metrumrg.com/d/msg/mrgsolve/8VOn61MiI1M/hXDCWcIGEQAJ).
 
-Get your path
 
-    PATH <- Sys.getenv("PATH")
+````r
 
-This is not in my path
+.libPaths("c:/Rlibs")
 
-    system("which dup")
+Sys.setenv(R_LIBS="c:/Rlibs")
 
-Modify your path; put the new directory first.  __NOTE__ this update is illustrated on MAC OSX.  Update your path in a way that is specific for your system (for example: `"C:\\Program Files\\R\\R-3.2.3\\bin\\x64;c:\\Rtools\\bin;c:\\Rtools\\gcc-4.6.3\\bin` on Windows)
+path <- "C:\\Program Files\\R\\R-3.2.3\\bin\\x64;c:\\Rtools32\\bin;c:\\Rtools32\\gcc-4.6.3\\bin;"
 
-    Sys.setenv(PATH = paste0(normalizePath("~/script"), ":", PATH))
+path <- paste(path, Sys.getenv("PATH"), sep=";")
 
-    Sys.getenv("PATH")
+Sys.setenv(PATH=path)
 
-    "/Users/kyleb/script:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/usr/local/MacGPG2/bin
-
-Test again
-
-    system("which dup")
-    ## [0]
+Sys.getenv("PATH")
+````
 
 If you have a home directory defined you can set the environment in a
 file called `.Renviron`
