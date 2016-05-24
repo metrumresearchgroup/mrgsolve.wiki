@@ -66,5 +66,6 @@ This will overwrite the `PATH` environment variable that you checked in the prev
 When `R` starts up, it will read `.Renviron` and set the `PATH` environment variable (and any other environment variable you want to set here.
 
 __For more information__:
+
 See [?Startup](http://stat.ethz.ch/R-manual/R-devel/library/base/html/Startup.html)
 Also, see: [?readRenviron](http://stat.ethz.ch/R-manual/R-devel/library/base/html/readRenviron.html)
