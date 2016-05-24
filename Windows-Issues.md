@@ -38,16 +38,33 @@ Sys.setenv(PATH=path)
 Sys.getenv("PATH")
 ````
 
-If you have a home directory defined you can set the environment in a
-file called `.Renviron`
+## Manually set your path in R
+Follow these instructions for setting your system search path in `R`.  It is better if you can set `PATH` in a system-wide environment variable.  Only use the method detailed here if you are unable to make system-wide changes to `PATH`.
 
+Look for your home directory:
+```r
+Sys.getenv("HOME")
+
+[1] "C:\\Users\\kyleb\\Documents"
+```
+
+Also, check the value of `PATH` __before making any changes__ to the `.Renviron` file.
+
+```r
+Sys.getenv("PATH")
+```
+
+Open a file in your `HOME` directory called `.Renviron`.  In the `.Renviron` file, put the complete system search path, including the locations of your `Rtools` tool chain.
+
+__For example__:
+```r
+PATH="C:\\Program Files\\R\\R-3.2.3\\bin\\x64;c:\\Rtools32\\bin;c:\\Rtools32\\gcc-4.6.3\\bin;"
+```
+
+This will overwrite the `PATH` environment variable that you checked in the previous step.  Make sure you include all directories that you want in your path in this path statement. 
+
+When `R` starts up, it will read `.Renviron` and set the `PATH` environment variable (and any other environment variable you want to set here.
+
+__For more information__:
 See [?Startup](http://stat.ethz.ch/R-manual/R-devel/library/base/html/Startup.html)
-
-    ## Example .Renviron on Windows
-    R_LIBS="C:/R/library"
-    MY_TCLTK="c:/Program Files/Tcl/bin"
-
-Just set `PATH` in `.Renviron`; those directories will get put at the
-beginning of your path.
-
- Also, see: [?readRenviron](http://stat.ethz.ch/R-manual/R-devel/library/base/html/readRenviron.html)
+Also, see: [?readRenviron](http://stat.ethz.ch/R-manual/R-devel/library/base/html/readRenviron.html)
