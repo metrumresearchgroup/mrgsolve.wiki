@@ -182,7 +182,9 @@ To install other versions of `mrgsolve`, use the appropriate version number in f
 to install (e.g. `mrgsolve_a.b.xyz.tar.gz`). 
 
 
-__As an alternative__, `mrgsolve` and all depencencies can be installed with this command
+## Alternative: install via devtools
+
+`mrgsolve` and all depencencies can be installed with this command
 
 ```{r,eval=FALSE}
 library(devtools)

@@ -16,6 +16,7 @@
     -   [Setup](#setup)
     -   [Install dependencies](#install-dependencies)
     -   [Install `mrgsolve`](#install-mrgsolve)
+    -   [Alternative: install via devtools](#alternative-install-via-devtools)
     -   [Test the installation](#test-the-installation)
 -   [Upgrading to a new version](#upgrading-to-a-new-version)
 
@@ -207,7 +208,10 @@ Note that `repos` is set to `NULL` and we are telling `R` that the package is `s
 
 To install other versions of `mrgsolve`, use the appropriate version number in for the tarball that you are trying to install (e.g. `mrgsolve_a.b.xyz.tar.gz`).
 
-**As an alternative**, `mrgsolve` and all depencencies can be installed with this command
+Alternative: install via devtools
+---------------------------------
+
+`mrgsolve` and all depencencies can be installed with this command
 
 ``` r
 library(devtools)
