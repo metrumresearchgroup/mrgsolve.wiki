@@ -24,11 +24,6 @@ You might try this to get Rtools directories into your path if you lack administ
 
 
 ````r
-
-.libPaths("c:/Rlibs")
-
-Sys.setenv(R_LIBS="c:/Rlibs")
-
 path <- "C:\\Program Files\\R\\R-3.2.3\\bin\\x64;c:\\Rtools32\\bin;c:\\Rtools32\\gcc-4.6.3\\bin;"
 
 path <- paste(path, Sys.getenv("PATH"), sep=";")
