@@ -33,7 +33,7 @@ Sys.setenv(PATH=path)
 Sys.getenv("PATH")
 ````
 
-## Manually set your path in R
+## Persistent change to PATH for R
 Follow these instructions for setting your system search path in `R`.  It is better if you can set `PATH` in a system-wide environment variable.  Only use the method detailed here if you are unable to make system-wide changes to `PATH`.
 
 Look for your home directory:
