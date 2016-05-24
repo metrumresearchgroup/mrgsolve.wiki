@@ -207,6 +207,13 @@ Note that `repos` is set to `NULL` and we are telling `R` that the package is `s
 
 To install other versions of `mrgsolve`, use the appropriate version number in for the tarball that you are trying to install (e.g. `mrgsolve_a.b.xyz.tar.gz`).
 
+**As an alternative**, `mrgsolve` and all depencencies can be installed with this command
+
+``` r
+library(devtools)
+install_github("metrumresearchgroup/mrgsolve@v0.6.1", subdir="rdev", type="source")
+```
+
 Test the installation
 ---------------------
 

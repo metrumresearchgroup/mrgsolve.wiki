@@ -182,6 +182,14 @@ To install other versions of `mrgsolve`, use the appropriate version number in f
 to install (e.g. `mrgsolve_a.b.xyz.tar.gz`). 
 
 
+__As an alternative__, `mrgsolve` and all depencencies can be installed with this command
+
+```{r,eval=FALSE}
+library(devtools)
+install_github("metrumresearchgroup/mrgsolve@v0.6.1", subdir="rdev", type="source")
+```
+
+
 ## Test the installation
 ````{r,eval=FALSE}
 library(mrgsolve)
