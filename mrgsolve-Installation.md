@@ -6,6 +6,7 @@
 -   [Compilers](#compilers)
     -   [Windows users](#windows-users)
         -   [Tips for installing the `Rtools` toolchain](#tips-for-installing-the-rtools-toolchain)
+        -   [See also](#see-also)
     -   [Mac OSX users](#mac-osx-users)
         -   [If using `R` binary from CRAN](#if-using-r-binary-from-cran)
         -   [If using `R` installed from `homebrew`](#if-using-r-installed-from-homebrew)
@@ -99,9 +100,13 @@ These tips are based on many hours spent helping people install `Rtools` for Win
     -   If `PATH` is not properly set, try to set it with a system-wide environment variable
     -   If a system-wide environment variable is not posible, there are some other options [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues)
 -   Install `Rcpp`, `RcppArmadillo`, and `mrgsolve` all from source
-    -   Do this even if you think you already have them installed; it is important to re-install these pacakges **after** installing `Rtools`
+    -   Do this even if you think you already have them installed; it is important to re-install these packages **after** installing `Rtools`
     -   To install from source: `install.packages(c("Rcpp", "RcppArmadillo"), type="source")`
 -   Common error messages from incorrect Windows installs can be found [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues#error-messages-you-might-encounter)
+
+### See also
+
+-   [Rtools install instructions on the rstan github page](https://github.com/stan-dev/rstan/wiki/Install-Rtools-for-Windows)
 
 Mac OSX users
 -------------
