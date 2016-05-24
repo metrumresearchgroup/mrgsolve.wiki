@@ -109,6 +109,7 @@ Obtaining `mrgsolve`
 ====================
 
 -   Get the latest release [here](https://github.com/metrumresearchgroup/mrgsolve/releases)
+    -   To install `mrgsolve` from the downloaded package, see [instructions below](https://github.com/metrumresearchgroup/mrgsolve/wiki/mrgsolve-Installation#install-mrgsolve)
 -   Get the development version with the `devtools` package:
 
 ``` r
