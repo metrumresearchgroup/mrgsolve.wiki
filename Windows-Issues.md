@@ -61,7 +61,7 @@ __For example__:
 PATH="C:\\Program Files\\R\\R-3.2.3\\bin\\x64;c:\\Rtools32\\bin;c:\\Rtools32\\gcc-4.6.3\\bin;"
 ```
 
-This will overwrite the `PATH` environment variable that you checked in the previous step.  Make sure you include all directories that you want in your path in this path statement. 
+This will overwrite the `PATH` environment variable that you checked in the previous step.  Make sure you include __all__ directories that you want in your path in this path statement. 
 
 When `R` starts up, it will read `.Renviron` and set the `PATH` environment variable (and any other environment variable you want to set here.
 
