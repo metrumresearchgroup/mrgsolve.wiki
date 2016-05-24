@@ -73,11 +73,18 @@ The compilers will be used to compile `C++` and `FORTRAN` code inside the `mrgso
 Windows users
 -------------
 
-See <https://cran.r-project.org/doc/manuals/R-admin.html#The-Windows-toolset>. **Read this entire appendix very carefully**. Follow the link to the Rtools website (<https://cran.r-project.org/bin/windows/Rtools/>) and read that page carefully as well.
+You need to download and properly install the Windows toolset (`Rtools`). Do not use any compiler other than the one provided by the `r-project`. You **MUST** use `Rtools`. Please update to a recent version even if you think you already have it installed.
 
-Do not use any compiler other than the one provided by the `r-project`. You **MUST** use `Rtools`. Please update to a recent version even if you think you already have it installed.
+Installation instructions and download links for `Rtools` can be found in these links:
+
+-   <https://cran.r-project.org/doc/manuals/R-admin.html#The-Windows-toolset>
+-   <https://cran.r-project.org/bin/windows/Rtools/>
+
+**Please read carefully**. There isn't a lot to read here, but there are clear and easy-to-follow directions about what you need to do directly from the `R` people.
 
 ### Tips for installing the `Rtools` toolchain
+
+These tips are based on many hours spent helping people install `Rtools` for Windows properly.
 
 -   Read about [the Windows toolset](https://cran.r-project.org/doc/manuals/R-admin.html#The-Windows-toolset)
     -   Especially if things are not working for you, there is important information to be found in this link. If you haven't read this, read it now.
