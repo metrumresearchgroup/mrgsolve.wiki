@@ -8,6 +8,12 @@ output:
     variant: markdown_github
 ---
 
+# Prerequisites
+
+* `R`: https://cran.r-project.org/
+    - Currently R >= `3.1.2` is required
+* Seriously consider running in [Rstudio](https://www.rstudio.com/) if possible.  This is not required but is recommended.
+
 # Obtaining `mrgsolve`
 
 * Get the latest release [here](https://github.com/metrumresearchgroup/mrgsolve/releases)

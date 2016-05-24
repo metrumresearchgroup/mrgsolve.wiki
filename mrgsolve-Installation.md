@@ -1,3 +1,4 @@
+-   [Prerequisites](#prerequisites)
 -   [Obtaining `mrgsolve`](#obtaining-mrgsolve)
 -   [Dependencies](#dependencies)
     -   [Installing packages in `R`](#installing-packages-in-r)
@@ -17,6 +18,13 @@
     -   [Install `mrgsolve`](#install-mrgsolve)
     -   [Test the installation](#test-the-installation)
 -   [Upgrading to a new version](#upgrading-to-a-new-version)
+
+Prerequisites
+=============
+
+-   `R`: <https://cran.r-project.org/>
+    -   Currently R &gt;= `3.1.2` is required
+-   Seriously consider running in [Rstudio](https://www.rstudio.com/) if possible. This is not required but is recommended.
 
 Obtaining `mrgsolve`
 ====================
