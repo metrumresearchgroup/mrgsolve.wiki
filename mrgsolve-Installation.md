@@ -5,7 +5,7 @@
     -   [Suggested packages](#suggested-packages)
 -   [Compilers](#compilers)
     -   [Windows users](#windows-users)
-        -   [Please take special note](#please-take-special-note)
+        -   [Tips for installing the `Rtools` toolchain](#tips-for-installing-the-rtools-toolchain)
     -   [Mac OSX users](#mac-osx-users)
         -   [If using `R` binary from CRAN](#if-using-r-binary-from-cran)
         -   [If using `R` installed from `homebrew`](#if-using-r-installed-from-homebrew)
@@ -66,7 +66,7 @@ These packages may be needed to perform certain tasks in `mrgsolve`:
 Compilers
 =========
 
-Current versions of `C++` and `FORTRAN` compilers are required to use `mrgsolve`. Available compilers and requirements may vary by operating system, but **the toolchain that needs to be in place is the usual toolchain required for ordinary use of `R`** (either to compile `R` from source or to compile `R` packages from source). There is very detailed and complete information on compilers to use with `R` on the `r-project` website (<https://cran.r-project.org/doc/manuals/R-admin.html> and see links below). There are no special compiler requirements to get `mrgsolve` up and running; just install the compilers you would normally need to use with `R` and `mrgsolve` will compile and you will be able to compile your `mrgsolve` models.
+Current versions of `C++` and `FORTRAN` compilers are required to use `mrgsolve`. Available compilers and requirements may vary by operating system. Please see system-specific instructions below. But note well that **the toolchain that needs to be in place is the usual toolchain required for ordinary use of `R`** (either to compile `R` from source or to compile `R` packages from source). There is very detailed and complete information on compilers to use with `R` on the `r-project` website (<https://cran.r-project.org/doc/manuals/R-admin.html> and see links below). There are no special compiler requirements to get `mrgsolve` up and running; just install the compilers you would normally need to use with `R` and `mrgsolve` will compile and you will be able to compile your `mrgsolve` models.
 
 The compilers will be used to compile `C++` and `FORTRAN` code inside the `mrgsolve` package as well as user-created models. It is imperative that `mrgsolve` be compiled with the same compiler used to compile the user-created model. If different compilers are used, it is likely that a segmentation fault will happen. This behavior would be expected when different compilers are used.
 
@@ -75,15 +75,25 @@ Windows users
 
 See <https://cran.r-project.org/doc/manuals/R-admin.html#The-Windows-toolset>. **Read this entire appendix very carefully**. Follow the link to the Rtools website (<https://cran.r-project.org/bin/windows/Rtools/>) and read that page carefully as well.
 
-### Please take special note
+Do not use any compiler other than the one provided by the `r-project`. You **MUST** use `Rtools`. Please update to a recent version even if you think you already have it installed.
 
--   You will need to download and install [Rtools](https://cran.r-project.org/bin/windows/Rtools/)
-    -   Get a version that is compatible with your version of `R`
-    -   Stay away from any version that is not "frozen"
-    -   Whenever you change or reinstall Rtools, also re-install `Rcpp`, `RcppArmadillo` and `mrgsolve` from source (e.g. `install.packages(c("Rcpp", "RcppArmadillo"), type="source")`)
--   Compilers that do not come from the `Rtools` installer will not work when building packages for `R`. Do not even try it. **It won't work**. Make sure you are using compilers supplied by `Rtools`.
--   After installing `Rtools`, make sure all of the locations for required tools are properly included in your `PATH` so that `R` can find them. This is by far the most common problem that Windows users encounter when trying to install `Rtools`. [Here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues#set-a-path-for-your-r-session) is an example of how you can check and set your path in `R`. These types of changes are not persistent across `R` sessions unless you put them into your `.Renviron`file. Best practice is to let the `Rtools` installer set the path. If that is not possible go and set a system environment variable to make sure that **all** of the needed directories can be found by `R` (there are several).
--   Make sure the `Rtools` tool chain comes **first** in your path (before any other compilers).
+### Tips for installing the `Rtools` toolchain
+
+-   Read about [the Windows toolset](https://cran.r-project.org/doc/manuals/R-admin.html#The-Windows-toolset)
+    -   Especially if things are not working for you, there is important information to be found in this link. If you haven't read this, read it now.
+-   Download `RtoolsXX.exe`
+    -   `XX` is the version number (e.g. `Rtools32.exe`)
+    -   Get the version number that corresponds to your version of `R`
+    -   Do not get a version that is not frozen yet; experience has told us that the latest / newest version isn't at all the best
+-   Install `RtoolsXX.exe`
+    -   When you are installing, pay attention for a prompt asking about changing the `PATH`; make sure that the installer updates `PATH`
+-   Check your `PATH` environment variable in `R`
+    -   Use the command `Sys.getenv("PATH")` **in R, after restarting** to make sure the proper directories are listed there. `R` will not find the toolchain unless the `PATH` is correctly
+    -   If `PATH` is not properly set, try to set it with a system-wide environment variable
+    -   If a system-wide environment variable is not posible, there are some other options [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues)
+-   Install `Rcpp`, `RcppArmadillo`, and `mrgsolve` all from source
+    -   Do this even if you think you already have them installed; it is important to re-install these pacakges **after** installing `Rtools`
+    -   To install from source: `install.packages(c("Rcpp", "RcppArmadillo"), type="source")`
 -   Common error messages from incorrect Windows installs can be found [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues#error-messages-you-might-encounter)
 
 Mac OSX users
