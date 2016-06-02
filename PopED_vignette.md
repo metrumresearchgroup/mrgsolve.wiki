@@ -8,11 +8,6 @@ Load mrgsolve and PopED packages
 
     library(mrgsolve)
     library(PopED)
-    library(knitr)
-
-    opts_chunk$set(comment='.', fig.align="center", 
-                   fig.width=6, fig.height=4, 
-                   fig.path="img/PopEDwiki-")
 
 **Model**
 =========
@@ -128,7 +123,7 @@ to run each function so that the solutions have converged.
 
     plot_model_prediction(poped.db)
 
-<img src="img/PopEDwiki-unnamed-chunk-10-1.png" style="display: block; margin: auto;" />
+<img src="img/PopEDwiki-unnamed-chunk-11-1.png" style="display: block; margin: auto;" />
 
 **Create plot of model with variability**
 =========================================
@@ -137,7 +132,7 @@ to run each function so that the solutions have converged.
                           DV=TRUE, DV.lines=FALSE, DV.points=FALSE, separate.groups=TRUE, PRED=TRUE,
                           sample.times = TRUE, sample.times.IPRED = FALSE, sample.times.DV = FALSE)
 
-<img src="img/PopEDwiki-unnamed-chunk-11-1.png" style="display: block; margin: auto;" />
+<img src="img/PopEDwiki-unnamed-chunk-12-1.png" style="display: block; margin: auto;" />
 
 **Evaluate the FIM**
 ====================

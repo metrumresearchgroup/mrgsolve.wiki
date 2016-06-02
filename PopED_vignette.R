@@ -23,6 +23,9 @@
 #+ message=FALSE, echo=TRUE
 library(mrgsolve)
 library(PopED)
+
+
+#+ message=FALSE, echo=FALSE
 library(knitr)
 
 opts_chunk$set(comment='.', fig.align="center", 
