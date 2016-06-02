@@ -7,6 +7,6 @@
 * [Simple maximum likelihood estimation](simplefit)
 * [MAP Bayes estimation with mrgsolve](map_bayes)
 * [Sampling designs with time grid objects](tgrid)
-* [PopED with mrgsolve example](PopED-vignette)
+* [PopED with mrgsolve example](PopED_vignette)
 * [Import final estimates from NONMEM with `nmxml`](nmxml)
 * [More gallery models](model-gallery)
