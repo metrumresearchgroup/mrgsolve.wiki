@@ -3,6 +3,8 @@
 ##'   md_document:
 ##'     variant: markdown_github
 ##' ---
+
+#+ message=FALSE
 library(mrgsolve)
 #+ echo=FALSE, message=FALSE
 library(ggplot2)
