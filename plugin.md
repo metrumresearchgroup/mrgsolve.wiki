@@ -87,19 +87,19 @@ out %>% as.tbl %>% distinct(ID) %>% summary
 ```
 
     .        ID              time        RESP             KOUT       
-    .  Min.   :  1.00   Min.   :0   Min.   : 1.607   Min.   : 2.055  
-    .  1st Qu.: 25.75   1st Qu.:0   1st Qu.:16.164   1st Qu.: 2.924  
-    .  Median : 50.50   Median :0   Median :23.025   Median : 4.343  
-    .  Mean   : 50.50   Mean   :0   Mean   :24.664   Mean   : 6.418  
-    .  3rd Qu.: 75.25   3rd Qu.:0   3rd Qu.:34.199   3rd Qu.: 6.187  
-    .  Max.   :100.00   Max.   :0   Max.   :48.669   Max.   :62.226  
+    .  Min.   :  1.00   Min.   :0   Min.   : 2.237   Min.   : 2.026  
+    .  1st Qu.: 25.75   1st Qu.:0   1st Qu.:14.758   1st Qu.: 2.730  
+    .  Median : 50.50   Median :0   Median :27.768   Median : 3.601  
+    .  Mean   : 50.50   Mean   :0   Mean   :26.128   Mean   : 6.329  
+    .  3rd Qu.: 75.25   3rd Qu.:0   3rd Qu.:36.624   3rd Qu.: 6.780  
+    .  Max.   :100.00   Max.   :0   Max.   :49.370   Max.   :44.706  
     .      KOUTT        
-    .  Min.   : 0.1402  
-    .  1st Qu.: 1.0736  
-    .  Median : 1.9439  
-    .  Mean   : 3.7118  
-    .  3rd Qu.: 5.0459  
-    .  Max.   :34.6151
+    .  Min.   : 0.1302  
+    .  1st Qu.: 1.1839  
+    .  Median : 2.0788  
+    .  Mean   : 3.4245  
+    .  3rd Qu.: 3.6704  
+    .  Max.   :29.8667
 
 Distributions
 -------------
@@ -115,15 +115,15 @@ shape1 = 0.5, shape2 = 0.3
 $PLUGIN mrgx
 
 $MAIN
-double n = mrgx::rnorm(mu,sd);
-double b = mrgx::rbeta(shape1,shape2);
-double w = mrgx::rweibull(shape,scale);
-double u = mrgx::runif(A,B);
-double e = mrgx::rexp(Rate);
-double z = mrgx::rbinom(p);
+double normal      = mrgx::rnorm(mu,sd);
+double beta        = mrgx::rbeta(shape1,shape2);
+double weibull     = mrgx::rweibull(shape,scale);
+double uniform     = mrgx::runif(A,B);
+double exponential = mrgx::rexp(Rate);
+double binomial    = mrgx::rbinom(p);
 
 $CAPTURE
-n b w u e z
+normal beta weibull uniform exponential binomial
 
 '
 ```
@@ -140,27 +140,27 @@ out <- mod %>% mrgsim(end=-1, nid=100000)
 summary(out)
 ```
 
-    .        ID              time         b                e           
-    .  Min.   :     1   Min.   :0   Min.   :0.0000   Min.   : 0.00001  
-    .  1st Qu.: 25001   1st Qu.:0   1st Qu.:0.2795   1st Qu.: 0.28567  
-    .  Median : 50000   Median :0   Median :0.7449   Median : 0.69094  
-    .  Mean   : 50000   Mean   :0   Mean   :0.6244   Mean   : 0.99834  
-    .  3rd Qu.: 75000   3rd Qu.:0   3rd Qu.:0.9725   3rd Qu.: 1.38701  
-    .  Max.   :100000   Max.   :0   Max.   :1.0000   Max.   :12.26232  
-    .        n                u                w                  z       
-    .  Min.   : 87.57   Min.   :  2.00   Min.   : 0.00001   Min.   :0.00  
-    .  1st Qu.: 97.97   1st Qu.: 51.53   1st Qu.: 1.45233   1st Qu.:0.00  
-    .  Median : 99.99   Median :101.51   Median : 3.46270   Median :1.00  
-    .  Mean   : 99.99   Mean   :101.25   Mean   : 5.00435   Mean   :0.67  
-    .  3rd Qu.:102.01   3rd Qu.:151.05   3rd Qu.: 6.93276   3rd Qu.:1.00  
-    .  Max.   :113.35   Max.   :200.00   Max.   :55.87840   Max.   :1.00
+    .        ID              time        beta           binomial     
+    .  Min.   :     1   Min.   :0   Min.   :0.0000   Min.   :0.0000  
+    .  1st Qu.: 25001   1st Qu.:0   1st Qu.:0.2774   1st Qu.:0.0000  
+    .  Median : 50000   Median :0   Median :0.7469   Median :1.0000  
+    .  Mean   : 50000   Mean   :0   Mean   :0.6243   Mean   :0.6708  
+    .  3rd Qu.: 75000   3rd Qu.:0   3rd Qu.:0.9723   3rd Qu.:1.0000  
+    .  Max.   :100000   Max.   :0   Max.   :1.0000   Max.   :1.0000  
+    .   exponential            normal          uniform          weibull        
+    .  Min.   : 0.000001   Min.   : 86.24   Min.   :  2.00   Min.   : 0.00005  
+    .  1st Qu.: 0.288518   1st Qu.: 97.97   1st Qu.: 51.37   1st Qu.: 1.42738  
+    .  Median : 0.698874   Median : 99.98   Median :100.82   Median : 3.48520  
+    .  Mean   : 1.004431   Mean   : 99.99   Mean   :100.95   Mean   : 5.01864  
+    .  3rd Qu.: 1.397046   3rd Qu.:102.03   3rd Qu.:150.36   3rd Qu.: 6.98920  
+    .  Max.   :12.914873   Max.   :112.86   Max.   :200.00   Max.   :62.85797
 
 ``` r
 data <- 
   out %>% 
   as.tbl %>% 
   distinct(ID) %>%
-  gather(variable,value,b:z)
+  gather(variable,value,beta:weibull)
 ```
 
 ``` r

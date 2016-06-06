@@ -132,15 +132,15 @@ shape1 = 0.5, shape2 = 0.3
 $PLUGIN mrgx
 
 $MAIN
-double n = mrgx::rnorm(mu,sd);
-double b = mrgx::rbeta(shape1,shape2);
-double w = mrgx::rweibull(shape,scale);
-double u = mrgx::runif(A,B);
-double e = mrgx::rexp(Rate);
-double z = mrgx::rbinom(p);
+double normal      = mrgx::rnorm(mu,sd);
+double beta        = mrgx::rbeta(shape1,shape2);
+double weibull     = mrgx::rweibull(shape,scale);
+double uniform     = mrgx::runif(A,B);
+double exponential = mrgx::rexp(Rate);
+double binomial    = mrgx::rbinom(p);
 
 $CAPTURE
-n b w u e z
+normal beta weibull uniform exponential binomial
 
 '
 #+ message=FALSE
@@ -158,7 +158,7 @@ data <-
   out %>% 
   as.tbl %>% 
   distinct(ID) %>%
-  gather(variable,value,b:z)
+  gather(variable,value,beta:weibull)
 
 #+ message=FALSE
 ggplot(data, aes(value)) + 
