@@ -2,10 +2,6 @@
 library(mrgsolve)
 ```
 
-    ## mrgsolve: Community Edition
-
-    ## www.github.com/metrumresearchgroup/mrgsolve
-
 What are plugins?
 =================
 
@@ -90,20 +86,20 @@ out <- mod %>% ev(amt=100) %>% mrgsim(nid=100, end=72)
 out %>% as.tbl %>% distinct(ID) %>% summary
 ```
 
-    .        ID              time        RESP            KOUT       
-    .  Min.   :  1.00   Min.   :0   Min.   : 2.23   Min.   : 2.004  
-    .  1st Qu.: 25.75   1st Qu.:0   1st Qu.:15.51   1st Qu.: 2.479  
-    .  Median : 50.50   Median :0   Median :29.62   Median : 3.376  
-    .  Mean   : 50.50   Mean   :0   Mean   :28.73   Mean   : 4.953  
-    .  3rd Qu.: 75.25   3rd Qu.:0   3rd Qu.:40.35   3rd Qu.: 6.449  
-    .  Max.   :100.00   Max.   :0   Max.   :49.90   Max.   :44.834  
+    .        ID              time        RESP             KOUT       
+    .  Min.   :  1.00   Min.   :0   Min.   : 1.607   Min.   : 2.055  
+    .  1st Qu.: 25.75   1st Qu.:0   1st Qu.:16.164   1st Qu.: 2.924  
+    .  Median : 50.50   Median :0   Median :23.025   Median : 4.343  
+    .  Mean   : 50.50   Mean   :0   Mean   :24.664   Mean   : 6.418  
+    .  3rd Qu.: 75.25   3rd Qu.:0   3rd Qu.:34.199   3rd Qu.: 6.187  
+    .  Max.   :100.00   Max.   :0   Max.   :48.669   Max.   :62.226  
     .      KOUTT        
-    .  Min.   : 0.1731  
-    .  1st Qu.: 0.9777  
-    .  Median : 2.0120  
-    .  Mean   : 3.4196  
-    .  3rd Qu.: 3.9106  
-    .  Max.   :44.7815
+    .  Min.   : 0.1402  
+    .  1st Qu.: 1.0736  
+    .  Median : 1.9439  
+    .  Mean   : 3.7118  
+    .  3rd Qu.: 5.0459  
+    .  Max.   :34.6151
 
 Distributions
 -------------
@@ -144,20 +140,20 @@ out <- mod %>% mrgsim(end=-1, nid=100000)
 summary(out)
 ```
 
-    .        ID              time         b                e            
-    .  Min.   :     1   Min.   :0   Min.   :0.0000   Min.   : 0.000002  
-    .  1st Qu.: 25001   1st Qu.:0   1st Qu.:0.2836   1st Qu.: 0.288940  
-    .  Median : 50000   Median :0   Median :0.7487   Median : 0.690985  
-    .  Mean   : 50000   Mean   :0   Mean   :0.6261   Mean   : 1.000053  
-    .  3rd Qu.: 75000   3rd Qu.:0   3rd Qu.:0.9733   3rd Qu.: 1.384247  
-    .  Max.   :100000   Max.   :0   Max.   :1.0000   Max.   :11.638634  
-    .        n                u                 w                  z         
-    .  Min.   : 86.33   Min.   :  2.001   Min.   : 0.00001   Min.   :0.0000  
-    .  1st Qu.: 97.97   1st Qu.: 51.533   1st Qu.: 1.45587   1st Qu.:0.0000  
-    .  Median :100.00   Median :100.900   Median : 3.47867   Median :1.0000  
-    .  Mean   : 99.99   Mean   :101.029   Mean   : 5.00045   Mean   :0.6696  
-    .  3rd Qu.:102.01   3rd Qu.:150.716   3rd Qu.: 6.93933   3rd Qu.:1.0000  
-    .  Max.   :113.16   Max.   :199.999   Max.   :65.21954   Max.   :1.0000
+    .        ID              time         b                e           
+    .  Min.   :     1   Min.   :0   Min.   :0.0000   Min.   : 0.00001  
+    .  1st Qu.: 25001   1st Qu.:0   1st Qu.:0.2795   1st Qu.: 0.28567  
+    .  Median : 50000   Median :0   Median :0.7449   Median : 0.69094  
+    .  Mean   : 50000   Mean   :0   Mean   :0.6244   Mean   : 0.99834  
+    .  3rd Qu.: 75000   3rd Qu.:0   3rd Qu.:0.9725   3rd Qu.: 1.38701  
+    .  Max.   :100000   Max.   :0   Max.   :1.0000   Max.   :12.26232  
+    .        n                u                w                  z       
+    .  Min.   : 87.57   Min.   :  2.00   Min.   : 0.00001   Min.   :0.00  
+    .  1st Qu.: 97.97   1st Qu.: 51.53   1st Qu.: 1.45233   1st Qu.:0.00  
+    .  Median : 99.99   Median :101.51   Median : 3.46270   Median :1.00  
+    .  Mean   : 99.99   Mean   :101.25   Mean   : 5.00435   Mean   :0.67  
+    .  3rd Qu.:102.01   3rd Qu.:151.05   3rd Qu.: 6.93276   3rd Qu.:1.00  
+    .  Max.   :113.35   Max.   :200.00   Max.   :55.87840   Max.   :1.00
 
 ``` r
 data <- 
