@@ -161,4 +161,5 @@ ggplot(data, aes(value)) +
   geom_histogram() + 
   facet_wrap(~variable, scales="free")
 
-
+##' Other functions in the `R` namespace can be found here: 
+##' http://dirk.eddelbuettel.com/code/rcpp/html/namespaceR.html
