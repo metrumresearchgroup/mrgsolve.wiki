@@ -33,7 +33,7 @@ opts_chunk$set(comment='.', fig.path="img/plugins-")
 ##' 
 ##' * `simeta` to re-simulate `ETA` in `$MAIN`
 ##' * `Rcpp` to link to `Rcpp`
-##'     - This also makes the `R` namespace available for simulating single variates 
+##'     - This also makes the [`R` namespace](http://dirk.eddelbuettel.com/code/rcpp/html/namespaceR.html) available for simulating single variates 
 ##'     from different statistical distributions (see below)
 ##' * `RcppArmadillo` to link to `RcppArmadillo`
 ##' * `BH` to link to `BH`

@@ -16,7 +16,7 @@ What plugins are available?
 
 -   `simeta` to re-simulate `ETA` in `$MAIN`
 -   `Rcpp` to link to `Rcpp`
-    -   This also makes the `R` namespace available for simulating single variates from different statistical distributions (see below)
+    -   This also makes the [`R` namespace](http://dirk.eddelbuettel.com/code/rcpp/html/namespaceR.html) available for simulating single variates from different statistical distributions (see below)
 -   `RcppArmadillo` to link to `RcppArmadillo`
 -   `BH` to link to `BH`
 
@@ -88,20 +88,20 @@ out <- mod %>% ev(amt=100) %>% mrgsim(nid=100, end=72)
 out %>% as.tbl %>% distinct(ID) %>% summary
 ```
 
-    .        ID              time        RESP             KOUT       
-    .  Min.   :  1.00   Min.   :0   Min.   : 4.163   Min.   : 2.006  
-    .  1st Qu.: 25.75   1st Qu.:0   1st Qu.:18.588   1st Qu.: 2.661  
-    .  Median : 50.50   Median :0   Median :27.874   Median : 3.588  
-    .  Mean   : 50.50   Mean   :0   Mean   :27.928   Mean   : 4.784  
-    .  3rd Qu.: 75.25   3rd Qu.:0   3rd Qu.:37.578   3rd Qu.: 5.380  
-    .  Max.   :100.00   Max.   :0   Max.   :49.850   Max.   :24.020  
+    .        ID              time        RESP            KOUT       
+    .  Min.   :  1.00   Min.   :0   Min.   : 3.93   Min.   : 2.002  
+    .  1st Qu.: 25.75   1st Qu.:0   1st Qu.:14.85   1st Qu.: 2.617  
+    .  Median : 50.50   Median :0   Median :26.11   Median : 3.832  
+    .  Mean   : 50.50   Mean   :0   Mean   :26.24   Mean   : 5.632  
+    .  3rd Qu.: 75.25   3rd Qu.:0   3rd Qu.:38.22   3rd Qu.: 6.735  
+    .  Max.   :100.00   Max.   :0   Max.   :49.95   Max.   :25.443  
     .      KOUTT        
-    .  Min.   : 0.2767  
-    .  1st Qu.: 1.1338  
-    .  Median : 2.1892  
-    .  Mean   : 3.6770  
-    .  3rd Qu.: 4.3992  
-    .  Max.   :38.4380
+    .  Min.   : 0.2786  
+    .  1st Qu.: 0.9670  
+    .  Median : 1.8503  
+    .  Mean   : 3.0943  
+    .  3rd Qu.: 4.3943  
+    .  Max.   :20.8738
 
 Distributions
 -------------
@@ -144,18 +144,18 @@ summary(out)
 
     .        ID              time        beta           binomial     
     .  Min.   :     1   Min.   :0   Min.   :0.0000   Min.   :0.0000  
-    .  1st Qu.: 25001   1st Qu.:0   1st Qu.:0.2767   1st Qu.:0.0000  
-    .  Median : 50000   Median :0   Median :0.7471   Median :1.0000  
-    .  Mean   : 50000   Mean   :0   Mean   :0.6238   Mean   :0.6699  
-    .  3rd Qu.: 75000   3rd Qu.:0   3rd Qu.:0.9721   3rd Qu.:1.0000  
+    .  1st Qu.: 25001   1st Qu.:0   1st Qu.:0.2789   1st Qu.:0.0000  
+    .  Median : 50000   Median :0   Median :0.7449   Median :1.0000  
+    .  Mean   : 50000   Mean   :0   Mean   :0.6241   Mean   :0.6711  
+    .  3rd Qu.: 75000   3rd Qu.:0   3rd Qu.:0.9725   3rd Qu.:1.0000  
     .  Max.   :100000   Max.   :0   Max.   :1.0000   Max.   :1.0000  
     .   exponential            normal          uniform          weibull        
-    .  Min.   : 0.000006   Min.   : 85.20   Min.   :  2.00   Min.   : 0.00006  
-    .  1st Qu.: 0.288167   1st Qu.: 97.96   1st Qu.: 51.69   1st Qu.: 1.44506  
-    .  Median : 0.690810   Median :100.00   Median :101.13   Median : 3.47661  
-    .  Mean   : 0.995637   Mean   : 99.99   Mean   :101.24   Mean   : 5.01271  
-    .  3rd Qu.: 1.379038   3rd Qu.:102.01   3rd Qu.:150.78   3rd Qu.: 6.93541  
-    .  Max.   :12.133600   Max.   :113.39   Max.   :200.00   Max.   :65.71469
+    .  Min.   : 0.000001   Min.   : 88.24   Min.   :  2.00   Min.   : 0.00004  
+    .  1st Qu.: 0.287504   1st Qu.: 97.99   1st Qu.: 51.16   1st Qu.: 1.43063  
+    .  Median : 0.696874   Median :100.02   Median :101.00   Median : 3.45607  
+    .  Mean   : 1.006537   Mean   :100.01   Mean   :100.87   Mean   : 4.97041  
+    .  3rd Qu.: 1.389043   3rd Qu.:102.02   3rd Qu.:150.56   3rd Qu.: 6.86538  
+    .  Max.   :11.112144   Max.   :113.42   Max.   :200.00   Max.   :74.96149
 
 ``` r
 data <- 
