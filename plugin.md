@@ -88,25 +88,27 @@ out <- mod %>% ev(amt=100) %>% mrgsim(nid=100, end=72)
 out %>% as.tbl %>% distinct(ID) %>% summary
 ```
 
-    .        ID              time        RESP            KOUT       
-    .  Min.   :  1.00   Min.   :0   Min.   : 3.93   Min.   : 2.002  
-    .  1st Qu.: 25.75   1st Qu.:0   1st Qu.:14.85   1st Qu.: 2.617  
-    .  Median : 50.50   Median :0   Median :26.11   Median : 3.832  
-    .  Mean   : 50.50   Mean   :0   Mean   :26.24   Mean   : 5.632  
-    .  3rd Qu.: 75.25   3rd Qu.:0   3rd Qu.:38.22   3rd Qu.: 6.735  
-    .  Max.   :100.00   Max.   :0   Max.   :49.95   Max.   :25.443  
+    .        ID              time        RESP             KOUT       
+    .  Min.   :  1.00   Min.   :0   Min.   : 1.008   Min.   : 2.002  
+    .  1st Qu.: 25.75   1st Qu.:0   1st Qu.:15.234   1st Qu.: 2.861  
+    .  Median : 50.50   Median :0   Median :25.408   Median : 3.936  
+    .  Mean   : 50.50   Mean   :0   Mean   :25.309   Mean   : 6.267  
+    .  3rd Qu.: 75.25   3rd Qu.:0   3rd Qu.:34.951   3rd Qu.: 6.564  
+    .  Max.   :100.00   Max.   :0   Max.   :49.958   Max.   :99.165  
     .      KOUTT        
-    .  Min.   : 0.2786  
-    .  1st Qu.: 0.9670  
-    .  Median : 1.8503  
-    .  Mean   : 3.0943  
-    .  3rd Qu.: 4.3943  
-    .  Max.   :20.8738
+    .  Min.   : 0.2383  
+    .  1st Qu.: 0.9063  
+    .  Median : 1.6232  
+    .  Mean   : 3.5652  
+    .  3rd Qu.: 3.4453  
+    .  Max.   :66.0299
 
 Distributions
 -------------
 
-After linking to `Rcpp`, you can access any `d/q/p/r` function in the `R` namespace like this:
+After linking to `Rcpp`, you can access any `d/q/p/r` function in the `R` namespace like this. More about the `R` namespace in `Rcpp` here: <http://dirk.eddelbuettel.com/code/rcpp/html/namespaceR.html>
+
+The model code looks like this:
 
 ``` r
 code <- '
@@ -124,8 +126,9 @@ double uniform     = R::runif(A,B);
 double exponential = R::rexp(Rate);
 double binomial    = R::rbinom(1,p);
 
+
 $CAPTURE
-normal beta weibull uniform exponential binomial
+normal beta  weibull uniform exponential binomial
 
 '
 ```
@@ -144,18 +147,18 @@ summary(out)
 
     .        ID              time        beta           binomial     
     .  Min.   :     1   Min.   :0   Min.   :0.0000   Min.   :0.0000  
-    .  1st Qu.: 25001   1st Qu.:0   1st Qu.:0.2789   1st Qu.:0.0000  
-    .  Median : 50000   Median :0   Median :0.7449   Median :1.0000  
-    .  Mean   : 50000   Mean   :0   Mean   :0.6241   Mean   :0.6711  
-    .  3rd Qu.: 75000   3rd Qu.:0   3rd Qu.:0.9725   3rd Qu.:1.0000  
+    .  1st Qu.: 25001   1st Qu.:0   1st Qu.:0.2785   1st Qu.:0.0000  
+    .  Median : 50000   Median :0   Median :0.7477   Median :1.0000  
+    .  Mean   : 50000   Mean   :0   Mean   :0.6246   Mean   :0.6717  
+    .  3rd Qu.: 75000   3rd Qu.:0   3rd Qu.:0.9719   3rd Qu.:1.0000  
     .  Max.   :100000   Max.   :0   Max.   :1.0000   Max.   :1.0000  
     .   exponential            normal          uniform          weibull        
-    .  Min.   : 0.000001   Min.   : 88.24   Min.   :  2.00   Min.   : 0.00004  
-    .  1st Qu.: 0.287504   1st Qu.: 97.99   1st Qu.: 51.16   1st Qu.: 1.43063  
-    .  Median : 0.696874   Median :100.02   Median :101.00   Median : 3.45607  
-    .  Mean   : 1.006537   Mean   :100.01   Mean   :100.87   Mean   : 4.97041  
-    .  3rd Qu.: 1.389043   3rd Qu.:102.02   3rd Qu.:150.56   3rd Qu.: 6.86538  
-    .  Max.   :11.112144   Max.   :113.42   Max.   :200.00   Max.   :74.96149
+    .  Min.   : 0.000007   Min.   : 85.87   Min.   :  2.00   Min.   : 0.00001  
+    .  1st Qu.: 0.285837   1st Qu.: 97.99   1st Qu.: 50.83   1st Qu.: 1.43376  
+    .  Median : 0.685392   Median :100.02   Median :100.86   Median : 3.45824  
+    .  Mean   : 0.999202   Mean   :100.00   Mean   :100.81   Mean   : 4.99783  
+    .  3rd Qu.: 1.383863   3rd Qu.:102.03   3rd Qu.:150.74   3rd Qu.: 6.92616  
+    .  Max.   :10.905020   Max.   :113.32   Max.   :200.00   Max.   :63.57902
 
 ``` r
 data <- 
@@ -172,5 +175,3 @@ ggplot(data, aes(value)) +
 ```
 
 ![](img/plugins-unnamed-chunk-12-1.png)
-
-Other functions in the `R` namespace can be found here: <http://dirk.eddelbuettel.com/code/rcpp/html/namespaceR.html>

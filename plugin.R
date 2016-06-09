@@ -115,8 +115,10 @@ out %>% as.tbl %>% distinct(ID) %>% summary
 ##' ## Distributions
 ##' 
 ##' After linking to `Rcpp`, you can access any `d/q/p/r` function in the `R` 
-##' namespace like this:
+##' namespace like this.  More about the `R` namespace in `Rcpp` here: 
+##' http://dirk.eddelbuettel.com/code/rcpp/html/namespaceR.html
 ##' 
+##' The model code looks like this:
 ##' 
 
 
@@ -135,8 +137,9 @@ double uniform     = R::runif(A,B);
 double exponential = R::rexp(Rate);
 double binomial    = R::rbinom(1,p);
 
+
 $CAPTURE
-normal beta weibull uniform exponential binomial
+normal beta  weibull uniform exponential binomial
 
 '
 #+ message=FALSE
@@ -161,5 +164,3 @@ ggplot(data, aes(value)) +
   geom_histogram() + 
   facet_wrap(~variable, scales="free")
 
-##' Other functions in the `R` namespace can be found here: 
-##' http://dirk.eddelbuettel.com/code/rcpp/html/namespaceR.html
