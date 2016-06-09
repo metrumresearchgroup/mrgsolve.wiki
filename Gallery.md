@@ -9,4 +9,5 @@
 * [Sampling designs with time grid objects](tgrid)
 * [PopED with mrgsolve example](PopED_vignette)
 * [Import final estimates from NONMEM with `nmxml`](nmxml)
+* [Extend your model with a plugin](plugin)
 * [More gallery models](model-gallery)
