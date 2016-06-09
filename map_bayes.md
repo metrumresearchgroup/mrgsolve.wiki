@@ -23,7 +23,9 @@ One compartment model, keep it simple for now
 
 -   We do a trick where `CL=TVCL*exp(ETA1+ETA(1));` The assumption is that either `ETA1` (simulating) is zero or `ETA(1)` is zero (estimating).
 
--   We table out `ETA(1)` and `ETA(2)` so we can know the true (simulated) values.
+-   We table out `ETA(1)` and `ETA(2)` so we can know the true (simulated) values (but not both zero and not both non-zero).
+
+-   `DV` is output as a function of `EPS(1)`; this will be zero until we add in values for `$SIGMA`. But when we're estimating, we need to make sure that `EPS(1)` is zero; the prediction shouldn't have any randomness in it (just the individual prediction based on known etas.
 
 ``` r
 code <- '
@@ -60,7 +62,7 @@ First, simulate some data
 
 -   The result may look better or worse depending on what we choose here
 -   These will be used to both simulate and fit the data
--   The `cmat` call makes a 2x2 matrix where the off-diagonal is a correlation (?cmat).
+-   The `cmat` call makes a `2x2` matrix where the off-diagonal is a correlation (`?cmat`).
 
 ``` r
 omega <- cmat(0.23,-0.78, 0.62)
