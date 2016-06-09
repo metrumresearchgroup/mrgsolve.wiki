@@ -122,7 +122,9 @@ Create input for optimization
 sim %<>% as.data.frame
 ```
 
-Observed data (`y`) \* Just select `DV` from observation records
+Observed data (`y`)
+
+-   Just select `DV` from observation records
 
 ``` r
 y <- sim %>% filter(evid==0) %>% select(DV) %>% unlist %>% unname

@@ -81,6 +81,7 @@ mod <- mcode("map", code)
 
 
 ##' # First, simulate some data
+##' 
 ##' `$OMEGA` and `$SIGMA`; 
 ##' 
 ##' * The result may look better or worse depending 
@@ -129,6 +130,7 @@ sim
 ##' 
 sim %<>% as.data.frame
 ##' Observed data (`y`)
+##' 
 ##' * Just select `DV` from observation records
 ##' 
 y <- sim %>% filter(evid==0) %>% select(DV) %>% unlist %>% unname
