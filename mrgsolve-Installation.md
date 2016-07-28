@@ -188,12 +188,12 @@ install("dplyr")
 Install `mrgsolve`
 ------------------
 
-To install version `0.6.1` from the source tarball:
+To install version `0.7.1` from the source tarball:
 
 Check that you can find the tarball. For example:
 
 ``` r
-file.exists("mrgsolve_0.6.1.tar.gz")
+file.exists("mrgsolve_0.7.1.tar.gz")
 ```
 
 Use the name of the tarball that you downloaded and the path to that file. If this doesn't come back `TRUE`, modify the command (file name or path) untill `R` can find it.
@@ -201,10 +201,10 @@ Use the name of the tarball that you downloaded and the path to that file. If th
 Install:
 
 ``` r
-install.packages("mrgsolve_0.6.1.tar.gz", repos=NULL, type="source")
+install.packages("mrgsolve_0.7.1.tar.gz", repos=NULL, type="source")
 ```
 
-Note that `repos` is set to `NULL` and we are telling `R` that the package is `source`, not `binary`. Also, we assume that the `mrgsolve_0.6.1.tar.gz` file is in the current working directory (see previous check).
+Note that `repos` is set to `NULL` and we are telling `R` that the package is `source`, not `binary`. Also, we assume that the `mrgsolve_0.7.1.tar.gz` file is in the current working directory (see previous check).
 
 To install other versions of `mrgsolve`, use the appropriate version number in for the tarball that you are trying to install (e.g. `mrgsolve_a.b.xyz.tar.gz`).
 
@@ -215,7 +215,7 @@ Alternative: install via devtools
 
 ``` r
 library(devtools)
-install_github("metrumresearchgroup/mrgsolve@v0.6.1", subdir="rdev", type="source")
+install_github("metrumresearchgroup/mrgsolve@v0.7.1", subdir="rdev", type="source")
 ```
 
 Test the installation
