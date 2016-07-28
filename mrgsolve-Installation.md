@@ -23,7 +23,7 @@ Prerequisites
 
 Compilers
 ====================
-There is a [separate wiki page](compilers) for information on compilers required to use `mrgsolve`.  Please visit that page and make sure the compiler is properly installed before proceeding to the next steps.
+There is a [separate wiki page](compilers-and-mrgsolve) for information on compilers required to use `mrgsolve`.  Please visit that page and make sure the compiler is properly installed before proceeding to the next steps.
 
 
 
