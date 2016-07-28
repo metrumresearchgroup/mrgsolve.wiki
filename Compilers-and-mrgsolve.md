@@ -1,6 +1,3 @@
-Compilers and `mrgsolve`
-=========
-
 Current versions of `C++` and `FORTRAN` compilers are required to use `mrgsolve`. Available compilers and requirements may vary by operating system. Please see system-specific instructions below. But note well that **the toolchain that needs to be in place is the usual toolchain required for ordinary use of `R`** (either to compile `R` from source or to compile `R` packages from source). There is very detailed and complete information on compilers to use with `R` on the `r-project` website (<https://cran.r-project.org/doc/manuals/R-admin.html> and see links below). There are no special compiler requirements to get `mrgsolve` up and running; just install the compilers you would normally need to use with `R` and `mrgsolve` will compile and you will be able to compile your `mrgsolve` models.
 
 The compilers will be used to compile `C++` and `FORTRAN` code inside the `mrgsolve` package as well as user-created models. It is imperative that `mrgsolve` be compiled with the same compiler used to compile the user-created model. If different compilers are used, it is likely that a segmentation fault will happen. This behavior would be expected when different compilers are used.
