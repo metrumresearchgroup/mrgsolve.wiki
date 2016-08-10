@@ -75,3 +75,38 @@ Unix users
 ----------
 
 UNIX usually include `C++` and `FORTRAN` compliers. If not, install `gcc`.
+
+
+## Test your compiler
+Here is some code that you can run in an `R` script (in `Rstudio`) that will help you test if your `C++` compiler is properly installed.  You should be able to run `R CMD SHLIB` without any errors. This will not test your `FORTRAN` compiler. 
+
+```r
+code <- 'extern "C" {void test() {double x=2.1; x = x+1;}}\n'
+cat(file="R_Cpp_Test.cpp", code)
+system("R CMD SHLIB R_Cpp_Test.cpp")
+```
+
+The output might look like this on Mac:
+
+```r
+/usr/bin/clang++  -Wall -O2 -Qunused-arguments -Wpedantic -I/Library/Frameworks/R.framework/Resources/include -DNDEBUG  
+-I/usr/local/include -I/usr/local/include/freetype2 -I/opt/X11/include    -fPIC  -Wall -mtune=core2 -g -O2  -c
+ R_Cpp_Test.cpp -o R_Cpp_Test.o
+/usr/bin/clang++ -Wall -O2 -Qunused-arguments -Wpedantic -dynamiclib -Wl,-headerpad_max_install_names -undefined
+dynamic_lookup -single_module -multiply_defined suppress -L/Library/Frameworks/R.framework/Resources/lib -L/usr/local/lib
+-o R_Cpp_Test.so R_Cpp_Test.o -F/Library/Frameworks/R.framework/.. -framework R -Wl,-framework -Wl,CoreFoundation
+```
+
+The output might look like this on Windows:
+```r
+# coming soon
+```
+
+The output might look like this on Linux:
+```r
+g++ -I/usr/share/R/include -DNDEBUG      -fpic  -g -O2 -fstack-protector --param=ssp-buffer-size=4 -Wformat -Wformat-
+security -Werror=format-security -D_FORTIFY_SOURCE=2 -g  -c R_Cpp_Test.cpp -o R_Cpp_Test.o
+g++ -shared -L/usr/lib/R/lib -Wl,-Bsymbolic-functions -Wl,-z,relro -o R_Cpp_Test.so R_Cpp_Test.o -L/usr/lib/R/lib -lR
+```
+
+__If running the simple example code presented here, it means your compiler is not properly installed.__  Please touch base with us on the [issue tracker](https://github.com/metrumresearchgroup/mrgsolve/issues) for help.
