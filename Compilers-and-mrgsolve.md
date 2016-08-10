@@ -85,8 +85,8 @@ Here is some code that you can run in an `R` script (in `Rstudio`) that will hel
 
 ### Test your `C++` compiler
 ```r
-code <- 'extern "C" {void test() {double x=2.1; x = x+1;}}\n'
-cat(file="R_Cpp_Test.cpp", code)
+ccode <- 'extern "C" {void test() {double x=2.1; x = x+1;}}\n'
+cat(file="R_Cpp_Test.cpp", ccode)
 system("R CMD SHLIB R_Cpp_Test.cpp")
 ```
 
