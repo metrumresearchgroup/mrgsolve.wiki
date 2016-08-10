@@ -2,7 +2,7 @@ Current versions of `C++` and `FORTRAN` compilers are required to use `mrgsolve`
 
 The compilers will be used to compile `C++` and `FORTRAN` code inside the `mrgsolve` package as well as user-created models. It is imperative that `mrgsolve` be compiled with the same compiler used to compile the user-created model. If different compilers are used, it is likely that a segmentation fault will happen. This behavior would be expected when different compilers are used.
 
-If you did install the compilers and still cannot install `mrgsolve` or compile a model in `R`, please see the [section on testing your compilers](
+If you did install the compilers and still cannot install `mrgsolve` or compile a model in `R`, please see the [section on testing your compilers](https://github.com/metrumresearchgroup/mrgsolve/wiki/Compilers-and-mrgsolve#test-your-compilers).  This will give you some simple example code that is independent of `mrgsolve` that will only run if the compiler is installed properly.
 
 __Please post__ on the [issue tracker](https://github.com/metrumresearchgroup/mrgsolve/issues) if you have questions about compiler requirements.
 
