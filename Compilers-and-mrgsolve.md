@@ -103,7 +103,8 @@ dynamic_lookup -single_module -multiply_defined suppress -L/Library/Frameworks/R
 
 The output might look like this on Windows:
 ```r
-# coming soon
+c:/Rtools/mingw_64/bin/g++  -I"C:/Users/YSU/R-33~1.1/include" -DNDEBUG     -I"d:/Compiler/gcc-4.9.3/local330/include"     -O2 -Wall  -mtune=core2 -c R_Cpp_Test.cpp -o R_Cpp_Test.o
+c:/Rtools/mingw_64/bin/g++ -shared -s -static-libgcc -o R_Cpp_Test.dll tmp.def R_Cpp_Test.o -Ld:/Compiler/gcc-4.9.3/local330/lib/x64 -Ld:/Compiler/gcc-4.9.3/local330/lib -LC:/Users/YSU/R-33~1.1/bin/x64 -lR
 ```
 
 The output might look like this on Linux:
@@ -144,7 +145,8 @@ framework R -Wl,-framework -Wl,CoreFoundation
 
 Result on Windows:
 ```r
-#coming soon
+c:/Rtools/mingw_64/bin/gfortran      -O2  -mtune=core2 -c R_FORTRAN_Test.f -o R_FORTRAN_Test.o
+c:/Rtools/mingw_64/bin/gcc -shared -s -static-libgcc -o R_FORTRAN_Test.dll tmp.def R_FORTRAN_Test.o -Ld:/Compiler/gcc-4.9.3/local330/lib/x64 -Ld:/Compiler/gcc-4.9.3/local330/lib -lgfortran -lm -lquadmath -LC:/Users/YSU/R-33~1.1/bin/x64 -lR
 ```
 
 Result on Linux:
