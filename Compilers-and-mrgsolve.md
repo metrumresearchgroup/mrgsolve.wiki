@@ -62,7 +62,7 @@ To get `gfortran` for Mac OSX specificially, first please note if you are using 
 
 1.  `gfortran` for Mavericks build:
     -   <https://r.research.att.com/libs/gfortran-4.8.2-darwin13.tar.bz2>
-    -   And see: <https://cran.r-project.org/doc/manuals/R-admin.html#FOOT56>
+    -   And see: <https://cran.r-project.org/doc/manuals/R-admin.html#FOOT57>
 
 2.  `gfortran` for Snow Leopard build:
     -   gfortran-4.2.3.dmg at <https://cran.r-project.org/bin/macosx/tools/>
