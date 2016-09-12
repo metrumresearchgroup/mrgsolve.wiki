@@ -72,6 +72,7 @@ To get `gfortran` for Mac OSX specificially, first please note if you are using 
 3.  To use an alternative `gfortran` compiler: 
     -  Edit your `HOME/.R/Makevars` file and set `F77` to point to a different `gfortran` compiler
     -  Link:  <https://cran.r-project.org/doc/manuals/R-admin.html#Customizing-package-compilation>
+    -  Example: <https://github.com/metrumresearchgroup/mrgsolve/issues/116#issuecomment-246503682>
 
 
 ### If using `R` installed from `homebrew`
