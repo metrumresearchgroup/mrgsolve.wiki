@@ -58,7 +58,7 @@ Carefully read the following for information:
 1.  <https://cran.r-project.org/doc/manuals/R-admin.html#OS-X>
 2.  <https://cran.r-project.org/doc/manuals/R-admin.html#Installing-R-under-OS-X>
 
-To get `gfortran` for Mac OSX specificially, first please note if you are using a Mavericks build or Snow Leopard build (your choice of gfortran compiler will depend on this).
+To get `gfortran` for Mac OSX specificially, first please note if you are using a Mavericks build or Snow Leopard build (your choice of gfortran compiler will depend on this).  We recommend the `gfortran` compiler with which `R` is built.  There is a third option listed below if you desire to use a non-standard `gfortran` implementation.
 
 1.  `gfortran` for Mavericks build:
     -   `R` is built with `gfortran-4.8`
@@ -68,6 +68,7 @@ To get `gfortran` for Mac OSX specificially, first please note if you are using 
 2.  `gfortran` for Snow Leopard build:
     -   `R` is built with `gfortran-4.2.3`
     -   Link to gfortran-4.2.3.dmg: <https://cran.r-project.org/bin/macosx/tools/>
+
 3.  To use an alternative `gfortran` compiler: 
     -  Edit your `HOME/.R/Makevars` file and set `F77` to point to a different `gfortran` compiler
     -  Link:  <https://cran.r-project.org/doc/manuals/R-admin.html#Customizing-package-compilation>
