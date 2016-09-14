@@ -32,7 +32,9 @@ $OMEGA cor=TRUE
 0.4 0.5
 0.1 0.1 0.2
 
-$TABLE table(CP) = CENT/V2;
+$TABLE double CP = CENT/V2;
+
+$CAPTURE CP
 '
 ```
 
@@ -87,7 +89,9 @@ $OMEGA cor=TRUE
 0.2
 0.4 0.5
 
-$TABLE table(CP) = CENT/V;
+$TABLE double CP = CENT/V;
+
+$CAPTURE CP
 '
 ```
 
@@ -151,7 +155,7 @@ mod %>%
 sessionInfo()
 ```
 
-    . R version 3.2.3 (2015-12-10)
+    . R version 3.3.0 (2016-05-03)
     . Platform: x86_64-apple-darwin13.4.0 (64-bit)
     . Running under: OS X 10.9.5 (Mavericks)
     . 
@@ -162,12 +166,16 @@ sessionInfo()
     . [1] stats     grDevices utils     datasets  graphics  methods   base     
     . 
     . other attached packages:
-    . [1] magrittr_1.5         dplyr_0.4.3          rbenchmark_1.0.0    
-    . [4] mrgsolve_0.5.12.9000 knitr_1.12.27       
+    . [1] magrittr_1.5        dplyr_0.5.0         rbenchmark_1.0.0   
+    . [4] mrgsolve_0.7.6.9005 knitr_1.14         
     . 
     . loaded via a namespace (and not attached):
-    .  [1] Rcpp_0.12.4     lattice_0.20-33 digest_0.6.9    assertthat_0.1 
-    .  [5] grid_3.2.3      R6_2.1.2        DBI_0.3.1       formatR_1.3    
-    .  [9] evaluate_0.8.3  stringi_1.0-1   lazyeval_0.1.10 rmarkdown_0.9.6
-    . [13] tools_3.2.3     stringr_1.0.0   yaml_2.1.13     parallel_3.2.3 
-    . [17] htmltools_0.3.5
+    .  [1] Rcpp_0.12.7               lattice_0.20-34          
+    .  [3] digest_0.6.10             assertthat_0.1.0.99      
+    .  [5] grid_3.3.0                R6_2.1.3                 
+    .  [7] DBI_0.5                   formatR_1.4              
+    .  [9] evaluate_0.9              stringi_1.1.1            
+    . [11] lazyeval_0.2.0            RcppArmadillo_0.7.400.2.0
+    . [13] rmarkdown_1.0             tools_3.3.0              
+    . [15] stringr_1.1.0             yaml_2.1.13              
+    . [17] htmltools_0.3.5           tibble_1.2
