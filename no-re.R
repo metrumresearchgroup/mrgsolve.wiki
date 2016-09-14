@@ -38,7 +38,8 @@ $OMEGA cor=TRUE
 $OMEGA
 0.5
 
-$TABLE table(CP) = CENT/pred_VC;
+$TABLE double CP = CENT/pred_VC;
+$CAPTURE CP
 '
 
 

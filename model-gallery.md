@@ -51,7 +51,9 @@ About this model specification code
     dxdt_GUT = -KA*GUT;
     dxdt_CENT = KA*GUT - (CL/VC)*CENT;
 
-    $TABLE table(CP) = CENT/VC;
+    $TABLE double CP = CENT/VC;
+
+    $CAPTURE CP
     '
 
 Compile and load
@@ -63,11 +65,11 @@ Compile and load
     . 
     . 
     . -------- mrgsolve model object (unix) --------
-    .   Project: /private/var/fol...dbsj0x4637ptj4hnd7kg900000gp/T/RtmpEayrCE
+    .   Project: /private/var/fol...dbsj0x4637ptj4hnd7kg900000gp/T/RtmpQWNziF
     .   source:        gallery1.cpp
-    .   shared object: f25327e72f6e (loaded)
+    .   shared object: -so-96bd39edb02a (loaded)
     . 
-    .   compile date:  03/24 22:01
+    .   compile date:  
     .   Time:          start: 0 end: 24 delta: 0.1
     .   >              add: <none>
     .   >              tscale: 1
@@ -87,22 +89,23 @@ Run with initial value
 
     plot(out)
 
-<img src="img/mogel-gallery-unnamed-chunk-7-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/mogel-gallery-unnamed-chunk-7-1.png" style="display: block; margin: auto;" />
 
     out
 
     . Model:  gallery1.cpp 
-    . Date:   Thu Mar 24 22:01:12 2016 
     . Dim:    721 x 5 
     . Time:   0 to 72 
     . ID:     1 
-    .      ID time    GUT  CENT    CP
-    . [1,]  1  0.0 1000.0   0.0 0.000
-    . [2,]  1  0.1  941.8  58.1 2.075
-    . [3,]  1  0.2  886.9 112.5 4.019
-    . [4,]  1  0.3  835.3 163.6 5.841
-    . [5,]  1  0.4  786.6 211.3 7.547
-    . [showing 4 significant digits]
+    .      ID time    GUT  CENT     CP
+    . [1,]  1  0.0 1000.0   0.0  0.000
+    . [2,]  1  0.1  941.8  58.1  2.075
+    . [3,]  1  0.2  886.9 112.5  4.019
+    . [4,]  1  0.3  835.3 163.6  5.841
+    . [5,]  1  0.4  786.6 211.3  7.547
+    . [6,]  1  0.5  740.8 256.0  9.145
+    . [7,]  1  0.6  697.7 297.9 10.639
+    . [8,]  1  0.7  657.0 337.1 12.038
 
 Run with `events` object
 ------------------------
@@ -111,7 +114,7 @@ Run with `events` object
 
     plot(out)
 
-<img src="img/mogel-gallery-unnamed-chunk-10-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/mogel-gallery-unnamed-chunk-10-1.png" style="display: block; margin: auto;" />
 
 The events object was just a simple data set that looks like this
 
@@ -119,8 +122,8 @@ The events object was just a simple data set that looks like this
     dosing
 
     . Events:
-    .   time cmt evid  amt ii addl
-    . 1    0   1    1 1000 12   15
+    .   time cmt  amt ii addl evid
+    . 1    0   1 1000 12   15    1
 
 Run with data set
 -----------------
@@ -140,15 +143,15 @@ specify more people, etc...
 
     plot(out, CP~time|factor(dose),scales="same")
 
-<img src="img/mogel-gallery-unnamed-chunk-14-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/mogel-gallery-unnamed-chunk-14-1.png" style="display: block; margin: auto;" />
 
 PK model with different bioavability and dosing lag time
 ========================================================
 
 About this model specification code
 
--   Set `_F(n)` and `_ALAG(n)` in `$MAIN`
--   Since `_F(1)` is set to `F1` and `_ALAG(1)` is set to `ALG`; since
+-   Set `F_CENT` and `ALAG_CENT` in `$MAIN`
+-   Since `F_CENT` is set to `F1` and `ALAG_CENT` is set to `ALG`; since
     `F1` and `ALG` are named in `$PARAM`, we can update them on the `R`
     side either through `param` or in an input data set that is also
     determined on the `R` side of things
@@ -163,18 +166,20 @@ About this model specification code
     $CMT CENT
 
     $MAIN
-    _F(1) = 1;
+    F_CENT = 1;
 
     // Formulation 2 has lower bioavailability
-    if(FORM==2) _F(1) = F1;
+    if(FORM==2) F_CENT = F1;
 
     // Same lag time across formulations
-    _ALAG(1) = ALG;
+    ALAG_CENT = ALG;
 
 
     $ODE dxdt_CENT = - (CL/VC)*CENT;
 
-    $TABLE table(CP) = CENT/VC;
+    $TABLE double CP = CENT/VC;
+
+    $CAPTURE CP
 
     '
 
@@ -204,7 +209,7 @@ set and listed in `$PARAM`
 
     plot(out, CP~time|factor(FORM),group=ALG, scales="same", auto.key=list(columns=4))
 
-<img src="img/mogel-gallery-unnamed-chunk-18-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/mogel-gallery-unnamed-chunk-18-1.png" style="display: block; margin: auto;" />
 
 PK model with residual error
 ============================
@@ -234,9 +239,9 @@ About this model specification code
     dxdt_GUT = -KA*GUT;
     dxdt_CENT = KA*GUT - (CL/VC)*CENT;
 
-    $CAPTURE CP
+    $CAPTURE CP DV
 
-    $TABLE table(DV) = CP*exp(EPS(1));
+    $TABLE double DV = CP*exp(EPS(1));
     '
 
     mod <- mread("ruv", tempdir(), code) 
@@ -246,7 +251,7 @@ About this model specification code
 
     ggplot(data=out, aes(x=time)) + geom_point(aes(y=DV),size=3) + geom_line(aes(y=CP), col="firebrick",lwd=1)
 
-<img src="img/mogel-gallery-unnamed-chunk-22-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/mogel-gallery-unnamed-chunk-22-1.png" style="display: block; margin: auto;" />
 
 Indirect response model driven by continuous PK
 ===============================================
@@ -297,7 +302,7 @@ About this model specification code
 
     plot(out)
 
-<img src="img/mogel-gallery-unnamed-chunk-24-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/mogel-gallery-unnamed-chunk-24-1.png" style="display: block; margin: auto;" />
 
 Indirect response model driven by metric summarizing exposure
 =============================================================
@@ -336,20 +341,20 @@ About this model specification code
 
 Make a template data set with `evid`=2 and `AUC` to drive the PD model
 
-    data <- ev(ID=1,evid=2,AUC=15, ii=48,addl=0) %then% ev(ID=1,evid=2,AUC=0)
+    data <- ev(ID=1,evid=2,AUC=15, ii=48,addl=0,amt=0) %then% ev(ID=1,evid=2,AUC=0,amt=0)
 
     data
 
     . Events:
-    .   ID time cmt evid AUC ii addl
-    . 1  1    0   1    2  15 48    0
-    . 2  1   48   1    2   0  0    0
+    .   ID time cmt AUC ii addl amt evid
+    . 1  1    0   1  15 48    0   0    2
+    . 2  1   48   1   0  0    0   0    2
 
     out <- mod %>% data_set(data) %>% obsonly %>% mrgsim(end=120)
 
     plot(out)
 
-<img src="img/mogel-gallery-unnamed-chunk-29-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/mogel-gallery-unnamed-chunk-29-1.png" style="display: block; margin: auto;" />
 
 Effect compartment model
 ========================
@@ -378,8 +383,10 @@ About this model specification code
     dxdt_CE = KEO*(CP-CE);
 
     $TABLE
-    table(EFFECT) = E0 - EMAX*CE/(CE+EC50);
-    table(CP) = CENT/VC;
+    double EFFECT = E0 - EMAX*CE/(CE+EC50);
+    CP = CENT/VC;
+
+    $CAPTURE EFFECT CP
     '
 
     mod <- mread("effcmt", tempdir(), code)
@@ -390,7 +397,7 @@ Simulate a snigle 200 unit dose
 
     plot(out)
 
-<img src="img/mogel-gallery-unnamed-chunk-33-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/mogel-gallery-unnamed-chunk-33-1.png" style="display: block; margin: auto;" />
 
 Simulate steady state PK/PD under Q12 hour dosing
 
@@ -399,7 +406,7 @@ Simulate steady state PK/PD under Q12 hour dosing
 
     plot(out)
 
-<img src="img/mogel-gallery-unnamed-chunk-35-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/mogel-gallery-unnamed-chunk-35-1.png" style="display: block; margin: auto;" />
 
 Population PK model with covariates and `IOV`
 =============================================
@@ -445,11 +452,11 @@ About this control stream
     dxdt_CENT = KAi*GUT - (CLi/VCi)*CENT;
 
     $TABLE
-    table(CP) = CENT/VCi;
-    table(ETA1) = ETA(1);
-    table(ETA2) = ETA(2);
+    double CP = CENT/VCi;
+    double ETA1 = ETA(1);
+    double ETA2 = ETA(2);
 
-    $CAPTURE IOV
+    $CAPTURE IOV CP ETA1 ETA2
     '
 
     mod <- mread("gallery4", tempdir(), code)
@@ -460,9 +467,9 @@ Set up dosing events; occasion 2 is the second dose
     dose
 
     . Events:
-    .   time cmt evid amt OCC
-    . 1    0   1    1 300   1
-    . 2   48   1    1 300   2
+    .   time cmt amt OCC evid
+    . 1    0   1 300   1    1
+    . 2   48   1 300   2    1
 
 ETAs are all zeros per the model specification code
 
@@ -470,7 +477,7 @@ ETAs are all zeros per the model specification code
 
     plot(out)
 
-<img src="img/mogel-gallery-unnamed-chunk-40-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/mogel-gallery-unnamed-chunk-40-1.png" style="display: block; margin: auto;" />
 
 Update `$OMEGA`
 
@@ -506,13 +513,13 @@ ETAs
 
     plot(out,ETA1+ETA2+IOV~time|factor(ID),scales="same", layout=c(5,3))
 
-<img src="img/mogel-gallery-unnamed-chunk-44-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/mogel-gallery-unnamed-chunk-44-1.png" style="display: block; margin: auto;" />
 
 PK
 
     plot(out,CP~time|factor(ID),scales="same", layout=c(5,1))
 
-<img src="img/mogel-gallery-unnamed-chunk-45-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/mogel-gallery-unnamed-chunk-45-1.png" style="display: block; margin: auto;" />
 
 Just look at WT with no IIV/IOV
 
@@ -527,7 +534,7 @@ Just look at WT with no IIV/IOV
       ggplot(data=., aes(x=time, y=CP,col=WT,group=ID)) + 
       geom_line(lwd=1)
 
-<img src="img/mogel-gallery-unnamed-chunk-49-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/mogel-gallery-unnamed-chunk-49-1.png" style="display: block; margin: auto;" />
 
 Cmin versus weight
 
@@ -535,7 +542,7 @@ Cmin versus weight
       ggplot(data=.,aes(x=WT,y=CP)) + 
       geom_line(lwd=1) + geom_point(size=3) + xlab("Cmin")
 
-<img src="img/mogel-gallery-unnamed-chunk-50-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/mogel-gallery-unnamed-chunk-50-1.png" style="display: block; margin: auto;" />
 
 PK with dialysis sessions 3 times per week
 ==========================================
@@ -563,7 +570,9 @@ About this control stream
 
     dxdt_CENT = KA*GUT -  (CL + CLadd*DIAL)*CENT/VC;
 
-    $TABLE table(CP) = CENT/VC;
+    $TABLE double CP = CENT/VC;
+
+    $CAPTURE CP
     '
 
     mod <- mread("dialysis", tempdir(), code) %>% update(end=336, delta=0.25)
@@ -610,11 +619,11 @@ Doses and dialysis
 
     plot(out)
 
-<img src="img/mogel-gallery-unnamed-chunk-59-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/mogel-gallery-unnamed-chunk-59-1.png" style="display: block; margin: auto;" />
 
 PK plot with dialysis sessions marked in red
 
-    . Joining by: c("ID", "time")
+    . Joining, by = c("ID", "time")
 
     out %>% as.tbl %>% filter(time <=7*24) %>%
       ggplot(data=., aes(x=time, y=CP)) + geom_line(lwd=1) + 
@@ -622,7 +631,7 @@ PK plot with dialysis sessions marked in red
 
     . Warning: Removed 1 rows containing missing values (geom_path).
 
-<img src="img/mogel-gallery-unnamed-chunk-61-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/mogel-gallery-unnamed-chunk-61-1.png" style="display: block; margin: auto;" />
 
 References
 ==========
@@ -636,7 +645,7 @@ Session Info
 
     sessionInfo()
 
-    . R version 3.2.3 (2015-12-10)
+    . R version 3.3.0 (2016-05-03)
     . Platform: x86_64-apple-darwin13.4.0 (64-bit)
     . Running under: OS X 10.9.5 (Mavericks)
     . 
@@ -647,21 +656,27 @@ Session Info
     . [1] stats     grDevices utils     datasets  graphics  methods   base     
     . 
     . other attached packages:
-    . [1] tidyr_0.4.1          magrittr_1.5         mrgsolve_0.5.11.9005
-    . [4] dplyr_0.4.3          ggplot2_2.0.0        knitr_1.12.3        
-    . [7] lattice_0.20-33     
+    . [1] tidyr_0.6.0         magrittr_1.5        mrgsolve_0.7.6.9005
+    . [4] dplyr_0.5.0         ggplot2_2.1.0       knitr_1.14         
+    . [7] lattice_0.20-34    
     . 
     . loaded via a namespace (and not attached):
-    .  [1] Rcpp_0.12.3      munsell_0.4.3    colorspace_1.2-6 R6_2.1.2        
-    .  [5] stringr_1.0.0    plyr_1.8.3       tools_3.2.3      parallel_3.2.3  
-    .  [9] grid_3.2.3       gtable_0.1.2     DBI_0.3.1        htmltools_0.3   
-    . [13] yaml_2.1.13      lazyeval_0.1.10  digest_0.6.9     assertthat_0.1  
-    . [17] formatR_1.2.1    evaluate_0.8     rmarkdown_0.9.2  labeling_0.3    
-    . [21] stringi_1.0-1    scales_0.3.0
+    .  [1] Rcpp_0.12.7               munsell_0.4.3            
+    .  [3] colorspace_1.2-6          R6_2.1.3                 
+    .  [5] RcppArmadillo_0.7.400.2.0 stringr_1.1.0            
+    .  [7] plyr_1.8.4                tools_3.3.0              
+    .  [9] grid_3.3.0                gtable_0.2.0             
+    . [11] DBI_0.5                   htmltools_0.3.5          
+    . [13] lazyeval_0.2.0            yaml_2.1.13              
+    . [15] digest_0.6.10             assertthat_0.1.0.99      
+    . [17] tibble_1.2                formatR_1.4              
+    . [19] evaluate_0.9              rmarkdown_1.0            
+    . [21] labeling_0.3              stringi_1.1.1            
+    . [23] scales_0.4.0
 
     date()
 
-    . [1] "Thu Mar 24 22:01:23 2016"
+    . [1] "Wed Sep 14 15:33:23 2016"
 
 <hr>
 <center>

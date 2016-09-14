@@ -32,12 +32,12 @@ Our starting material consists of post-hoc EBE
 head(ipar)
 ```
 
-    .   ID    CL    VC     KA
-    . 1  1 1.050 47.80 0.8390
-    . 2  2 0.730 30.10 0.0684
-    . 3  3 2.820 23.80 0.1180
-    . 4  4 0.552 26.30 0.4950
-    . 5  5 0.483  4.36 0.1220
+    .   ID
+    . 1  1
+    . 2  2
+    . 3  3
+    . 4  4
+    . 5  5
 
 Notice that I have `CL`, `VC` and `KA` already in the parameter list
 
@@ -94,19 +94,19 @@ Merge `ipar` on to `data`. This is same idea as two-stage PK/PD modeling: you ra
 dat <- left_join(data,ipar)
 ```
 
-    . Joining by: "ID"
+    . Joining, by = "ID"
 
 ``` r
 head(dat)
 ```
 
-    .   ID time cmt evid  amt addl ii rate   CL   VC    KA
-    . 1  1    0   1    1 1000    3 24    0 1.05 47.8 0.839
-    . 2  1    0   0    0    0    0  0    0 1.05 47.8 0.839
-    . 3  1    1   0    0    0    0  0    0 1.05 47.8 0.839
-    . 4  1    2   0    0    0    0  0    0 1.05 47.8 0.839
-    . 5  1    3   0    0    0    0  0    0 1.05 47.8 0.839
-    . 6  1    4   0    0    0    0  0    0 1.05 47.8 0.839
+    .   ID time cmt evid  amt addl ii rate
+    . 1  1    0   1    1 1000    3 24    0
+    . 2  1    0   0    0    0    0  0    0
+    . 3  1    1   0    0    0    0  0    0
+    . 4  1    2   0    0    0    0  0    0
+    . 5  1    3   0    0    0    0  0    0
+    . 6  1    4   0    0    0    0  0    0
 
 ``` r
 out2 <- 
@@ -120,13 +120,13 @@ head(out2)
 
     . Model:  housemodel
 
-    .      ID time       DV
-    . [1,]  1    0  0.00000
-    . [2,]  1    0  0.00000
-    . [3,]  1    1 11.73250
-    . [4,]  1    2 16.54770
-    . [5,]  1    3 18.37918
-    . [6,]  1    4 18.92669
+    .   ID time       DV
+    . 1  1    0  0.00000
+    . 2  1    0  0.00000
+    . 3  1    1 33.91488
+    . 4  1    2 42.47580
+    . 5  1    3 43.48092
+    . 6  1    4 42.28701
 
 In this setup, approach 1 and approach 2 give identical results
 
@@ -147,16 +147,16 @@ doses <- dat %>% filter(evid !=0)
 doses
 ```
 
-    .   ID time cmt evid  amt addl ii rate    CL    VC     KA
-    . 1  1    0   1    1 1000    3 24    0 1.050 47.80 0.8390
-    . 2  2    0   2    1 1000    0  0   20 0.730 30.10 0.0684
-    . 3  3    0   1    1 1000    0  0    0 2.820 23.80 0.1180
-    . 4  3   24   1    1  500    0  0    0 2.820 23.80 0.1180
-    . 5  3   48   1    1  500    0  0    0 2.820 23.80 0.1180
-    . 6  3   72   1    1 1000    0  0    0 2.820 23.80 0.1180
-    . 7  4    0   2    1 2000    2 48  100 0.552 26.30 0.4950
-    . 8  5    0   1    1 1000    0  0    0 0.483  4.36 0.1220
-    . 9  5   24   1    1 5000    0  0   60 0.483  4.36 0.1220
+    .   ID time cmt evid  amt addl ii rate
+    . 1  1    0   1    1 1000    3 24    0
+    . 2  2    0   2    1 1000    0  0   20
+    . 3  3    0   1    1 1000    0  0    0
+    . 4  3   24   1    1  500    0  0    0
+    . 5  3   48   1    1  500    0  0    0
+    . 6  3   72   1    1 1000    0  0    0
+    . 7  4    0   2    1 2000    2 48  100
+    . 8  5    0   1    1 1000    0  0    0
+    . 9  5   24   1    1 5000    0  0   60
 
 Now, simulate and let mrgsolve fill in the observations; might be useful if you have really sparse observations. We do this for VPCs and individual plots of `DV`, `IPRED`, and `PRED`.
 
@@ -195,13 +195,16 @@ pred_KA = TVKA*exp(ETA2 + ETA(2));
 
 $OMEGA
 1 2
-$TABLE table(DV) = CENT/pred_VC;
+$TABLE double DV = CENT/pred_VC;
+$CAPTURE DV
 '
 ```
 
 ``` r
 mod <- mread("approach3", tempdir(),code)
 ```
+
+    . Warning: Invalid blocks found: ADVAN2
 
 I'm just going to simulate this:
 
@@ -228,7 +231,7 @@ Now, you can do it like approach 1 or 2 above:
 etadata <- left_join(data,myetas)
 ```
 
-    . Joining by: "ID"
+    . Joining, by = "ID"
 
 ``` r
 head(etadata)

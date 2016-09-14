@@ -100,6 +100,8 @@ cat(readLines("pkpdExample.cpp"), sep="\n")
     . 
     . dxdt_RESP = KIN*(1-INH) - RESP*KOUT;
     . 
+    . $TABLE CP = CENT/VC;
+    . 
     . $CAPTURE CP
 
 Compile and load
@@ -136,7 +138,7 @@ out
 plot(out)
 ```
 
-<img src="img/howdo-unnamed-chunk-10-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-10-1.png" style="display: block; margin: auto;" />
 
 About the model specification file
 ==================================
@@ -148,8 +150,8 @@ For more information, see `?modelspec`. A brief overview is included below.
 3.  <font id="dsbb">`$CMT`</font> allows you to name the compartments in the model. The compartment names should not conflict with parameter names. The order in which the compartments are declared also defines the compartment numbers (only needed for determining dosing events).
 4.  <font id="alert">`$MAIN`</font> functions like `$PK`, allowing you to interact with the input data and derive new variables prior to solving the differential equations on the current data record. The code in this block must be valid C++ code, so every line must end with `;`.
 5.  <font id="alert">`$ODE`</font> is the code block where you can specify the differential equations. This will be `C++` code, so every line must end with `;`. The left hand side is `dxtd_CMT`, where `CMT` is the compartment name. You should write a differential equation for every compartment (even if it is only `dxdt_CMT = 0;`). Notice that we make reference to data items like `GUT` (the amount in the `GUT` compartment) and `KA` (the absorption rate constant) that we specified in `$PARAM`.
-6.  <font id="alert">`$TABLE`</font> allows you to include derived quantities in the simulated output. Use the `table` macro. Note: do not table compartment quantities (like `CENT`). These will show up in simulated output by default. `$TABLE` must also be syntactically correct `C++` code.
-7.  <font id="dsbb">`$CAPTURE`</font> allows shorthand way to table several model variables.
+6.  <font id="alert">`$TABLE`</font> allows you to include derived quantities in the simulated output. `$TABLE` must also be syntactically correct `C++` code.
+7.  <font id="dsbb">`$CAPTURE`</font> allows users to capture variables into simulated output.
 
 <font id="alert">NOTE:</font> Code blocks in <font color="firebrick">red</font> are blocks containing `C++` code; every line in these blocks should end with `;`.
 
@@ -254,15 +256,15 @@ head(out, n=8)
 
     . Model:  pkpdExample
 
-    .      ID time          GUT     CENT     RESP       CP
-    . [1,]  1 0.00 1.000000e+02  0.00000 50.00000 0.000000
-    . [2,]  1 0.25 7.408182e+01 25.62108 47.57083 1.024843
-    . [3,]  1 0.50 5.488116e+01 44.04414 43.32944 1.761765
-    . [4,]  1 1.00 3.011942e+01 66.32014 35.93824 2.652806
-    . [5,]  1 2.00 9.071795e+00 80.70864 29.19983 3.228345
-    . [6,]  1 3.00 2.732372e+00 79.92624 27.87119 3.197050
-    . [7,]  1 6.00 7.465859e-02 63.56512 30.06104 2.542605
-    . [8,]  1 9.00 2.039951e-03 48.87600 33.09350 1.955040
+    .   ID time          GUT     CENT     RESP       CP
+    . 1  1 0.00 1.000000e+02  0.00000 50.00000 0.000000
+    . 2  1 0.25 7.408182e+01 25.62108 47.57083 1.024843
+    . 3  1 0.50 5.488116e+01 44.04414 43.32944 1.761765
+    . 4  1 1.00 3.011942e+01 66.32014 35.93824 2.652806
+    . 5  1 2.00 9.071795e+00 80.70864 29.19983 3.228345
+    . 6  1 3.00 2.732372e+00 79.92624 27.87119 3.197050
+    . 7  1 6.00 7.465859e-02 63.56512 30.06104 2.542605
+    . 8  1 9.00 2.039951e-03 48.87600 33.09350 1.955040
 
 Request certain outputs
 -----------------------
@@ -303,7 +305,7 @@ Coerce output to different `R` objects
 --------------------------------------
 
 ``` r
-out <- mod %>% init(GUT=100) %>% mrgsim %>% limit(time <=2)
+out <- mod %>% init(GUT=100) %>% mrgsim %>% filter(time <=2)
 ```
 
 ``` r
@@ -340,10 +342,9 @@ as.matrix(out)
 dplyr::as.tbl(out)
 ```
 
-    . Source: local data frame [9 x 6]
-    . 
+    . # A tibble: 9 × 6
     .      ID  time        GUT     CENT     RESP       CP
-    .   (dbl) (dbl)      (dbl)    (dbl)    (dbl)    (dbl)
+    .   <dbl> <dbl>      <dbl>    <dbl>    <dbl>    <dbl>
     . 1     1  0.00 100.000000  0.00000 50.00000 0.000000
     . 2     1  0.25  74.081822 25.62108 47.57083 1.024843
     . 3     1  0.50  54.881164 44.04414 43.32944 1.761765
@@ -382,7 +383,7 @@ mod %>%
   plot(CP~.)
 ```
 
-<img src="img/howdo-unnamed-chunk-24-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-24-1.png" style="display: block; margin: auto;" />
 
 Create some event objects using the `ev` function
 
@@ -396,16 +397,16 @@ load
 ```
 
     . Events:
-    .   time cmt evid  amt
-    . 1    0   1    1 1000
+    .   time cmt  amt evid
+    . 1    0   1 1000    1
 
 ``` r
 maint
 ```
 
     . Events:
-    .   time cmt evid amt ii addl
-    . 1    6   1    1 200 12  100
+    .   time cmt amt ii addl evid
+    . 1    6   1 200 12  100    1
 
 This looks like a mini data set with no observation records. When we simulate with this events object, the dosing events are implemented and observations are filled in by the grid of observation times set in the model object.
 
@@ -416,9 +417,9 @@ load + maint
 ```
 
     . Events:
-    .   time cmt evid  amt ii addl
-    . 1    0   1    1 1000  0    0
-    . 2    6   1    1  200 12  100
+    .   time cmt  amt evid ii addl
+    . 1    0   1 1000    1  0    0
+    . 2    6   1  200    1 12  100
 
 or use the `%then%` operator to have one set of events start when another set finishes.
 
@@ -432,9 +433,9 @@ per1 %then% per2
 ```
 
     . Events:
-    .   time cmt evid amt ii addl
-    . 1   12   1    1 600 24    9
-    . 2  252   1    1 300 12   19
+    .   time cmt amt ii addl evid
+    . 1   12   1 600 24    9    1
+    . 2  252   1 300 12   19    1
 
 ``` r
 cross <- per1 %then% per2 %then% ev(amt=5000,rate=50)
@@ -445,10 +446,10 @@ cross
 ```
 
     . Events:
-    .   time cmt evid  amt ii addl rate
-    . 1   12   1    1  600 24    9    0
-    . 2  252   1    1  300 12   19    0
-    . 3  492   1    1 5000  0    0   50
+    .   time cmt  amt ii addl evid rate
+    . 1   12   1  600 24    9    1    0
+    . 2  252   1  300 12   19    1    0
+    . 3  492   1 5000  0    0    1   50
 
 To simulate with an events object, pass in via `ev`
 
@@ -460,7 +461,7 @@ out <- mod %>% ev(cross) %>% mrgsim(end=700)
 plot(out, RESP+CP~.)
 ```
 
-<img src="img/howdo-unnamed-chunk-31-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-31-1.png" style="display: block; margin: auto;" />
 
 Implement events via data set
 -----------------------------
@@ -500,7 +501,7 @@ out <- mod %>% data_set(extran1) %>% mrgsim(end=240)
 plot(out, CP+RESP~time|factor(ID))
 ```
 
-<img src="img/howdo-unnamed-chunk-35-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-35-1.png" style="display: block; margin: auto;" />
 
 `mrgsolve` simulates each subject with the time grid found in the model object
 
@@ -513,9 +514,9 @@ mod
     . -------- mrgsolve model object (unix) --------
     .   Project: /Users/kyleb/git/mrgsolve.wiki
     .   source:        pkpdExample.cpp
-    .   shared object: 10f12590b446 (loaded)
+    .   shared object: -so-94ea22b787e1 (loaded)
     . 
-    .   compile date:  04/13 08:01
+    .   compile date:  
     .   Time:          start: 0 end: 24 delta: 0.25
     .   >              add: <none>
     .   >              tscale: 1
@@ -572,7 +573,7 @@ out <- mod %>% data_set(exTheoph) %>% mrgsim
 plot(out, CP~time|factor(ID), type='b')
 ```
 
-<img src="img/howdo-unnamed-chunk-41-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-41-1.png" style="display: block; margin: auto;" />
 
 See the `obsaug` argument to `mrgsim` to pad the output with extra observations when simulating from a data set that includes `evid` 0 and `evid` 1 records.
 
@@ -636,7 +637,7 @@ out <- mod %>%
 plot(out,CP~., auto.key=list(columns=3))
 ```
 
-<img src="img/howdo-unnamed-chunk-46-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-46-1.png" style="display: block; margin: auto;" />
 
 Manipulate the value of parameters in the simulation
 ====================================================
@@ -688,7 +689,7 @@ All 10 subjects in `exidata` show up in the simulation
 plot(out)
 ```
 
-<img src="img/howdo-unnamed-chunk-50-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-50-1.png" style="display: block; margin: auto;" />
 
 If we pass in the events object with and `idata` data set, those events are implemented in every `ID` in `idata`
 
@@ -700,7 +701,7 @@ out <- mod %>% idata_set(exidata) %>% ev(amt=100,ii=24, addl=5) %>% mrgsim(end=2
 plot(out, CP+RESP~.)
 ```
 
-<img src="img/howdo-unnamed-chunk-52-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-52-1.png" style="display: block; margin: auto;" />
 
 Pass in parameters on the data set
 ----------------------------------
@@ -729,7 +730,7 @@ It is certainly possible to take the approach to simulate and it may be necessar
 mod %>% data_set(extran3) %>% mrgsim %>% plot
 ```
 
-<img src="img/howdo-unnamed-chunk-55-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-55-1.png" style="display: block; margin: auto;" />
 
 However, note that we developed `idata` data sets and data sets without the need to include observation records to ease the data assembly burden in case your simulation can be accommodated using the convenience features.
 
@@ -779,7 +780,7 @@ out
 plot(out, CP~time|factor(FOO), scales="same")
 ```
 
-<img src="img/howdo-unnamed-chunk-58-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-58-1.png" style="display: block; margin: auto;" />
 
 Here is one way to do sensitivity analysis on `CL` and `VC`
 
@@ -795,7 +796,7 @@ mod %>% idata_set(idata) %>%
   plot(.,CP~time|factor(VC), groups=CL,scales="same")
 ```
 
-<img src="img/howdo-unnamed-chunk-60-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-60-1.png" style="display: block; margin: auto;" />
 
 Do simulations with more complexity
 ===================================
@@ -833,7 +834,7 @@ out <- mod %>%
 plot(out)
 ```
 
-<img src="img/howdo-unnamed-chunk-64-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-64-1.png" style="display: block; margin: auto;" />
 
 Do population simulation
 ------------------------
@@ -857,11 +858,11 @@ $OMEGA 0 0
 $SIGMA 0
 
 $TABLE
-table(IPRED) = CENT/VCi;
-table(DV) = table(IPRED)*exp(EPS(1));
-table(ETA1) = ETA(1);
+double IPRED = CENT/VCi;
+double DV = IPRED*exp(EPS(1));
+double ETA1 = ETA(1);
 
-$CAPTURE CLi VCi
+$CAPTURE CLi VCi IPRED DV ETA1
 '
 ```
 
@@ -875,29 +876,29 @@ see(mod)
 
     . 
     . Model file:  popExample.cpp 
-    . 
-    . $PARAM  KA = 0.5, TVCL = 1, TVVC = 30, WT=70
-    . $CMT GUT CENT
-    . $SET end=36, delta=0.5
-    . 
-    . $MAIN
-    . double CLi = exp(log(TVCL) + 0.75*log(WT/70) + ETA(1));
-    . double VCi = exp(log(TVVC) +      log(WT/70) + ETA(2));
-    . 
-    . $ODE
-    . dxdt_GUT = -KA*GUT;
-    . dxdt_CENT = KA*GUT - (CLi/VCi)*CENT;
-    . 
-    . $OMEGA 0 0
-    . 
-    . $SIGMA 0
-    . 
-    . $TABLE
-    . table(IPRED) = CENT/VCi;
-    . table(DV) = table(IPRED)*exp(EPS(1));
-    . table(ETA1) = ETA(1);
-    . 
-    . $CAPTURE CLi VCi
+    .  
+    .  $PARAM  KA = 0.5, TVCL = 1, TVVC = 30, WT=70
+    .  $CMT GUT CENT
+    .  $SET end=36, delta=0.5
+    .  
+    .  $MAIN
+    .  double CLi = exp(log(TVCL) + 0.75*log(WT/70) + ETA(1));
+    .  double VCi = exp(log(TVVC) +      log(WT/70) + ETA(2));
+    .  
+    .  $ODE
+    .  dxdt_GUT = -KA*GUT;
+    .  dxdt_CENT = KA*GUT - (CLi/VCi)*CENT;
+    .  
+    .  $OMEGA 0 0
+    .  
+    .  $SIGMA 0
+    .  
+    .  $TABLE
+    .  double IPRED = CENT/VCi;
+    .  double DV = IPRED*exp(EPS(1));
+    .  double ETA1 = ETA(1);
+    .  
+    .  $CAPTURE CLi VCi IPRED DV ETA1
     . 
 
 ETAs are 0 because we haven't set $OMEGA yet
@@ -910,15 +911,15 @@ mod %>% ev(amt=100) %>% mrgsim
     . Dim:    74 x 9 
     . Time:   0 to 36 
     . ID:     1 
-    .      ID time    GUT  CENT CLi    DV ETA1 IPRED VCi
-    . [1,]  1  0.0   0.00  0.00   1 0.000    0 0.000  30
-    . [2,]  1  0.0 100.00  0.00   1 0.000    0 0.000  30
-    . [3,]  1  0.5  77.88 21.93   1 0.731    0 0.731  30
-    . [4,]  1  1.0  60.65 38.64   1 1.288    0 1.288  30
-    . [5,]  1  1.5  47.24 51.31   1 1.710    0 1.710  30
-    . [6,]  1  2.0  36.79 60.82   1 2.027    0 2.027  30
-    . [7,]  1  2.5  28.65 67.88   1 2.263    0 2.263  30
-    . [8,]  1  3.0  22.31 73.04   1 2.435    0 2.435  30
+    .      ID time    GUT  CENT CLi VCi IPRED    DV ETA1
+    . [1,]  1  0.0   0.00  0.00   1  30 0.000 0.000    0
+    . [2,]  1  0.0 100.00  0.00   1  30 0.000 0.000    0
+    . [3,]  1  0.5  77.88 21.93   1  30 0.731 0.731    0
+    . [4,]  1  1.0  60.65 38.64   1  30 1.288 1.288    0
+    . [5,]  1  1.5  47.24 51.31   1  30 1.710 1.710    0
+    . [6,]  1  2.0  36.79 60.82   1  30 2.027 2.027    0
+    . [7,]  1  2.5  28.65 67.88   1  30 2.263 2.263    0
+    . [8,]  1  3.0  22.31 73.04   1  30 2.435 2.435    0
 
 Add a correlation matrix to the model object. The matrix must be 2x2 (as we coded in the control stream) or an error will result.
 
@@ -930,7 +931,7 @@ out <- mod %>% ev(amt=100) %>% omat(cmat(0.1, 0.7,0.3)) %>% mrgsim(nid=12)
 plot(out)
 ```
 
-<img src="img/howdo-unnamed-chunk-70-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-70-1.png" style="display: block; margin: auto;" />
 
 `cmat` gave us a correlation of 0.7 between \(\eta_{CL}\) and \(\eta_{VC}\)
 
@@ -1002,35 +1003,24 @@ out <- mod %>%
 ```
 
 ``` r
-limit(out, WT==70)
+filter(out, WT==70)
 ```
 
-    . Knobs simulation run summary:
-
-    . Model:  popExample 
-    . Batch (head): 
-    .   WT TVVC TVCL ID
-    . 1 40   10  0.9  1
-    . 2 50   10  0.9  2
-    . 3 60   10  0.9  3
-    . 4 70   10  0.9  4
-    . 5 80   10  0.9  5
-    . [ WT TVVC TVCL ]
-    . 
-    . Head:
-    .      ID time WT TVVC TVCL      GUT      CENT CLi        DV ETA1     IPRED
-    . [1,]  4  0.0 70   10  0.9   0.0000   0.00000 0.9  0.000000    0  0.000000
-    . [2,]  4  0.0 70   10  0.9 300.0000   0.00000 0.9  0.000000    0  0.000000
-    . [3,]  4  0.5 70   10  0.9 233.6402  64.82806 0.9  6.482806    0  6.482806
-    . [4,]  4  1.0 70   10  0.9 181.9592 112.46361 0.9 11.246361    0 11.246361
-    . [5,]  4  1.5 70   10  0.9 141.7100 146.83513 0.9 14.683513    0 14.683513
-    .      VCi
-    . [1,]  10
-    . [2,]  10
-    . [3,]  10
-    . [4,]  10
-    . [5,]  10
-    . [ WT TVVC TVCL ]
+    . # A tibble: 5,772 × 12
+    .       ID  time       GUT      CENT   CLi   VCi     IPRED        DV  ETA1
+    .    <dbl> <dbl>     <dbl>     <dbl> <dbl> <dbl>     <dbl>     <dbl> <dbl>
+    . 1      4   0.0 300.00000   0.00000   0.9    10  0.000000  0.000000     0
+    . 2      4   0.5 233.64023  64.82806   0.9    10  6.482806  6.482806     0
+    . 3      4   1.0 181.95920 112.46361   0.9    10 11.246361 11.246361     0
+    . 4      4   1.5 141.70997 146.83513   0.9    10 14.683513 14.683513     0
+    . 5      4   2.0 110.36383 170.99662   0.9    10 17.099662 17.099662     0
+    . 6      4   2.5  85.95144 187.32125   0.9    10 18.732125 18.732125     0
+    . 7      4   3.0  66.93905 197.65220   0.9    10 19.765220 19.765220     0
+    . 8      4   3.5  52.13218 203.42010   0.9    10 20.342010 20.342010     0
+    . 9      4   4.0  40.60058 205.73453   0.9    10 20.573453 20.573453     0
+    . 10     4   4.5  31.61977 205.45521   0.9    10 20.545521 20.545521     0
+    . # ... with 5,762 more rows, and 3 more variables: WT <dbl>, TVVC <dbl>,
+    . #   TVCL <dbl>
 
 Changes in trough concentration at day 10 with weight, `TVCL`, and `TVVC`
 
@@ -1041,7 +1031,7 @@ out %>% as.tbl %>% filter(time==240) %>%
   scale_x_continuous(breaks=unique(out$WT)) + xlab("Cmin")
 ```
 
-<img src="img/howdo-unnamed-chunk-78-1.png" title="" alt="" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-78-1.png" style="display: block; margin: auto;" />
 
 Session Info
 ============
@@ -1050,7 +1040,7 @@ Session Info
 sessionInfo()
 ```
 
-    . R version 3.2.3 (2015-12-10)
+    . R version 3.3.0 (2016-05-03)
     . Platform: x86_64-apple-darwin13.4.0 (64-bit)
     . Running under: OS X 10.9.5 (Mavericks)
     . 
@@ -1061,22 +1051,28 @@ sessionInfo()
     . [1] stats     grDevices utils     datasets  graphics  methods   base     
     . 
     . other attached packages:
-    . [1] magrittr_1.5         mrgsolve_0.5.12.9000 dplyr_0.4.3         
-    . [4] ggplot2_2.1.0        knitr_1.12.3         lattice_0.20-33     
+    . [1] magrittr_1.5        mrgsolve_0.7.6.9005 dplyr_0.5.0        
+    . [4] ggplot2_2.1.0       knitr_1.14          lattice_0.20-34    
     . 
     . loaded via a namespace (and not attached):
-    .  [1] Rcpp_0.12.4      munsell_0.4.3    colorspace_1.2-6 R6_2.1.2        
-    .  [5] stringr_1.0.0    plyr_1.8.3       tools_3.2.3      parallel_3.2.3  
-    .  [9] grid_3.2.3       gtable_0.2.0     DBI_0.3.1        htmltools_0.3.5 
-    . [13] yaml_2.1.13      lazyeval_0.1.10  digest_0.6.9     assertthat_0.1  
-    . [17] reshape2_1.4.1   formatR_1.3      evaluate_0.8.3   rmarkdown_0.9.5 
-    . [21] labeling_0.3     stringi_1.0-1    scales_0.4.0
+    .  [1] Rcpp_0.12.7               munsell_0.4.3            
+    .  [3] colorspace_1.2-6          R6_2.1.3                 
+    .  [5] RcppArmadillo_0.7.400.2.0 stringr_1.1.0            
+    .  [7] plyr_1.8.4                tools_3.3.0              
+    .  [9] grid_3.3.0                gtable_0.2.0             
+    . [11] DBI_0.5                   htmltools_0.3.5          
+    . [13] lazyeval_0.2.0            yaml_2.1.13              
+    . [15] digest_0.6.10             assertthat_0.1.0.99      
+    . [17] tibble_1.2                reshape2_1.4.1           
+    . [19] formatR_1.4               evaluate_0.9             
+    . [21] rmarkdown_1.0             labeling_0.3             
+    . [23] stringi_1.1.1             scales_0.4.0
 
 ``` r
 date()
 ```
 
-    . [1] "Wed Apr 13 08:02:07 2016"
+    . [1] "Wed Sep 14 15:26:02 2016"
 
 <hr>
 <center>

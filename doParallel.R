@@ -58,7 +58,8 @@ code <- '
     pred_CL = CL;
     pred_VC = VC;  
     pred_KA = KA;
-  $TABLE table(CP) = CENT/VC;
+  $TABLE double CP = CENT/VC;
+  $CAPTURE CP
 '
 #+ message=FALSE
 mod <- mread("doParallel", tempdir(),code)

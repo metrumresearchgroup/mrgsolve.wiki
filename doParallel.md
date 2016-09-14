@@ -41,13 +41,16 @@ code <- '
     pred_CL = CL;
     pred_VC = VC;  
     pred_KA = KA;
-  $TABLE table(CP) = CENT/VC;
+  $TABLE double CP = CENT/VC;
+  $CAPTURE CP
 '
 ```
 
 ``` r
 mod <- mread("doParallel", tempdir(),code)
 ```
+
+    . Warning: Invalid blocks found: ADVAN2
 
 Data set
 
@@ -103,27 +106,27 @@ clusterCall(cl, function() {
 ```
 
     . [[1]]
-    . DLL name: doParallel104a97342e281
+    . DLL name: doParallel-so-97aa6961c09e
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpqIv09d/doParallel104a97342e281.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/Rtmpi20qzE/mrgsolve-so-0.7.6.9005-x86_64-apple-darwin13.4.0/doParallel/doParallel-so-97aa6961c09e.so
     . Dynamic lookup: TRUE
     . 
     . [[2]]
-    . DLL name: doParallel104a97342e281
+    . DLL name: doParallel-so-97aa6961c09e
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpqIv09d/doParallel104a97342e281.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/Rtmpi20qzE/mrgsolve-so-0.7.6.9005-x86_64-apple-darwin13.4.0/doParallel/doParallel-so-97aa6961c09e.so
     . Dynamic lookup: TRUE
     . 
     . [[3]]
-    . DLL name: doParallel104a97342e281
+    . DLL name: doParallel-so-97aa6961c09e
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpqIv09d/doParallel104a97342e281.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/Rtmpi20qzE/mrgsolve-so-0.7.6.9005-x86_64-apple-darwin13.4.0/doParallel/doParallel-so-97aa6961c09e.so
     . Dynamic lookup: TRUE
     . 
     . [[4]]
-    . DLL name: doParallel104a97342e281
+    . DLL name: doParallel-so-97aa6961c09e
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpqIv09d/doParallel104a97342e281.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/Rtmpi20qzE/mrgsolve-so-0.7.6.9005-x86_64-apple-darwin13.4.0/doParallel/doParallel-so-97aa6961c09e.so
     . Dynamic lookup: TRUE
 
 Run the model in parallel
@@ -151,29 +154,28 @@ stopCluster(cl)
 head(out)
 ```
 
-    . Source: local data frame [6 x 5]
-    . 
-    .      ID  time      DEPOT     CENT         CP
-    .   (dbl) (dbl)      (dbl)    (dbl)      (dbl)
-    . 1     1  0.00 4.02000000 0.000000 0.00000000
-    . 2     1  0.25 2.90455996 1.111920 0.02223840
-    . 3     1  0.57 1.91608090 2.087845 0.04175690
-    . 4     1  1.12 0.93733166 3.032026 0.06064052
-    . 5     1  2.02 0.29091676 3.605404 0.07210807
-    . 6     1  3.82 0.02802332 3.708273 0.07416547
+    . # A tibble: 6 × 5
+    .      ID  time DEPOT  CENT    CP
+    .   <dbl> <dbl> <dbl> <dbl> <dbl>
+    . 1     1  0.00  4.02     0     0
+    . 2     1  0.25  4.02     0     0
+    . 3     1  0.57  4.02     0     0
+    . 4     1  1.12  4.02     0     0
+    . 5     1  2.02  4.02     0     0
+    . 6     1  3.82  4.02     0     0
 
 ``` r
 ggplot(out, aes(time,CP,group=ID)) + 
   geom_line() + facet_wrap(~ID)
 ```
 
-![](img/doParallel-unnamed-chunk-17-1.png)<!-- -->
+![](img/doParallel-unnamed-chunk-17-1.png)
 
 ``` r
 sessionInfo()
 ```
 
-    . R version 3.2.3 (2015-12-10)
+    . R version 3.3.0 (2016-05-03)
     . Platform: x86_64-apple-darwin13.4.0 (64-bit)
     . Running under: OS X 10.9.5 (Mavericks)
     . 
@@ -185,14 +187,21 @@ sessionInfo()
     . [8] base     
     . 
     . other attached packages:
-    . [1] knitr_1.12.3         magrittr_1.5         dplyr_0.4.3         
-    . [4] ggplot2_2.0.0        doParallel_1.0.10    iterators_1.0.8     
-    . [7] foreach_1.4.3        mrgsolve_0.5.11.9005
+    . [1] knitr_1.14          magrittr_1.5        dplyr_0.5.0        
+    . [4] ggplot2_2.1.0       doParallel_1.0.10   iterators_1.0.8    
+    . [7] foreach_1.4.3       mrgsolve_0.7.6.9005
     . 
     . loaded via a namespace (and not attached):
-    .  [1] Rcpp_0.12.3      munsell_0.4.3    colorspace_1.2-6 R6_2.1.2        
-    .  [5] plyr_1.8.3       stringr_1.0.0    tools_3.2.3      grid_3.2.3      
-    .  [9] gtable_0.1.2     DBI_0.3.1        htmltools_0.3    yaml_2.1.13     
-    . [13] lazyeval_0.1.10  assertthat_0.1   digest_0.6.9     formatR_1.2.1   
-    . [17] codetools_0.2-11 evaluate_0.8     rmarkdown_0.9.2  labeling_0.3    
-    . [21] stringi_1.0-1    compiler_3.2.3   scales_0.3.0
+    .  [1] Rcpp_0.12.7               munsell_0.4.3            
+    .  [3] colorspace_1.2-6          R6_2.1.3                 
+    .  [5] RcppArmadillo_0.7.400.2.0 plyr_1.8.4               
+    .  [7] stringr_1.1.0             tools_3.3.0              
+    .  [9] grid_3.3.0                gtable_0.2.0             
+    . [11] DBI_0.5                   htmltools_0.3.5          
+    . [13] yaml_2.1.13               lazyeval_0.2.0           
+    . [15] assertthat_0.1.0.99       digest_0.6.10            
+    . [17] tibble_1.2                formatR_1.4              
+    . [19] codetools_0.2-14          evaluate_0.9             
+    . [21] rmarkdown_1.0             labeling_0.3             
+    . [23] stringi_1.1.1             compiler_3.3.0           
+    . [25] scales_0.4.0

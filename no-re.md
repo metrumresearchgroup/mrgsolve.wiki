@@ -4,7 +4,7 @@ library(mrgsolve)
 
     ## mrgsolve: Community Edition
 
-    ## www.github.com/metrumresearchgroup
+    ## www.github.com/metrumresearchgroup/mrgsolve
 
 About
 =====
@@ -35,13 +35,16 @@ $OMEGA cor=TRUE
 $OMEGA
 0.5
 
-$TABLE table(CP) = CENT/pred_VC;
+$TABLE double CP = CENT/pred_VC;
+$CAPTURE CP
 '
 ```
 
 ``` r
 mod <- mread("no_re", tempdir(), code)
 ```
+
+    . Warning: Invalid blocks found: ADVAN2
 
 Simulate with random effects
 ============================
@@ -113,7 +116,7 @@ But `$OMEGA` isn't dropped ... just zeroed out. You **could** re-populate that a
 sessionInfo()
 ```
 
-    . R version 3.2.3 (2015-12-10)
+    . R version 3.3.0 (2016-05-03)
     . Platform: x86_64-apple-darwin13.4.0 (64-bit)
     . Running under: OS X 10.9.5 (Mavericks)
     . 
@@ -124,11 +127,16 @@ sessionInfo()
     . [1] stats     grDevices utils     datasets  graphics  methods   base     
     . 
     . other attached packages:
-    . [1] knitr_1.12.27        mrgsolve_0.5.12.9000
+    . [1] knitr_1.14          mrgsolve_0.7.6.9005
     . 
     . loaded via a namespace (and not attached):
-    .  [1] Rcpp_0.12.4     lattice_0.20-33 digest_0.6.9    dplyr_0.4.3    
-    .  [5] assertthat_0.1  grid_3.2.3      R6_2.1.2        DBI_0.3.1      
-    .  [9] formatR_1.3     magrittr_1.5    evaluate_0.8.3  stringi_1.0-1  
-    . [13] lazyeval_0.1.10 rmarkdown_0.9.6 tools_3.2.3     stringr_1.0.0  
-    . [17] yaml_2.1.13     parallel_3.2.3  htmltools_0.3.5
+    .  [1] Rcpp_0.12.7               lattice_0.20-34          
+    .  [3] digest_0.6.10             dplyr_0.5.0              
+    .  [5] assertthat_0.1.0.99       grid_3.3.0               
+    .  [7] R6_2.1.3                  DBI_0.5                  
+    .  [9] formatR_1.4               magrittr_1.5             
+    . [11] evaluate_0.9              stringi_1.1.1            
+    . [13] lazyeval_0.2.0            RcppArmadillo_0.7.400.2.0
+    . [15] rmarkdown_1.0             tools_3.3.0              
+    . [17] stringr_1.1.0             yaml_2.1.13              
+    . [19] htmltools_0.3.5           tibble_1.2

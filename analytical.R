@@ -45,7 +45,9 @@ $OMEGA cor=TRUE
 0.4 0.5
 0.1 0.1 0.2
 
-$TABLE table(CP) = CENT/V2;
+$TABLE double CP = CENT/V2;
+
+$CAPTURE CP
 '
 
 #+ message=FALSE
@@ -88,7 +90,9 @@ $OMEGA cor=TRUE
 0.2
 0.4 0.5
 
-$TABLE table(CP) = CENT/V;
+$TABLE double CP = CENT/V;
+
+$CAPTURE CP
 '
 
 #+ message=FALSE

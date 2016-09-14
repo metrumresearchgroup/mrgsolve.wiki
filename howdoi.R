@@ -109,10 +109,8 @@ plot(out)
 ##'   equation for every compartment (even if it is only `dxdt_CMT = 0;`).  Notice that we 
 ##'   make reference to data items like `GUT` (the amount in the `GUT` compartment) and `KA` (the
 ##'   absorption rate constant) that we specified in `$PARAM`.
-##'   1.  <font id="alert">`$TABLE`</font> allows you to include derived quantities in the simulated output.  Use the `table`
-##'   macro.  Note: do not table compartment quantities (like `CENT`).  These will show up in 
-##'   simulated output by default.  `$TABLE` must also be syntactically correct `C++` code.
-##'   1. <font id="dsbb">`$CAPTURE`</font> allows shorthand way to table several model variables.
+##'   1.  <font id="alert">`$TABLE`</font> allows you to include derived quantities in the simulated output.  `$TABLE` must also be syntactically correct `C++` code.
+##'   1. <font id="dsbb">`$CAPTURE`</font> allows users to capture variables into simulated output.
 ##'   
 ##'   <font id="alert">NOTE:</font> Code blocks in <font color="firebrick">red</font> are blocks containing `C++` code; every
 ##'   line in these blocks should end with `;`.
@@ -189,7 +187,7 @@ out
 ##' 
 
 ##' ## Coerce output to different `R` objects
-out <- mod %>% init(GUT=100) %>% mrgsim %>% limit(time <=2)
+out <- mod %>% init(GUT=100) %>% mrgsim %>% filter(time <=2)
 
 #+
 as.data.frame(out)
@@ -487,11 +485,11 @@ $OMEGA 0 0
 $SIGMA 0
 
 $TABLE
-table(IPRED) = CENT/VCi;
-table(DV) = table(IPRED)*exp(EPS(1));
-table(ETA1) = ETA(1);
+double IPRED = CENT/VCi;
+double DV = IPRED*exp(EPS(1));
+double ETA1 = ETA(1);
 
-$CAPTURE CLi VCi
+$CAPTURE CLi VCi IPRED DV ETA1
 '
 
 #+ message=FALSE
@@ -538,7 +536,7 @@ out <- mod %>%
   knobs(WT=seq(40,140,10), TVVC=seq(10,40,10),TVCL=c(0.9,1,1.25), end=240)
 
 #+
-limit(out, WT==70)
+filter(out, WT==70)
 
 ##' Changes in trough concentration at day 10 with weight, `TVCL`, and `TVVC`
 #+ fig.height=4.5, fig.width=10

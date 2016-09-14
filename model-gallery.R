@@ -50,7 +50,9 @@ $ODE
 dxdt_GUT = -KA*GUT;
 dxdt_CENT = KA*GUT - (CL/VC)*CENT;
 
-$TABLE table(CP) = CENT/VC;
+$TABLE double CP = CENT/VC;
+
+$CAPTURE CP
 '
 
 ##' Compile and load
@@ -100,8 +102,8 @@ plot(out, CP~time|factor(dose),scales="same")
 ##' 
 ##' About this model specification code
 ##' 
-##'   * Set `_F(n)` and `_ALAG(n)` in `$MAIN`
-##'   * Since `_F(1)` is set to `F1` and `_ALAG(1)` is set to `ALG`; since `F1` and `ALG` are named in `$PARAM`, we can update
+##'   * Set `F_CENT` and `ALAG_CENT` in `$MAIN`
+##'   * Since `F_CENT` is set to `F1` and `ALAG_CENT` is set to `ALG`; since `F1` and `ALG` are named in `$PARAM`, we can update
 ##'   them on the `R` side either through `param` or in an input data set that is also determined on the `R` side of things
 ##' 
 ##' 
@@ -114,18 +116,20 @@ $SET delta=0.1
 $CMT CENT
 
 $MAIN
-_F(1) = 1;
+F_CENT = 1;
 
 // Formulation 2 has lower bioavailability
-if(FORM==2) _F(1) = F1;
+if(FORM==2) F_CENT = F1;
 
 // Same lag time across formulations
-_ALAG(1) = ALG;
+ALAG_CENT = ALG;
 
 
 $ODE dxdt_CENT = - (CL/VC)*CENT;
 
-$TABLE table(CP) = CENT/VC;
+$TABLE double CP = CENT/VC;
+
+$CAPTURE CP
 
 '
 
@@ -169,9 +173,9 @@ $ODE
 dxdt_GUT = -KA*GUT;
 dxdt_CENT = KA*GUT - (CL/VC)*CENT;
 
-$CAPTURE CP
+$CAPTURE CP DV
 
-$TABLE table(DV) = CP*exp(EPS(1));
+$TABLE double DV = CP*exp(EPS(1));
 '
 #+ message=FALSE
 mod <- mread("ruv", tempdir(), code) 
@@ -265,7 +269,7 @@ $CAPTURE AUC
 mod <- mread("gallery5", tempdir(), code)
 
 ##' Make a template data set with `evid`=2 and `AUC` to drive the PD model
-data <- ev(ID=1,evid=2,AUC=15, ii=48,addl=0) %then% ev(ID=1,evid=2,AUC=0)
+data <- ev(ID=1,evid=2,AUC=15, ii=48,addl=0,amt=0) %then% ev(ID=1,evid=2,AUC=0,amt=0)
 
 data
 
@@ -302,8 +306,10 @@ dxdt_PERIPH = K12*CENT - K21*PERIPH;
 dxdt_CE = KEO*(CP-CE);
 
 $TABLE
-table(EFFECT) = E0 - EMAX*CE/(CE+EC50);
-table(CP) = CENT/VC;
+double EFFECT = E0 - EMAX*CE/(CE+EC50);
+CP = CENT/VC;
+
+$CAPTURE EFFECT CP
 '
 
 #+ message=FALSE
@@ -359,11 +365,11 @@ dxdt_GUT = -KAi*GUT;
 dxdt_CENT = KAi*GUT - (CLi/VCi)*CENT;
 
 $TABLE
-table(CP) = CENT/VCi;
-table(ETA1) = ETA(1);
-table(ETA2) = ETA(2);
+double CP = CENT/VCi;
+double ETA1 = ETA(1);
+double ETA2 = ETA(2);
 
-$CAPTURE IOV
+$CAPTURE IOV CP ETA1 ETA2
 '
 #+ message=FALSE
 mod <- mread("gallery4", tempdir(), code)
@@ -439,7 +445,9 @@ dxdt_GUT = -KA*GUT;
 
 dxdt_CENT = KA*GUT -  (CL + CLadd*DIAL)*CENT/VC;
 
-$TABLE table(CP) = CENT/VC;
+$TABLE double CP = CENT/VC;
+
+$CAPTURE CP
 '
 
 #+ message=FALSE

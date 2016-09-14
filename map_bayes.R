@@ -71,9 +71,11 @@ double CL = TVCL*exp(ETA1 + ETA(1));
 double V =  TVVC*exp(ETA2 + ETA(2));
 
 $TABLE 
-table(DV) = (CENT/V)*(1+EPS(1));
-table(ETA1) = ETA(1);
-table(ETA2) = ETA(2);
+double DV = (CENT/V)*(1+EPS(1));
+double ET1 = ETA(1);
+double ET2 = ETA(2);
+
+$CAPTURE DV ET1 ET2
 '
 
 #+ message=FALSE
@@ -138,10 +140,10 @@ y <- sim %>% filter(evid==0) %>% select(DV) %>% unlist %>% unname
 y
 ##' Create a data set to use in the optimization
 ##' 
-##' * We need to drop `ETA1` and `ETA2` since they are in the
+##' * We need to drop `ET1` and `ET2` since they are in the
 ##' parameter list
 ##' 
-data <- sim %>% select(-ETA1, -ETA2)
+data <- sim %>% select(-ET1, -ET2)
 data
 
 
@@ -222,7 +224,7 @@ fit <- newuoa(init,mapbayes,y=y,m=mod,d=data)
 ##' Here are the final estimates
 fit$par
 ##' Here are the simulated values
-slice(sim,1) %>% select(ETA1, ETA2)
+slice(sim,1) %>% select(ET1, ET2)
 
 
 ##' # Look at the result

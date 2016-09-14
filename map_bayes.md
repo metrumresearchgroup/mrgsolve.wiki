@@ -45,9 +45,11 @@ double CL = TVCL*exp(ETA1 + ETA(1));
 double V =  TVVC*exp(ETA2 + ETA(2));
 
 $TABLE 
-table(DV) = (CENT/V)*(1+EPS(1));
-table(ETA1) = ETA(1);
-table(ETA2) = ETA(2);
+double DV = (CENT/V)*(1+EPS(1));
+double ET1 = ETA(1);
+double ET2 = ETA(2);
+
+$CAPTURE DV ET1 ET2
 '
 ```
 
@@ -107,7 +109,7 @@ sim
     . Dim:    4 x 8 
     . Time:   0 to 24 
     . ID:     1 
-    .      ID time evid amt cmt     DV   ETA1    ETA2
+    .      ID time evid amt cmt     DV    ET1     ET2
     . [1,]  1  0.0    1 750   1 41.067 0.5196 -0.2728
     . [2,]  1  0.5    0   0   0 42.749 0.5196 -0.2728
     . [3,]  1 12.0    0   0   0  6.932 0.5196 -0.2728
@@ -138,10 +140,10 @@ y
 
 Create a data set to use in the optimization
 
--   We need to drop `ETA1` and `ETA2` since they are in the parameter list
+-   We need to drop `ET1` and `ET2` since they are in the parameter list
 
 ``` r
-data <- sim %>% select(-ETA1, -ETA2)
+data <- sim %>% select(-ET1, -ET2)
 data
 ```
 
@@ -237,10 +239,10 @@ fit$par
 Here are the simulated values
 
 ``` r
-slice(sim,1) %>% select(ETA1, ETA2)
+slice(sim,1) %>% select(ET1, ET2)
 ```
 
-    .       ETA1       ETA2
+    .        ET1        ET2
     . 1 0.519569 -0.2727675
 
 Look at the result
@@ -260,10 +262,9 @@ pred <- mapbayes(fit$par,y,pdata,pmod,pred=TRUE) %>% filter(time > 0)
 head(pred)
 ```
 
-    . Source: local data frame [6 x 5]
-    . 
-    .      ID  time       DV  ETA1  ETA2
-    .   (dbl) (dbl)    (dbl) (dbl) (dbl)
+    . # A tibble: 6 × 5
+    .      ID  time       DV   ET1   ET2
+    .   <dbl> <dbl>    <dbl> <dbl> <dbl>
     . 1     1   0.1 43.82331     0     0
     . 2     1   0.2 43.18567     0     0
     . 3     1   0.3 42.55731     0     0
@@ -278,10 +279,9 @@ initial <- mapbayes(init,y,pdata,pmod,pred=TRUE) %>% filter(time > 0)
 head(initial)
 ```
 
-    . Source: local data frame [6 x 5]
-    . 
-    .      ID  time       DV  ETA1  ETA2
-    .   (dbl) (dbl)    (dbl) (dbl) (dbl)
+    . # A tibble: 6 × 5
+    .      ID  time       DV   ET1   ET2
+    .   <dbl> <dbl>    <dbl> <dbl> <dbl>
     . 1     1   0.1 26.13954     0     0
     . 2     1   0.2 26.03811     0     0
     . 3     1   0.3 25.93707     0     0

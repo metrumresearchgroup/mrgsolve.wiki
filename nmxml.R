@@ -57,7 +57,9 @@ $PKMODEL ncmt=2, depot=TRUE
 $CMT GUT CENT PERIPH
 
 $TABLE
-table(CP) = (CENT/V2)*(1+PROP) + ADD/5;
+double CP = (CENT/V2)*(1+PROP) + ADD/5;
+
+$CAPTURE CP
 
 $SET delta=4, end=96
 '

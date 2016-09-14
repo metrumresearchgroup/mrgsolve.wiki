@@ -119,7 +119,8 @@ pred_KA = TVKA*exp(ETA2 + ETA(2));
 
 $OMEGA
 1 2
-$TABLE table(DV) = CENT/pred_VC;
+$TABLE double DV = CENT/pred_VC;
+$CAPTURE DV
 '
 #+ message=FALSE
 mod <- mread("approach3", tempdir(),code)
