@@ -346,16 +346,17 @@ $CMT GUT CENT
 
 $MAIN
 
-double IOV = ETA(4);
-if(OCC==2) IOV = ETA(5);
+double IOV = EOC1;
+if(OCC==2) IOV = EOC2;
 
-double CLi = exp(log(TVCL) + 0.75*log(WT/70) + ETA(1) + IOV);
-double VCi = exp(log(TVVC) + ETA(2));
-double KAi = exp(log(TVKA) + ETA(3));
+double CLi = exp(log(TVCL) + 0.75*log(WT/70) + ECL + IOV);
+double VCi = exp(log(TVVC) + EVC);
+double KAi = exp(log(TVKA) + EKA);
 
-$OMEGA name="IIV"
+$OMEGA 
+@name IIV @labels ECL EVC EKA
 0 0 0
-$OMEGA name="IOV"
+$OMEGA @name IOV @labels EOC1 EOC2
 0 0
 
 $SIGMA 0
@@ -435,10 +436,9 @@ out %>% subset(time==240) %>%
 code <- '
 $PARAM CL=0.7, VC=16, KA=1.8, CLadd = 2.1
 
-
 $CMT GUT CENT
-$VCMT DIAL
 
+$VCMT DIAL
 
 $ODE
 dxdt_GUT = -KA*GUT;

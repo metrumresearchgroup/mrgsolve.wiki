@@ -32,7 +32,7 @@ pred_CL = TVCL*exp(ETA(1));
 pred_VC = TVVC*exp(ETA(2));
 pred_KA = TVKA*exp(ETA(3));
 
-$OMEGA cor=TRUE
+$OMEGA @cor
 0.2 0.72 0.3
 
 $OMEGA

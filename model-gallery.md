@@ -65,9 +65,9 @@ Compile and load
     . 
     . 
     . -------- mrgsolve model object (unix) --------
-    .   Project: /private/var/fol...dbsj0x4637ptj4hnd7kg900000gp/T/RtmpQWNziF
+    .   Project: /private/var/fol...dbsj0x4637ptj4hnd7kg900000gp/T/RtmpZt38GW
     .   source:        gallery1.cpp
-    .   shared object: -so-96bd39edb02a (loaded)
+    .   shared object: gallery1-so-df03ea64c5a 
     . 
     .   compile date:  
     .   Time:          start: 0 end: 24 delta: 0.1
@@ -433,16 +433,17 @@ About this control stream
 
     $MAIN
 
-    double IOV = ETA(4);
-    if(OCC==2) IOV = ETA(5);
+    double IOV = EOC1;
+    if(OCC==2) IOV = EOC2;
 
-    double CLi = exp(log(TVCL) + 0.75*log(WT/70) + ETA(1) + IOV);
-    double VCi = exp(log(TVVC) + ETA(2));
-    double KAi = exp(log(TVKA) + ETA(3));
+    double CLi = exp(log(TVCL) + 0.75*log(WT/70) + ECL + IOV);
+    double VCi = exp(log(TVVC) + EVC);
+    double KAi = exp(log(TVKA) + EKA);
 
-    $OMEGA name="IIV"
+    $OMEGA 
+    @name IIV @labels ECL EVC EKA
     0 0 0
-    $OMEGA name="IOV"
+    $OMEGA @name IOV @labels EOC1 EOC2
     0 0
 
     $SIGMA 0
@@ -489,15 +490,15 @@ And check the result
 
     . $omega
     . $IIV
-    .           [,1]       [,2] [,3]
-    . 1:  0.10000000 0.07794229    0
-    . 2:  0.07794229 0.30000000    0
-    . 3:  0.00000000 0.00000000    0
+    .             [,1]       [,2] [,3]
+    . ECL:  0.10000000 0.07794229    0
+    . EVC:  0.07794229 0.30000000    0
+    . EKA:  0.00000000 0.00000000    0
     . 
     . $IOV
-    .     [,1] [,2]
-    . 4:   0.5  0.0
-    . 5:   0.0  0.5
+    .        [,1] [,2]
+    . EOC1:   0.5  0.0
+    . EOC2:   0.0  0.5
     . 
     . 
     . $sigma
@@ -560,10 +561,9 @@ About this control stream
     code <- '
     $PARAM CL=0.7, VC=16, KA=1.8, CLadd = 2.1
 
-
     $CMT GUT CENT
-    $VCMT DIAL
 
+    $VCMT DIAL
 
     $ODE
     dxdt_GUT = -KA*GUT;
@@ -656,7 +656,7 @@ Session Info
     . [1] stats     grDevices utils     datasets  graphics  methods   base     
     . 
     . other attached packages:
-    . [1] tidyr_0.6.0         magrittr_1.5        mrgsolve_0.7.6.9005
+    . [1] tidyr_0.6.0         magrittr_1.5        mrgsolve_0.7.6.9011
     . [4] dplyr_0.5.0         ggplot2_2.1.0       knitr_1.14         
     . [7] lattice_0.20-34    
     . 
@@ -676,7 +676,7 @@ Session Info
 
     date()
 
-    . [1] "Wed Sep 14 15:33:23 2016"
+    . [1] "Thu Sep 22 21:43:27 2016"
 
 <hr>
 <center>

@@ -29,7 +29,7 @@ pred_CL = TVCL*exp(ETA(1));
 pred_VC = TVVC*exp(ETA(2));
 pred_KA = TVKA*exp(ETA(3));
 
-$OMEGA cor=TRUE
+$OMEGA @cor
 0.2 0.72 0.3
 
 $OMEGA
@@ -127,7 +127,7 @@ sessionInfo()
     . [1] stats     grDevices utils     datasets  graphics  methods   base     
     . 
     . other attached packages:
-    . [1] knitr_1.14          mrgsolve_0.7.6.9005
+    . [1] knitr_1.14          mrgsolve_0.7.6.9011
     . 
     . loaded via a namespace (and not attached):
     .  [1] Rcpp_0.12.7               lattice_0.20-34          
