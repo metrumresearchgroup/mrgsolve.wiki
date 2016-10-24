@@ -1,3 +1,4 @@
+```r
 library(mrgsolve)
 
 
@@ -34,5 +35,5 @@ out <- mrgsim(mod,events=ev(amt=100), end=240)
 plot(out)
 
 summary(out$CP)
-
+```
 
