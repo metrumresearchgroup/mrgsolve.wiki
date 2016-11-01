@@ -18,6 +18,7 @@ Prerequisites
 
 -   `R`: <https://cran.r-project.org/>
     -   Currently R &gt;= `3.1.2` is required
+    - __IMPORTANT__ Install `R` in a location such that no spaces are in the path to `R` executable; this is usually not an issue on `unix` type machines (`linux` or `MacOSX`) but can cause problems on `windows`.  This means, do not install `R` in `c:\Program Files`; you won't be able to install packages from source or compile your model.
 -   Seriously consider running in [Rstudio](https://www.rstudio.com/) if possible. This is not required but is recommended.
 -   Compilers: `C++` and `gfortran` (see the `Compilers` section below)
 
