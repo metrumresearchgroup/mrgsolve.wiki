@@ -31,7 +31,6 @@ opts_chunk$set(comment='.', fig.path="img/plugins-")
 ##' 
 ##' # What plugins are available?
 ##' 
-##' * `simeta` to re-simulate `ETA` in `$MAIN`
 ##' * `Rcpp` to link to `Rcpp`
 ##'     - This also makes the [`R` namespace](http://dirk.eddelbuettel.com/code/rcpp/html/namespaceR.html) available for simulating single variates 
 ##'     from different statistical distributions (see below)
@@ -43,74 +42,16 @@ opts_chunk$set(comment='.', fig.path="img/plugins-")
 ##' 
 ##' Simply include a `$PLUGIN` block in the model specification
 ##' file and list the plugin that you want to use.  The main plugins
-##' right now ar `simeta` and `Rcpp`.  Using simply the `Rcpp` plugin
+##' right now are  `Rcpp` and `BH`.  Using simply the `Rcpp` plugin
 ##' would allow you to write your own `Rcpp` code in the model specification.  Using 
 ##' simply `BH` would allow you to use functions provided by `boost`.  But in these
 ##' cases, you would have to do that programming yourself.
 ##' 
-##' When using `simeta`, the new functions
-##' all located in a `mrgx` namespace.  Therefore,
-##' in order to utilize those functions, you will have to properly 
-##' reference those functions.  
 ##' 
 
 
 ##' # Examples
 ##' 
-##' # `simeta`
-##' 
-##' Here is a simple example where `simeta` is used
-##' to constrain the baseline values in an 
-##' indirect response model. 
-##' 
-
-code <- '
-[PARAM]
-AUC = 0, AUC50 = 97
-KIN = 100, TVKOUT = 2
-
-[CMT] RESP
-
-[OMEGA]
-labels=s(EKOUT,EKOUTT)
-1 1
-
-[PLUGIN] simeta
-
-[MAIN]
-
-double KOUT = TVKOUT*exp(EKOUT);
-
-double KOUTT = TVKOUT*exp(EKOUTT);
-
-
-if(NEWIND <= 1) {
-  RESP_0 = KIN/KOUT;
-  int i = 0;
-  while(RESP_0 > 50 && i < 100) {
-    mrgx::simeta(_omega,_eta);
-    KOUT = TVKOUT*exp(EKOUT);  
-    RESP_0 = KIN/KOUT;
-    i++;
-  }
-  RESP_0 = KIN/KOUT;
-}
-
-[ODE]
-dxdt_RESP = KIN*(AUC/(AUC50+AUC)) - KOUT*RESP;
-
-[CAPTURE]
-KOUT KOUTT
-'
-
-#+ message=FALSE
-mod <- mcode("simeta", code)
-#+ message=FALSE
-out <- mod %>% ev(amt=100) %>% mrgsim(nid=100, end=72)
-#+ message=FALSE
-out %>% as.tbl %>% distinct(ID) %>% summary
-
-
 ##' 
 ##' ## Distributions
 ##' 
