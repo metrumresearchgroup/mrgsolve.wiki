@@ -45,6 +45,7 @@ $OMEGA @labels EWT
 
 $CAPTURE EWT WT
 '
+
 #+
 mod <- mcode("simeta", code)
 
@@ -93,6 +94,7 @@ while(CP < 0 && FLAG > 0) {
 }
 
 '
+
 #+ comment='.'
 mod <- mcode("simeps", code)
 
@@ -102,15 +104,18 @@ system.time({
   out <- mod %>% ev(amt=100) %>% mrgsim(end=48)
   sum <- summary(out)
 })
+
 #+ comment='.'
 print(sum)
 
 ##' ### Simulate with `simeps`
+
 #+ comment='.'
 system.time({
   out <- mod %>% ev(amt=100) %>% mrgsim(end=48, param=list(FLAG=1))
   sum <- summary(out)
 })
+
 #+ comment='.'
 print(sum)
 
