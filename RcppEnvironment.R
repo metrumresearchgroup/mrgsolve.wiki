@@ -66,7 +66,8 @@ mod <- mcode("foo", code)
 
 #+
 mod %>% ev(amt=100) %>% mrgsim(end=10)
-
+#+
+stats::uniroot(function(x) {cos(x)-x}, c(-2,2))$root
 
 
 
