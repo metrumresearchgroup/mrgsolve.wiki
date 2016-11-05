@@ -11,8 +11,11 @@
 ##' - We can access those objects via an environment passed into the problem
 ##' - We can also access `.GlobalEnv` or any other function in `R`
 ##' 
-##' This is a bit of a contrived example, but we do have a 
-##' use case for stuff like this.
+##' This is a bit of a contrived example, but believe it or not, we do
+##' have a model in production that uses stuff like this.  There will be a 
+##' performance ding for calling `R` functions here, so for the actual model,
+##' we used `boost::math::tools::toms748_solve` via `$PLUGIN BH`.  Other places
+##' where we might have used an `R` function, we just re-coded our own in `Rcpp`.
 ##' 
 ##' 
 
@@ -46,7 +49,7 @@ Rcpp::NumericVector interval = env["interval"];
 
 Rcpp::List ans = uniroot(f,interval);
 
-capture y = Rcpp::as<double>(ans["root"]);
+capture root = Rcpp::as<double>(ans["root"]);
 
 Rcpp::Environment global = Rcpp::Environment::global_env();
 Rcpp::Function msg = global["msg"];
@@ -55,6 +58,7 @@ if(TIME > 5) msg("Time is", TIME);
 
 if(TIME==10) {
   msg("Done!");
+  msg("The root is", root);
 }
 
 $PKMODEL ncmt=1

@@ -5,7 +5,7 @@
 -   We can access those objects via an environment passed into the problem
 -   We can also access `.GlobalEnv` or any other function in `R`
 
-This is a bit of a contrived example, but we do have a use case for stuff like this.
+This is a bit of a contrived example, but believe it or not, we do have a model in production that uses stuff like this. There will be a performance ding for calling `R` functions here, so for the actual model, we used `boost::math::tools::toms748_solve` via `$PLUGIN BH`. Other places where we might have used an `R` function, we just re-coded our own in `Rcpp`.
 
 ``` r
 library(mrgsolve)
@@ -38,7 +38,7 @@ Rcpp::NumericVector interval = env["interval"];
 
 Rcpp::List ans = uniroot(f,interval);
 
-capture y = Rcpp::as<double>(ans["root"]);
+capture root = Rcpp::as<double>(ans["root"]);
 
 Rcpp::Environment global = Rcpp::Environment::global_env();
 Rcpp::Function msg = global["msg"];
@@ -47,6 +47,7 @@ if(TIME > 5) msg("Time is", TIME);
 
 if(TIME==10) {
   msg("Done!");
+  msg("The root is", root);
 }
 
 $PKMODEL ncmt=1
@@ -72,12 +73,13 @@ mod %>% ev(amt=100) %>% mrgsim(end=10)
     ## [1] "Time is 9"
     ## [1] "Time is 10"
     ## [1] "Done!"
+    ## [1] "The root is 0.739085186511972"
 
     ## Model:  foo.cpp 
     ## Dim:    12 x 4 
     ## Time:   0 to 10 
     ## ID:     1 
-    ##      ID time   CENT      y
+    ##      ID time   CENT   root
     ## [1,]  1    0   0.00 0.7391
     ## [2,]  1    0 100.00 0.7391
     ## [3,]  1    1  97.53 0.7391
