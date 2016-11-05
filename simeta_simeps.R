@@ -30,20 +30,15 @@ $PARAM TVCL = 1, TVWT = 70, FLAG=0
 
 $MAIN 
 capture WT = TVWT*exp(EWT);
-double WT0 = WT;
 
-report("TIME", TIME);
-report(WT,WT0);
 int i = 0;
 
 while((WT < 60) || (WT > 80)) {
-  if(FLAG ==0) break;
+  if(FLAG ==0 || (++i > 100)) break;
   simeta();
   WT = TVWT*exp(EWT);
-  if(i > 100) break;
-  ++i;
 }
-report("AFTER", WT);
+
 $OMEGA @labels EWT
 4
 
@@ -56,7 +51,7 @@ mod <- mcode("simeta", code)
 ##' ### Simulate without `simeta`
 #+ comment='.'
 system.time({
-  out <- mod %>% mrgsim(nid=5, end=-1)
+  out <- mod %>% mrgsim(nid=100, end=-1)
   sum <- summary(out)
 })
 
@@ -73,7 +68,7 @@ system.time({
 print(sum)
 
 ##'
-##' ## `simeps` exmaple
+##' ## `simeps` example
 ##' 
 ##' - Just call `simeps` with no arguments
 ##' - No plugin required
@@ -92,7 +87,9 @@ $PKMODEL ncmt=1
 $TABLE
 capture CP = CENT/V + EPS(1);
 
+int i = 0;
 while(CP < 0 && FLAG > 0) {
+  if(++i > 100) break;
   simeps();
   CP = CENT/V + EPS(1);
 }

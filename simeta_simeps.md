@@ -25,14 +25,13 @@ simpler and better performance
 
     $MAIN 
     capture WT = TVWT*exp(EWT);
+
     int i = 0;
 
     while((WT < 60) || (WT > 80)) {
-      if(FLAG ==0) break;
+      if(FLAG ==0 || (++i > 100)) break;
       simeta();
       WT = TVWT*exp(EWT);
-      if(i > 100) break;
-      ++i;
     }
 
     $OMEGA @labels EWT
@@ -55,17 +54,17 @@ simpler and better performance
     })
 
     .    user  system elapsed 
-    .   0.012   0.000   0.012
+    .   0.015   0.000   0.015
 
     print(sum)
 
-    .        ID              time        EWT                  WT          
-    .  Min.   :  1.00   Min.   :0   Min.   :-5.573663   Min.   :   0.266  
-    .  1st Qu.: 25.75   1st Qu.:0   1st Qu.:-1.747689   1st Qu.:  12.259  
-    .  Median : 50.50   Median :0   Median : 0.003812   Median :  70.271  
-    .  Mean   : 50.50   Mean   :0   Mean   :-0.124059   Mean   : 394.958  
-    .  3rd Qu.: 75.25   3rd Qu.:0   3rd Qu.: 1.351982   3rd Qu.: 271.097  
-    .  Max.   :100.00   Max.   :0   Max.   : 4.481787   Max.   :6187.473
+    .        ID              time        EWT                 WT          
+    .  Min.   :  1.00   Min.   :0   Min.   :-5.12131   Min.   :    0.42  
+    .  1st Qu.: 25.75   1st Qu.:0   1st Qu.:-1.34767   1st Qu.:   18.20  
+    .  Median : 50.50   Median :0   Median : 0.03694   Median :   72.63  
+    .  Mean   : 50.50   Mean   :0   Mean   :-0.11943   Mean   :  952.42  
+    .  3rd Qu.: 75.25   3rd Qu.:0   3rd Qu.: 0.75081   3rd Qu.:  148.33  
+    .  Max.   :100.00   Max.   :0   Max.   : 6.12539   Max.   :32012.67
 
 ### Simulate with `simeta`
 
@@ -75,19 +74,19 @@ simpler and better performance
     })
 
     .    user  system elapsed 
-    .   0.009   0.000   0.009
+    .   0.008   0.000   0.007
 
     print(sum)
 
-    .        ID              time        EWT                 WT       
-    .  Min.   :  1.00   Min.   :0   Min.   :-0.14905   Min.   :60.31  
-    .  1st Qu.: 25.75   1st Qu.:0   1st Qu.:-0.08674   1st Qu.:64.18  
-    .  Median : 50.50   Median :0   Median :-0.01334   Median :69.07  
-    .  Mean   : 50.50   Mean   :0   Mean   :-0.01882   Mean   :68.91  
-    .  3rd Qu.: 75.25   3rd Qu.:0   3rd Qu.: 0.03763   3rd Qu.:72.68  
-    .  Max.   :100.00   Max.   :0   Max.   : 0.13222   Max.   :79.90
+    .        ID              time        EWT                   WT       
+    .  Min.   :  1.00   Min.   :0   Min.   :-0.1496564   Min.   :60.27  
+    .  1st Qu.: 25.75   1st Qu.:0   1st Qu.:-0.0651524   1st Qu.:65.58  
+    .  Median : 50.50   Median :0   Median :-0.0045190   Median :69.68  
+    .  Mean   : 50.50   Mean   :0   Mean   :-0.0008485   Mean   :70.18  
+    .  3rd Qu.: 75.25   3rd Qu.:0   3rd Qu.: 0.0709894   3rd Qu.:75.15  
+    .  Max.   :100.00   Max.   :0   Max.   : 0.1315246   Max.   :79.84
 
-`simeps` exmaple
+`simeps` example
 ----------------
 
 -   Just call `simeps` with no arguments
@@ -107,7 +106,9 @@ simpler and better performance
     $TABLE
     capture CP = CENT/V + EPS(1);
 
+    int i = 0;
     while(CP < 0 && FLAG > 0) {
+      if(++i > 100) break;
       simeps();
       CP = CENT/V + EPS(1);
     }
@@ -128,17 +129,17 @@ simpler and better performance
     })
 
     .    user  system elapsed 
-    .   0.013   0.001   0.014
+    .   0.014   0.000   0.013
 
     print(sum)
 
-    .        ID         time            CENT              CP          
-    .  Min.   :1   Min.   : 0.00   Min.   :  0.00   Min.   :-12.4601  
-    .  1st Qu.:1   1st Qu.:11.25   1st Qu.: 15.93   1st Qu.: -3.0485  
-    .  Median :1   Median :23.50   Median : 29.38   Median :  0.9658  
-    .  Mean   :1   Mean   :23.52   Mean   : 37.47   Mean   :  1.6356  
-    .  3rd Qu.:1   3rd Qu.:35.75   3rd Qu.: 54.21   3rd Qu.:  6.7155  
-    .  Max.   :1   Max.   :48.00   Max.   :100.00   Max.   : 18.5787
+    .        ID         time            CENT              CP         
+    .  Min.   :1   Min.   : 0.00   Min.   :  0.00   Min.   :-20.441  
+    .  1st Qu.:1   1st Qu.:11.25   1st Qu.: 15.93   1st Qu.: -4.901  
+    .  Median :1   Median :23.50   Median : 29.38   Median :  2.147  
+    .  Mean   :1   Mean   :23.52   Mean   : 37.47   Mean   :  1.733  
+    .  3rd Qu.:1   3rd Qu.:35.75   3rd Qu.: 54.21   3rd Qu.:  8.047  
+    .  Max.   :1   Max.   :48.00   Max.   :100.00   Max.   : 22.592
 
 ### Simulate with `simeps`
 
@@ -148,14 +149,14 @@ simpler and better performance
     })
 
     .    user  system elapsed 
-    .   0.011   0.000   0.010
+    .   0.015   0.000   0.015
 
     print(sum)
 
-    .        ID         time            CENT              CP          
-    .  Min.   :1   Min.   : 0.00   Min.   :  0.00   Min.   : 0.02032  
-    .  1st Qu.:1   1st Qu.:11.25   1st Qu.: 15.93   1st Qu.: 1.97358  
-    .  Median :1   Median :23.50   Median : 29.38   Median : 4.48608  
-    .  Mean   :1   Mean   :23.52   Mean   : 37.47   Mean   : 5.71371  
-    .  3rd Qu.:1   3rd Qu.:35.75   3rd Qu.: 54.21   3rd Qu.: 9.12019  
-    .  Max.   :1   Max.   :48.00   Max.   :100.00   Max.   :19.28101
+    .        ID         time            CENT              CP         
+    .  Min.   :1   Min.   : 0.00   Min.   :  0.00   Min.   : 0.1792  
+    .  1st Qu.:1   1st Qu.:11.25   1st Qu.: 15.93   1st Qu.: 3.0400  
+    .  Median :1   Median :23.50   Median : 29.38   Median : 6.8098  
+    .  Mean   :1   Mean   :23.52   Mean   : 37.47   Mean   : 6.9620  
+    .  3rd Qu.:1   3rd Qu.:35.75   3rd Qu.: 54.21   3rd Qu.: 8.7540  
+    .  Max.   :1   Max.   :48.00   Max.   :100.00   Max.   :25.0778
