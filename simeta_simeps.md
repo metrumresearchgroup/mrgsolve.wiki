@@ -59,13 +59,13 @@ simpler and better performance
 
     print(sum)
 
-    .        ID              time        EWT                 WT           
-    .  Min.   :  1.00   Min.   :0   Min.   :-5.44507   Min.   :    0.302  
-    .  1st Qu.: 25.75   1st Qu.:0   1st Qu.:-1.62534   1st Qu.:   13.781  
-    .  Median : 50.50   Median :0   Median :-0.04298   Median :   67.056  
-    .  Mean   : 50.50   Mean   :0   Mean   : 0.12301   Mean   : 1041.908  
-    .  3rd Qu.: 75.25   3rd Qu.:0   3rd Qu.: 1.46892   3rd Qu.:  304.144  
-    .  Max.   :100.00   Max.   :0   Max.   : 5.83228   Max.   :23879.536
+    .        ID              time        EWT                  WT          
+    .  Min.   :  1.00   Min.   :0   Min.   :-5.573663   Min.   :   0.266  
+    .  1st Qu.: 25.75   1st Qu.:0   1st Qu.:-1.747689   1st Qu.:  12.259  
+    .  Median : 50.50   Median :0   Median : 0.003812   Median :  70.271  
+    .  Mean   : 50.50   Mean   :0   Mean   :-0.124059   Mean   : 394.958  
+    .  3rd Qu.: 75.25   3rd Qu.:0   3rd Qu.: 1.351982   3rd Qu.: 271.097  
+    .  Max.   :100.00   Max.   :0   Max.   : 4.481787   Max.   :6187.473
 
 ### Simulate with `simeta`
 
@@ -75,17 +75,17 @@ simpler and better performance
     })
 
     .    user  system elapsed 
-    .   0.008   0.000   0.009
+    .   0.009   0.000   0.009
 
     print(sum)
 
-    .        ID              time        EWT                  WT       
-    .  Min.   :  1.00   Min.   :0   Min.   :-0.153723   Min.   :60.03  
-    .  1st Qu.: 25.75   1st Qu.:0   1st Qu.:-0.075802   1st Qu.:64.89  
-    .  Median : 50.50   Median :0   Median :-0.012398   Median :69.14  
-    .  Mean   : 50.50   Mean   :0   Mean   :-0.005841   Mean   :69.80  
-    .  3rd Qu.: 75.25   3rd Qu.:0   3rd Qu.: 0.057877   3rd Qu.:74.17  
-    .  Max.   :100.00   Max.   :0   Max.   : 0.132683   Max.   :79.93
+    .        ID              time        EWT                 WT       
+    .  Min.   :  1.00   Min.   :0   Min.   :-0.14905   Min.   :60.31  
+    .  1st Qu.: 25.75   1st Qu.:0   1st Qu.:-0.08674   1st Qu.:64.18  
+    .  Median : 50.50   Median :0   Median :-0.01334   Median :69.07  
+    .  Mean   : 50.50   Mean   :0   Mean   :-0.01882   Mean   :68.91  
+    .  3rd Qu.: 75.25   3rd Qu.:0   3rd Qu.: 0.03763   3rd Qu.:72.68  
+    .  Max.   :100.00   Max.   :0   Max.   : 0.13222   Max.   :79.90
 
 `simeps` exmaple
 ----------------
@@ -128,17 +128,17 @@ simpler and better performance
     })
 
     .    user  system elapsed 
-    .   0.013   0.000   0.013
+    .   0.013   0.001   0.014
 
     print(sum)
 
     .        ID         time            CENT              CP          
-    .  Min.   :1   Min.   : 0.00   Min.   :  0.00   Min.   :-15.9222  
-    .  1st Qu.:1   1st Qu.:11.25   1st Qu.: 15.93   1st Qu.: -4.0408  
-    .  Median :1   Median :23.50   Median : 29.38   Median :  0.7954  
-    .  Mean   :1   Mean   :23.52   Mean   : 37.47   Mean   :  0.3722  
-    .  3rd Qu.:1   3rd Qu.:35.75   3rd Qu.: 54.21   3rd Qu.:  4.7011  
-    .  Max.   :1   Max.   :48.00   Max.   :100.00   Max.   : 14.0370
+    .  Min.   :1   Min.   : 0.00   Min.   :  0.00   Min.   :-12.4601  
+    .  1st Qu.:1   1st Qu.:11.25   1st Qu.: 15.93   1st Qu.: -3.0485  
+    .  Median :1   Median :23.50   Median : 29.38   Median :  0.9658  
+    .  Mean   :1   Mean   :23.52   Mean   : 37.47   Mean   :  1.6356  
+    .  3rd Qu.:1   3rd Qu.:35.75   3rd Qu.: 54.21   3rd Qu.:  6.7155  
+    .  Max.   :1   Max.   :48.00   Max.   :100.00   Max.   : 18.5787
 
 ### Simulate with `simeps`
 
@@ -152,10 +152,10 @@ simpler and better performance
 
     print(sum)
 
-    .        ID         time            CENT              CP         
-    .  Min.   :1   Min.   : 0.00   Min.   :  0.00   Min.   : 0.2644  
-    .  1st Qu.:1   1st Qu.:11.25   1st Qu.: 15.93   1st Qu.: 2.7081  
-    .  Median :1   Median :23.50   Median : 29.38   Median : 5.3704  
-    .  Mean   :1   Mean   :23.52   Mean   : 37.47   Mean   : 6.2194  
-    .  3rd Qu.:1   3rd Qu.:35.75   3rd Qu.: 54.21   3rd Qu.: 8.3966  
-    .  Max.   :1   Max.   :48.00   Max.   :100.00   Max.   :19.0057
+    .        ID         time            CENT              CP          
+    .  Min.   :1   Min.   : 0.00   Min.   :  0.00   Min.   : 0.02032  
+    .  1st Qu.:1   1st Qu.:11.25   1st Qu.: 15.93   1st Qu.: 1.97358  
+    .  Median :1   Median :23.50   Median : 29.38   Median : 4.48608  
+    .  Mean   :1   Mean   :23.52   Mean   : 37.47   Mean   : 5.71371  
+    .  3rd Qu.:1   3rd Qu.:35.75   3rd Qu.: 54.21   3rd Qu.: 9.12019  
+    .  Max.   :1   Max.   :48.00   Max.   :100.00   Max.   :19.28101

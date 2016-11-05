@@ -30,6 +30,10 @@ $PARAM TVCL = 1, TVWT = 70, FLAG=0
 
 $MAIN 
 capture WT = TVWT*exp(EWT);
+double WT0 = WT;
+
+report("TIME", TIME);
+report(WT,WT0);
 int i = 0;
 
 while((WT < 60) || (WT > 80)) {
@@ -39,7 +43,7 @@ while((WT < 60) || (WT > 80)) {
   if(i > 100) break;
   ++i;
 }
-
+report("AFTER", WT);
 $OMEGA @labels EWT
 4
 
@@ -52,7 +56,7 @@ mod <- mcode("simeta", code)
 ##' ### Simulate without `simeta`
 #+ comment='.'
 system.time({
-  out <- mod %>% mrgsim(nid=100, end=-1)
+  out <- mod %>% mrgsim(nid=5, end=-1)
   sum <- summary(out)
 })
 
