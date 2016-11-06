@@ -5,7 +5,8 @@
 -   We can access those objects via an environment passed into the problem
 -   We can also access `.GlobalEnv` or any other function in `R`
 
-This is a bit of a contrived example, but believe it or not, we do have a model in production that uses stuff like this. There will be a performance ding for calling `R` functions here, so for the actual model, we used `boost::math::tools::toms748_solve` via `$PLUGIN BH`. Other places where we might have used an `R` function, we just re-coded our own in `Rcpp`.
+This is a bit of a contrived example, but believe it or not, we do have a model in production that uses stuff like this. There will be a performance ding for calling `R` functions here, so for the actual model, we used `boost::math::tools::toms748_solve` via `$PLUGIN BH`. Other places where we might have used an `R` function, we just re-coded our own in `Rcpp`. For example, we re-coded `stats::approx` in `Rcpp` and passed in interpolation coordinates
+via `Rcpp::Environment`.
 
 ``` r
 library(mrgsolve)

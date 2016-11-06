@@ -15,7 +15,9 @@
 ##' have a model in production that uses stuff like this.  There will be a 
 ##' performance ding for calling `R` functions here, so for the actual model,
 ##' we used `boost::math::tools::toms748_solve` via `$PLUGIN BH`.  Other places
-##' where we might have used an `R` function, we just re-coded our own in `Rcpp`.
+##' where we might have used an `R` function, we just re-coded our own in `Rcpp`.  For example,
+##' we re-coded `stats::approx` in `Rcpp` and passed in interpolation coordinates  
+##' via `Rcpp::Environment`.
 ##' 
 ##' 
 
