@@ -65,50 +65,48 @@ From `R` help files
 Get started
 ===========
 
-Try exporting one of the example control streams using `mrgsolve_example`. This will create an `mrgsolve` model specification file in your working directory that you may use as a starting point for your model.
-
-``` r
-mrgsolve_example("pkpd")
-```
-
-    . Copying pkpdExample.cpp to /Users/kyleb/git/mrgsolve.wiki
-
-    . Use mread() to load and compile.
-
-``` r
-cat(readLines("pkpdExample.cpp"), sep="\n")
-```
-
-    . $PARAM
-    . KA = 1.2, CL = 1, VC = 25
-    . KIN = 100, KOUT = 2, EC50 = 4
-    . 
-    . $CMT GUT CENT RESP
-    . 
-    . $SET delta= 0.25
-    . 
-    . 
-    . $MAIN
-    . RESP_0 = KIN/KOUT;
-    . 
-    . $ODE
-    . dxdt_GUT = -KA*GUT;
-    . dxdt_CENT = KA*GUT - (CL/VC)*CENT;
-    . 
-    . double CP = CENT/VC;
-    . double INH = CP/(EC50+CP);
-    . 
-    . dxdt_RESP = KIN*(1-INH) - RESP*KOUT;
-    . 
-    . $TABLE CP = CENT/VC;
-    . 
-    . $CAPTURE CP
+Try loading a model from the mrgsolve internal repository:
 
 Compile and load
 
 ``` r
-mod <- mread("pkpdExample")
+mod <- mread("pkpdExample", modlib())
 ```
+
+This is an indirect response model driven by continuous PK
+
+``` r
+see(mod)
+```
+
+    . 
+    . Model file:  pkpdExample.cpp 
+    .  $PARAM
+    .  KA = 1.2, CL = 1, VC = 25
+    .  KIN = 100, KOUT = 2, EC50 = 4
+    .  
+    .  $CMT GUT CENT RESP
+    .  
+    .  $SET delta= 0.25
+    .  
+    .  $GLOBAL
+    .  #define CP (CENT/VC)
+    .  
+    .  $MAIN
+    .  RESP_0 = KIN/KOUT;
+    .  
+    .  $ODE
+    .  dxdt_GUT = -KA*GUT;
+    .  dxdt_CENT = KA*GUT - (CL/VC)*CENT;
+    .  
+    .  double INH = CP/(EC50+CP);
+    .  dxdt_RESP = KIN*(1-INH) - RESP*KOUT;
+    .  
+    .  $CAPTURE CP
+    .  
+    .  
+    .  
+    . 
 
 Simulate. In this example, we modify the initial condition of the `GUT` compartment to 1000 units.
 
@@ -138,7 +136,7 @@ out
 plot(out)
 ```
 
-<img src="img/howdo-unnamed-chunk-10-1.png" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-8-1.png" style="display: block; margin: auto;" />
 
 About the model specification file
 ==================================
@@ -339,7 +337,7 @@ as.matrix(out)
     .  [9,]  1 2.00   9.071795 80.70864 29.19983 3.228345
 
 ``` r
-dplyr::as.tbl(out)
+as_data_frame(out)
 ```
 
     . # A tibble: 9 × 6
@@ -383,7 +381,7 @@ mod %>%
   plot(CP~.)
 ```
 
-<img src="img/howdo-unnamed-chunk-24-1.png" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-23-1.png" style="display: block; margin: auto;" />
 
 Create some event objects using the `ev` function
 
@@ -461,7 +459,7 @@ out <- mod %>% ev(cross) %>% mrgsim(end=700)
 plot(out, RESP+CP~.)
 ```
 
-<img src="img/howdo-unnamed-chunk-31-1.png" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-30-1.png" style="display: block; margin: auto;" />
 
 Implement events via data set
 -----------------------------
@@ -501,7 +499,7 @@ out <- mod %>% data_set(extran1) %>% mrgsim(end=240)
 plot(out, CP+RESP~time|factor(ID))
 ```
 
-<img src="img/howdo-unnamed-chunk-35-1.png" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-34-1.png" style="display: block; margin: auto;" />
 
 `mrgsolve` simulates each subject with the time grid found in the model object
 
@@ -512,9 +510,9 @@ mod
     . 
     . 
     . -------- mrgsolve model object (unix) --------
-    .   Project: /Users/kyleb/git/mrgsolve.wiki
+    .   Project: /Users/kyleb/Rlibs/lib/mrgsolve/models
     .   source:        pkpdExample.cpp
-    .   shared object: -so-94ea22b787e1 (loaded)
+    .   shared object: pkpdExample-so-c4cd3432e736 
     . 
     .   compile date:  
     .   Time:          start: 0 end: 24 delta: 0.25
@@ -573,7 +571,7 @@ out <- mod %>% data_set(exTheoph) %>% mrgsim
 plot(out, CP~time|factor(ID), type='b')
 ```
 
-<img src="img/howdo-unnamed-chunk-41-1.png" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-40-1.png" style="display: block; margin: auto;" />
 
 See the `obsaug` argument to `mrgsim` to pad the output with extra observations when simulating from a data set that includes `evid` 0 and `evid` 1 records.
 
@@ -637,7 +635,7 @@ out <- mod %>%
 plot(out,CP~., auto.key=list(columns=3))
 ```
 
-<img src="img/howdo-unnamed-chunk-46-1.png" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-45-1.png" style="display: block; margin: auto;" />
 
 Manipulate the value of parameters in the simulation
 ====================================================
@@ -689,7 +687,7 @@ All 10 subjects in `exidata` show up in the simulation
 plot(out)
 ```
 
-<img src="img/howdo-unnamed-chunk-50-1.png" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-49-1.png" style="display: block; margin: auto;" />
 
 If we pass in the events object with and `idata` data set, those events are implemented in every `ID` in `idata`
 
@@ -701,7 +699,7 @@ out <- mod %>% idata_set(exidata) %>% ev(amt=100,ii=24, addl=5) %>% mrgsim(end=2
 plot(out, CP+RESP~.)
 ```
 
-<img src="img/howdo-unnamed-chunk-52-1.png" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-51-1.png" style="display: block; margin: auto;" />
 
 Pass in parameters on the data set
 ----------------------------------
@@ -730,7 +728,7 @@ It is certainly possible to take the approach to simulate and it may be necessar
 mod %>% data_set(extran3) %>% mrgsim %>% plot
 ```
 
-<img src="img/howdo-unnamed-chunk-55-1.png" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-54-1.png" style="display: block; margin: auto;" />
 
 However, note that we developed `idata` data sets and data sets without the need to include observation records to ease the data assembly burden in case your simulation can be accommodated using the convenience features.
 
@@ -780,7 +778,7 @@ out
 plot(out, CP~time|factor(FOO), scales="same")
 ```
 
-<img src="img/howdo-unnamed-chunk-58-1.png" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-57-1.png" style="display: block; margin: auto;" />
 
 Here is one way to do sensitivity analysis on `CL` and `VC`
 
@@ -796,7 +794,7 @@ mod %>% idata_set(idata) %>%
   plot(.,CP~time|factor(VC), groups=CL,scales="same")
 ```
 
-<img src="img/howdo-unnamed-chunk-60-1.png" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-59-1.png" style="display: block; margin: auto;" />
 
 Do simulations with more complexity
 ===================================
@@ -834,7 +832,7 @@ out <- mod %>%
 plot(out)
 ```
 
-<img src="img/howdo-unnamed-chunk-64-1.png" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-63-1.png" style="display: block; margin: auto;" />
 
 Do population simulation
 ------------------------
@@ -931,7 +929,7 @@ out <- mod %>% ev(amt=100) %>% omat(cmat(0.1, 0.7,0.3)) %>% mrgsim(nid=12)
 plot(out)
 ```
 
-<img src="img/howdo-unnamed-chunk-70-1.png" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-69-1.png" style="display: block; margin: auto;" />
 
 `cmat` gave us a correlation of 0.7 between \(\eta_{CL}\) and \(\eta_{VC}\)
 
@@ -1031,7 +1029,7 @@ out %>% as.tbl %>% filter(time==240) %>%
   scale_x_continuous(breaks=unique(out$WT)) + xlab("Cmin")
 ```
 
-<img src="img/howdo-unnamed-chunk-78-1.png" style="display: block; margin: auto;" />
+<img src="img/howdo-unnamed-chunk-77-1.png" style="display: block; margin: auto;" />
 
 Session Info
 ============
@@ -1051,28 +1049,29 @@ sessionInfo()
     . [1] stats     grDevices utils     datasets  graphics  methods   base     
     . 
     . other attached packages:
-    . [1] magrittr_1.5        mrgsolve_0.7.6.9005 dplyr_0.5.0        
-    . [4] ggplot2_2.1.0       knitr_1.14          lattice_0.20-34    
+    . [1] magrittr_1.5        mrgsolve_0.7.6.9030 dplyr_0.5.0        
+    . [4] ggplot2_2.2.0       knitr_1.15.1        lattice_0.20-34    
     . 
     . loaded via a namespace (and not attached):
-    .  [1] Rcpp_0.12.7               munsell_0.4.3            
-    .  [3] colorspace_1.2-6          R6_2.1.3                 
-    .  [5] RcppArmadillo_0.7.400.2.0 stringr_1.1.0            
+    .  [1] Rcpp_0.12.8               munsell_0.4.3            
+    .  [3] colorspace_1.3-1          R6_2.2.0                 
+    .  [5] RcppArmadillo_0.7.500.0.0 stringr_1.1.0            
     .  [7] plyr_1.8.4                tools_3.3.0              
     .  [9] grid_3.3.0                gtable_0.2.0             
-    . [11] DBI_0.5                   htmltools_0.3.5          
-    . [13] lazyeval_0.2.0            yaml_2.1.13              
-    . [15] digest_0.6.10             assertthat_0.1.0.99      
-    . [17] tibble_1.2                reshape2_1.4.1           
-    . [19] formatR_1.4               evaluate_0.9             
-    . [21] rmarkdown_1.0             labeling_0.3             
-    . [23] stringi_1.1.1             scales_0.4.0
+    . [11] DBI_0.5-1                 htmltools_0.3.5          
+    . [13] yaml_2.1.14               lazyeval_0.2.0           
+    . [15] rprojroot_1.1             digest_0.6.10            
+    . [17] assertthat_0.1.0.99       tibble_1.2               
+    . [19] reshape2_1.4.2            evaluate_0.10            
+    . [21] rmarkdown_1.2             labeling_0.3             
+    . [23] stringi_1.1.2             scales_0.4.1             
+    . [25] backports_1.0.4
 
 ``` r
 date()
 ```
 
-    . [1] "Wed Sep 14 15:26:02 2016"
+    . [1] "Fri Dec 16 15:44:21 2016"
 
 <hr>
 <center>

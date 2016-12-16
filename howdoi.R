@@ -59,23 +59,20 @@ install.packages("mrgsolve_0.w.xyz.tar.gz", type="source", repos=NULL)
 
 ##' # Get started
 ##' 
-##' Try exporting one of the example control streams using `mrgsolve_example`.  This will create an 
-##' `mrgsolve` model specification file in your working directory that you may use as a starting point
-##' for your model.
+##' Try loading a model from the mrgsolve internal repository:
 ##' 
-#+ echo=FALSE, results="hide"
-if(file.exists("pkpdExample.cpp")) file.remove("pkpdExample.cpp")
 
-
-#+ message=TRUE
-mrgsolve_example("pkpd")
-
-#+
-cat(readLines("pkpdExample.cpp"), sep="\n")
 
 ##' Compile and load
 #+ message=FALSE
-mod <- mread("pkpdExample")
+mod <- mread("pkpdExample", modlib())
+
+##' 
+##' This is an indirect response model driven by continuous PK
+##' 
+see(mod)
+
+
 
 ##' Simulate.  In this example, we modify the initial condition of the `GUT` compartment
 ##' to 1000 units.
@@ -194,8 +191,8 @@ as.data.frame(out)
 #+
 as.matrix(out)
 #+
-dplyr::as.tbl(out)
-
+as_data_frame(out)
+#+
 
 
 ##' # Implement PK dosing events or other interventions into the simulation
