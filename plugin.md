@@ -14,7 +14,6 @@ Plugins are a way to compile additional, advanced functionality into your `mrgso
 What plugins are available?
 ===========================
 
--   `simeta` to re-simulate `ETA` in `$MAIN`
 -   `Rcpp` to link to `Rcpp`
     -   This also makes the [`R` namespace](http://dirk.eddelbuettel.com/code/rcpp/html/namespaceR.html) available for simulating single variates from different statistical distributions (see below)
 -   `RcppArmadillo` to link to `RcppArmadillo`
@@ -23,85 +22,10 @@ What plugins are available?
 How do I implement a plugin?
 ============================
 
-Simply include a `$PLUGIN` block in the model specification file and list the plugin that you want to use. The main plugins right now ar `simeta` and `Rcpp`. Using simply the `Rcpp` plugin would allow you to write your own `Rcpp` code in the model specification. Using simply `BH` would allow you to use functions provided by `boost`. But in these cases, you would have to do that programming yourself.
-
-When using `simeta`, the new functions all located in a `mrgx` namespace. Therefore, in order to utilize those functions, you will have to properly reference those functions.
+Simply include a `$PLUGIN` block in the model specification file and list the plugin that you want to use. The main plugins right now are `Rcpp` and `BH`. Using simply the `Rcpp` plugin would allow you to write your own `Rcpp` code in the model specification. Using simply `BH` would allow you to use functions provided by `boost`. But in these cases, you would have to do that programming yourself.
 
 Examples
 ========
-
-`simeta`
-========
-
-Here is a simple example where `simeta` is used to constrain the baseline values in an indirect response model.
-
-``` r
-code <- '
-[PARAM]
-AUC = 0, AUC50 = 97
-KIN = 100, TVKOUT = 2
-
-[CMT] RESP
-
-[OMEGA]
-labels=s(EKOUT,EKOUTT)
-1 1
-
-[PLUGIN] simeta
-
-[MAIN]
-
-double KOUT = TVKOUT*exp(EKOUT);
-
-double KOUTT = TVKOUT*exp(EKOUTT);
-
-
-if(NEWIND <= 1) {
-  RESP_0 = KIN/KOUT;
-  int i = 0;
-  while(RESP_0 > 50 && i < 100) {
-    mrgx::simeta(_omega,_eta);
-    KOUT = TVKOUT*exp(EKOUT);  
-    RESP_0 = KIN/KOUT;
-    i++;
-  }
-  RESP_0 = KIN/KOUT;
-}
-
-[ODE]
-dxdt_RESP = KIN*(AUC/(AUC50+AUC)) - KOUT*RESP;
-
-[CAPTURE]
-KOUT KOUTT
-'
-```
-
-``` r
-mod <- mcode("simeta", code)
-```
-
-``` r
-out <- mod %>% ev(amt=100) %>% mrgsim(nid=100, end=72)
-```
-
-``` r
-out %>% as.tbl %>% distinct(ID) %>% summary
-```
-
-    .        ID              time        RESP             KOUT       
-    .  Min.   :  1.00   Min.   :0   Min.   : 1.008   Min.   : 2.002  
-    .  1st Qu.: 25.75   1st Qu.:0   1st Qu.:15.234   1st Qu.: 2.861  
-    .  Median : 50.50   Median :0   Median :25.408   Median : 3.936  
-    .  Mean   : 50.50   Mean   :0   Mean   :25.309   Mean   : 6.267  
-    .  3rd Qu.: 75.25   3rd Qu.:0   3rd Qu.:34.951   3rd Qu.: 6.564  
-    .  Max.   :100.00   Max.   :0   Max.   :49.958   Max.   :99.165  
-    .      KOUTT        
-    .  Min.   : 0.2383  
-    .  1st Qu.: 0.9063  
-    .  Median : 1.6232  
-    .  Mean   : 3.5652  
-    .  3rd Qu.: 3.4453  
-    .  Max.   :66.0299
 
 Distributions
 -------------
@@ -145,26 +69,26 @@ out <- mod %>% mrgsim(end=-1, nid=100000)
 summary(out)
 ```
 
-    .        ID              time        beta           binomial     
-    .  Min.   :     1   Min.   :0   Min.   :0.0000   Min.   :0.0000  
-    .  1st Qu.: 25001   1st Qu.:0   1st Qu.:0.2785   1st Qu.:0.0000  
-    .  Median : 50000   Median :0   Median :0.7477   Median :1.0000  
-    .  Mean   : 50000   Mean   :0   Mean   :0.6246   Mean   :0.6717  
-    .  3rd Qu.: 75000   3rd Qu.:0   3rd Qu.:0.9719   3rd Qu.:1.0000  
-    .  Max.   :100000   Max.   :0   Max.   :1.0000   Max.   :1.0000  
-    .   exponential            normal          uniform          weibull        
-    .  Min.   : 0.000007   Min.   : 85.87   Min.   :  2.00   Min.   : 0.00001  
-    .  1st Qu.: 0.285837   1st Qu.: 97.99   1st Qu.: 50.83   1st Qu.: 1.43376  
-    .  Median : 0.685392   Median :100.02   Median :100.86   Median : 3.45824  
-    .  Mean   : 0.999202   Mean   :100.00   Mean   :100.81   Mean   : 4.99783  
-    .  3rd Qu.: 1.383863   3rd Qu.:102.03   3rd Qu.:150.74   3rd Qu.: 6.92616  
-    .  Max.   :10.905020   Max.   :113.32   Max.   :200.00   Max.   :63.57902
+    .        ID              time       normal            beta       
+    .  Min.   :     1   Min.   :0   Min.   : 88.03   Min.   :0.0000  
+    .  1st Qu.: 25001   1st Qu.:0   1st Qu.: 97.95   1st Qu.:0.2778  
+    .  Median : 50000   Median :0   Median :100.00   Median :0.7493  
+    .  Mean   : 50000   Mean   :0   Mean   : 99.98   Mean   :0.6253  
+    .  3rd Qu.: 75000   3rd Qu.:0   3rd Qu.:101.99   3rd Qu.:0.9731  
+    .  Max.   :100000   Max.   :0   Max.   :111.86   Max.   :1.0000  
+    .     weibull            uniform        exponential         binomial     
+    .  Min.   : 0.00006   Min.   :  2.00   Min.   : 0.0000   Min.   :0.0000  
+    .  1st Qu.: 1.42884   1st Qu.: 51.44   1st Qu.: 0.2887   1st Qu.:0.0000  
+    .  Median : 3.44508   Median :100.67   Median : 0.6969   Median :1.0000  
+    .  Mean   : 4.97476   Mean   :100.88   Mean   : 1.0067   Mean   :0.6692  
+    .  3rd Qu.: 6.90774   3rd Qu.:150.60   3rd Qu.: 1.3922   3rd Qu.:1.0000  
+    .  Max.   :57.24717   Max.   :200.00   Max.   :11.4863   Max.   :1.0000
 
 ``` r
 data <- 
   out %>% 
   as.tbl %>% 
-  distinct(ID) %>%
+  distinct(ID,.keep_all=TRUE) %>%
   gather(variable,value,beta:weibull)
 ```
 
@@ -174,4 +98,4 @@ ggplot(data, aes(value)) +
   facet_wrap(~variable, scales="free")
 ```
 
-![](img/plugins-unnamed-chunk-12-1.png)
+![](img/plugins-unnamed-chunk-8-1.png)

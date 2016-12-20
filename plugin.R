@@ -97,7 +97,7 @@ summary(out)
 data <- 
   out %>% 
   as.tbl %>% 
-  distinct(ID) %>%
+  distinct(ID,.keep_all=TRUE) %>%
   gather(variable,value,beta:weibull)
 
 #+ message=FALSE
