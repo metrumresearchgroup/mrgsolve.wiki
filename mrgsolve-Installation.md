@@ -18,7 +18,7 @@ Compilers
 There is a [separate wiki page](compilers-and-mrgsolve) for information on compilers required to use `mrgsolve`.  Please visit that page and make sure the compiler is properly installed before proceeding to the next steps.
 
 
-Obtaining `mrgsolve`
+Installing the `mrgsolve` `R` package
 ====================
 
 It is recommended to install `mrgsolve` with the `remotes` package. 
@@ -38,6 +38,11 @@ See the [releases page](https://github.com/metrumresearchgroup/mrgsolve/releases
 install.packages("mrgsolve_x.y.z.tar.gz", repos=NULL)
 ```
 
+If you are interested in testing a certian feature that is only available on the `dev` branch, use
+
+```r
+remotes::install_github("metrumresearchgroup/mrgsolve", ref="dev")
+```
 
 Dependencies
 ============
@@ -59,7 +64,7 @@ example("mrgsolve")
 Upgrading to a new version
 ==========================
 
-Users are encouraged to re-install or re-compile `Rcpp` and `RcppArmadillo` prior to upgrading to a new version of `mrgsolve`. To upgrade `mrgsolve`, simply follow the install step above.
+Users are encouraged to re-install or re-compile `Rcpp` and `RcppArmadillo` prior to upgrading to a new version of `mrgsolve`. To upgrade `mrgsolve`, simply install again from GitHub.
 
 <hr>
 <center>
