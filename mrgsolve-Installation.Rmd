@@ -22,8 +22,6 @@ and `mrgsolve` will compile and you will be able to compile your `mrgsolve` mode
 
 The compilers will be used to compile `C++` and `FORTRAN` code inside the `mrgsolve` package as well as user-created models.  It is imperative that `mrgsolve` be compiled with the same compiler used to compile the user-created model.  If different compilers are used, it is likely that a segmentation fault will happen. This behavior would be expected when different compilers are used.
 
-
-
 ## Windows users
 
 You need to download and properly install the Windows toolset (`Rtools`).  Do not use any compiler other than the one provided by the `r-project`.  You __MUST__ use `Rtools`.  Please update to a recent version even if you think you already have it installed.

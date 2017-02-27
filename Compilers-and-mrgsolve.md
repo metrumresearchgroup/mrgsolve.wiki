@@ -77,7 +77,7 @@ To get `gfortran` for Mac OSX specificially, first please note if you are using 
 
 ### If using `R` installed from `homebrew`
 
--   We recommend and support using the CRAN binary and toolchain, but we understand that a pure homebrew implementation (R and toolchain) has worked.
+-   We recommend and support using the CRAN binary and toolchain, but we understand that a pure homebrew implementation (`R` and toolchain) has worked.
     -   The key seems to be matching the `homebrew` `R` install with the `homebrew` `gcc` install.
 -   If you are using the `homebrew` approach, please contact personnel from that project for help with compiler issues.
 
