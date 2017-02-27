@@ -85,7 +85,7 @@ Carefully read the following for information:
 
 1.  <https://cran.r-project.org/doc/manuals/R-admin.html#macOS>
 
-To get `gfortran` for Mac OSX specificially, first please note if you are using a Mavericks build or Snow Leopard build (your choice of gfortran compiler will depend on this).  We recommend these `gfortran` compilers because they are the ones with which `R` is built.  There is a third option listed below if you desire to use a non-standard `gfortran` implementation.
+We recommend the `gfortran` compilers provided by `R` because they are the ones with which `R` is built.  There are alternate options listed below if you desire to use a non-standard `gfortran` implementation.  It is possible (or even likely) that you will need to use one of the "alternate" `gfortran` compilers if you are using `macOS` `Sierra` or `El Capitan`.
 
 1.  `gfortran` for Mavericks build:
     -   `R` is built with `gfortran-4.8`
