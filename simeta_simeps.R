@@ -2,15 +2,15 @@
 ##' output: md_document
 ##' ---
 
-##' 
+##'
 ##' #simeta and simeps
-##' 
+##'
 ##' - These functions re-simulate `ETA` or `EPS` values inside your model
-##' 
-##' 
+##'
+##'
 
 
-##' __NOTE__ This is a change to previous implementation; the 
+##' __NOTE__ This is a change to previous implementation; the
 ##' interface is simpler and better performance
 
 #+
@@ -19,16 +19,16 @@ library(mrgsolve)
 
 
 ##' ## `simeps` example
-##' 
+##'
 ##' - Just call `simeta` with no arguments
 ##' - No plugin required
-##' 
-##' 
+##'
+##'
 
 code <- '
 $PARAM TVCL = 1, TVWT = 70, FLAG=0
 
-$MAIN 
+$MAIN
 capture WT = TVWT*exp(EWT);
 
 int i = 0;
@@ -44,6 +44,10 @@ $OMEGA @labels EWT
 
 $CAPTURE EWT WT
 '
+
+
+
+Simulation-based cut point selection and regimen evaluation for patients with high vedolizumab clearance.
 
 #+
 mod <- mcode("simeta", code)
@@ -69,11 +73,11 @@ print(sum)
 
 ##'
 ##' ## `simeps` example
-##' 
+##'
 ##' - Just call `simeps` with no arguments
 ##' - No plugin required
-##' 
-##' 
+##'
+##'
 
 code <- '
 $PARAM CL = 1, V = 20, FLAG=0
@@ -119,4 +123,3 @@ system.time({
 
 #+ comment='.'
 print(sum)
-

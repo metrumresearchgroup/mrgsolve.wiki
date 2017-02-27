@@ -184,7 +184,7 @@ out
 ##' 
 
 ##' ## Coerce output to different `R` objects
-out <- mod %>% init(GUT=100) %>% mrgsim %>% filter(time <=2)
+out <- mod %>% init(GUT=100) %>% mrgsim(end=2)
 
 #+
 as.data.frame(out)

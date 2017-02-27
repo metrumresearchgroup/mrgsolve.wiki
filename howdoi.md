@@ -303,7 +303,7 @@ Coerce output to different `R` objects
 --------------------------------------
 
 ``` r
-out <- mod %>% init(GUT=100) %>% mrgsim %>% filter(time <=2)
+out <- mod %>% init(GUT=100) %>% mrgsim(end=2)
 ```
 
 ``` r
@@ -512,7 +512,7 @@ mod
     . -------- mrgsolve model object (unix) --------
     .   Project: /Users/kyleb/Rlibs/lib/mrgsolve/models
     .   source:        pkpdExample.cpp
-    .   shared object: pkpdExample-so-c4cd3432e736 
+    .   shared object: pkpdExample-so-1211b486cf825 
     . 
     .   compile date:  
     .   Time:          start: 0 end: 24 delta: 0.25
@@ -931,7 +931,7 @@ plot(out)
 
 <img src="img/howdo-unnamed-chunk-69-1.png" style="display: block; margin: auto;" />
 
-`cmat` gave us a correlation of 0.7 between \(\eta_{CL}\) and \(\eta_{VC}\)
+`cmat` gave us a correlation of 0.7 between *η*<sub>*C**L*</sub> and *η*<sub>*V**C*</sub>
 
 ``` r
 omat(out)
@@ -1038,9 +1038,9 @@ Session Info
 sessionInfo()
 ```
 
-    . R version 3.3.0 (2016-05-03)
+    . R version 3.3.2 (2016-10-31)
     . Platform: x86_64-apple-darwin13.4.0 (64-bit)
-    . Running under: OS X 10.9.5 (Mavericks)
+    . Running under: OS X Mavericks 10.9.5
     . 
     . locale:
     . [1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
@@ -1049,29 +1049,29 @@ sessionInfo()
     . [1] stats     grDevices utils     datasets  graphics  methods   base     
     . 
     . other attached packages:
-    . [1] magrittr_1.5        mrgsolve_0.7.6.9030 dplyr_0.5.0        
-    . [4] ggplot2_2.2.0       knitr_1.15.1        lattice_0.20-34    
+    . [1] magrittr_1.5         mrgsolve_0.7.10.9005 dplyr_0.5.0         
+    . [4] ggplot2_2.2.1        knitr_1.15.1         lattice_0.20-34     
     . 
     . loaded via a namespace (and not attached):
-    .  [1] Rcpp_0.12.8               munsell_0.4.3            
-    .  [3] colorspace_1.3-1          R6_2.2.0                 
-    .  [5] RcppArmadillo_0.7.500.0.0 stringr_1.1.0            
-    .  [7] plyr_1.8.4                tools_3.3.0              
-    .  [9] grid_3.3.0                gtable_0.2.0             
+    .  [1] Rcpp_0.12.9               munsell_0.4.3            
+    .  [3] colorspace_1.3-2          R6_2.2.0                 
+    .  [5] RcppArmadillo_0.7.700.0.0 stringr_1.2.0            
+    .  [7] plyr_1.8.4                tools_3.3.2              
+    .  [9] grid_3.3.2                gtable_0.2.0             
     . [11] DBI_0.5-1                 htmltools_0.3.5          
     . [13] yaml_2.1.14               lazyeval_0.2.0           
-    . [15] rprojroot_1.1             digest_0.6.10            
-    . [17] assertthat_0.1.0.99       tibble_1.2               
+    . [15] rprojroot_1.2             digest_0.6.12            
+    . [17] assertthat_0.1            tibble_1.2               
     . [19] reshape2_1.4.2            evaluate_0.10            
-    . [21] rmarkdown_1.2             labeling_0.3             
+    . [21] rmarkdown_1.3             labeling_0.3             
     . [23] stringi_1.1.2             scales_0.4.1             
-    . [25] backports_1.0.4
+    . [25] backports_1.0.5
 
 ``` r
 date()
 ```
 
-    . [1] "Fri Dec 16 15:44:21 2016"
+    . [1] "Sun Feb 26 18:59:33 2017"
 
 <hr>
 <center>
