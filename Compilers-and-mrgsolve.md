@@ -55,15 +55,15 @@ Xcode does not include a `FORTRAN` compiler. There are different `FORTRAN` compi
 
 Carefully read the following for information:
 
-1.  <https://cran.r-project.org/doc/manuals/R-admin.html#OS-X>
-2.  <https://cran.r-project.org/doc/manuals/R-admin.html#Installing-R-under-OS-X>
+1.  <https://cran.r-project.org/doc/manuals/R-admin.html#macOS>
 
 To get `gfortran` for Mac OSX specificially, first please note if you are using a Mavericks build or Snow Leopard build (your choice of gfortran compiler will depend on this).  We recommend these `gfortran` compilers because they are the ones with which `R` is built.  There is a third option listed below if you desire to use a non-standard `gfortran` implementation.
 
 1.  `gfortran` for Mavericks build:
     -   `R` is built with `gfortran-4.8`
     -   Link: <https://r.research.att.com/libs/gfortran-4.8.2-darwin13.tar.bz2>
-    -   And see: <https://cran.r-project.org/doc/manuals/R-admin.html#FOOT57>
+    -   To install the tarball, run
+        - `sudo tar -zxf gfortran-4.8.2-darwin13.tar.bz2 -C /`
 
 2.  `gfortran` for Snow Leopard build:
     -   `R` is built with `gfortran-4.2.3`
