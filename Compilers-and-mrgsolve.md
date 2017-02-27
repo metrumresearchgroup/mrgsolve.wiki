@@ -7,6 +7,14 @@ If you did install the compilers and still cannot install `mrgsolve` or compile 
 
 You can also check out the `pkgbuild` package (https://github.com/r-pkgs/pkgbuild).  This package has some functions that will help you diagnose problems with your `R` build toolchain.
 
+For example, try
+```r
+install.packages("remotes")
+remotes::install_github("r-pkgs/pkgbuild")
+
+check_build_tools()
+```
+
 __Please post__ on the [issue tracker](https://github.com/metrumresearchgroup/mrgsolve/issues) if you have questions about compiler requirements.
 
 
@@ -18,12 +26,14 @@ You need to download and properly install the Windows toolset (`Rtools`). Do not
 `installr` package
 --------------------------
 You are encouraged to try the `installr` package to help you install the correct
-`Rtools` package
+`Rtools` package.
 
 ```r
 install.packages("installr")
 install.Rtools()
 ```
+
+This might work just fine for your installation.  If not, please keep reading.
 
 Installing the `Rtools` toolchain
 -------------------------------------
