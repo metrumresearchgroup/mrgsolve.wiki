@@ -3,20 +3,21 @@
 ##'   md_document:
 ##'     variant: markdown_github
 ##' ---
+
+#+ echo=FALSE, message=FALSE
+knitr::opts_chunk$set(comment='.', fig.path="img/doParallel-", message=FALSE)
+
 #+ message=FALSE
 library(mrgsolve)
+
 #+ message=TRUE
 library(doParallel)
+
 #+ message=FALSE
 library(ggplot2)
 library(dplyr)
 library(magrittr)
-#+ echo=FALSE, message=FALSE
 
-library(knitr)
-
-
-opts_chunk$set(comment='.', fig.path="img/doParallel-")
 
 
 ##' 
@@ -51,18 +52,13 @@ opts_chunk$set(comment='.', fig.path="img/doParallel-")
 ##' 
 
 code <- '
-  $PARAM CL=1.2, VC=50, KA=1.3
-  $CMT DEPOT CENT
-  $ADVAN2
-  $MAIN 
-    pred_CL = CL;
-    pred_VC = VC;  
-    pred_KA = KA;
-  $TABLE double CP = CENT/VC;
+  $PARAM CL=1.2, V=50, KA=1.3
+  $PKMODEL cmt="DEPOT CENT", depot=TRUE
+  $TABLE double CP = CENT/V;
   $CAPTURE CP
 '
 #+ message=FALSE
-mod <- mread("doParallel", tempdir(),code)
+mod <- mcode("doParallel",code)
 
 
 ##' Data set
@@ -85,7 +81,7 @@ registerDoParallel(cl)
 ##' 
 tend <- 240
 tdelta <- 0.1
-sofile <- sodll(mod)
+sofile <- mrgsolve:::sodll(mod)
 #'
 
 ##' 
