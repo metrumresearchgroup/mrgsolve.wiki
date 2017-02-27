@@ -1,9 +1,9 @@
 Installing packages in `R`
 --------------------------
 
-See <https://cran.r-project.org/web/packages/> or `R> help("INSTALL")` or `R> help("install.packages")` for help.
+If you are not familiar with installing packages in `R`, please see <https://cran.r-project.org/web/packages/> or `R> help("INSTALL")` or `R> help("install.packages")` for help.
 
-Required packages
+Required packages for installing `mrgsolve`
 -----------------
 
 The following required packages must be installed before installing `mrgsolve`:
