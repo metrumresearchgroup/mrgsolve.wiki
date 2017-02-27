@@ -49,6 +49,11 @@ Dependencies
 
 Installing `mrgsolve` via `remotes::install_github` will also install required dependencies. It is best practice to use the most recent version of `mrgsolve` and recent versions of all depencencies. 
 
+An important note: always install `Rcpp` and `RcppArmadillo` from source
+```r
+install.packages(c("Rcpp", "RcppArmadillo"), type="source")
+````
+
 For more / specific information on dependencies, see [this page](mrgsolve-dependencies).
 
 
