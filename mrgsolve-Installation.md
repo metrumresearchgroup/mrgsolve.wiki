@@ -2,6 +2,7 @@
 -   [Compilers](#compilers)
 -   [Obtaining `mrgsolve`](#obtaining-mrgsolve)
 -   [Dependencies](#dependencies)
+-   [Test the installation](#test-the-installation)
 -   [Upgrading to a new version](#upgrading-to-a-new-version)
 
 Prerequisites
