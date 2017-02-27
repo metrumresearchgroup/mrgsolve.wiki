@@ -18,8 +18,8 @@ You can also check out the `pkgbuild` package (https://github.com/r-pkgs/pkgbuil
 
 For example, try
 ```r
-install.packages("remotes")
-remotes::install_github("r-pkgs/pkgbuild")
+install.packages("devtools")
+devtools::install_github("r-pkgs/pkgbuild")
 
 check_build_tools()
 ```

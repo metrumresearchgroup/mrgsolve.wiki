@@ -22,15 +22,15 @@ There is a [separate wiki page](compilers-and-mrgsolve) for information on compi
 Installing the `mrgsolve` `R` package
 ====================
 
-It is recommended to install `mrgsolve` with the `remotes` package. 
+It is recommended to install `mrgsolve` with the `devtools` package. 
 
 ```r
-install.packages("remotes")
+install.packages("devtools")
 ```
 
 Use the `install_github` function.
 ```r
-remotes::install_github("metrumresearchgroup/mrgsolve", type="source")
+devtools::install_github("metrumresearchgroup/mrgsolve", type="source")
 ```
 
 See the [releases page](https://github.com/metrumresearchgroup/mrgsolve/releases) to download a specific release.  Be sure to download the tarball (e.g. `mrgsolve_x.y.z.tar.gz`).  To install from the tarball use:
@@ -42,13 +42,13 @@ install.packages("mrgsolve_x.y.z.tar.gz", repos=NULL)
 If you are interested in testing a certian feature that is only available on the `dev` branch, use
 
 ```r
-remotes::install_github("metrumresearchgroup/mrgsolve", ref="dev")
+devtools::install_github("metrumresearchgroup/mrgsolve", ref="dev")
 ```
 
 Dependencies
 ============
 
-Installing `mrgsolve` via `remotes::install_github` will also install required dependencies. It is best practice to use the most recent version of `mrgsolve` and recent versions of all depencencies. 
+Installing `mrgsolve` via `devtools::install_github` will also install required dependencies. It is best practice to use the most recent version of `mrgsolve` and recent versions of all depencencies. 
 
 An important note: always install `Rcpp` and `RcppArmadillo` from source
 ```r
