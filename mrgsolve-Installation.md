@@ -49,7 +49,7 @@ Dependencies
 
 Installing `mrgsolve` via `remotes::install_github` will also install required dependencies. It is best practice to use the most recent version of `mrgsolve` and recent versions of all depencencies. 
 
-For more / specific information on dependencies, see [this page](mrgsolve-Installation-dependencies).
+For more / specific information on dependencies, see [this page](mrgsolve-dependencies).
 
 
 Test the installation
