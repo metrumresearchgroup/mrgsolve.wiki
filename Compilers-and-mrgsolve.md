@@ -3,7 +3,7 @@
   - [Installing Rtools](#installing-the-rtools-toolchain)
 - [macOS](#mac-osx-users)
 - [Unix](#unix-users)
-- [Testing your compilers](#testing-your-c-compiler)
+- [Testing your compilers](#test-your-c-compiler)
 - [Additional notes](#additional-technical-notes)
 
 
