@@ -54,19 +54,16 @@ library(magrittr)
 code <- '
   $PARAM CL=1.2, V=50, KA=1.3
   $PKMODEL cmt="DEPOT CENT", depot=TRUE
-  $TABLE double CP = CENT/V;
-  $CAPTURE CP
+  $TABLE capture CP = CENT/(V/1000);
 '
 #+ message=FALSE
 mod <- mcode("doParallel",code)
 
-
 ##' Data set
 data(exTheoph)
+
 #+
 head(exTheoph)
-
-
 
 ##' # Create, register, and set up a cluster
 ##' 
@@ -115,15 +112,15 @@ out <- foreach(r=exTheoph %>% split(.$ID)) %dopar% {
 stopCluster(cl)
 
 
-##' 
+#+
 head(out)
 
-##'
+#+ doParallel-plot
 ggplot(out, aes(time,CP,group=ID)) + 
   geom_line() + facet_wrap(~ID)
 
 
-##' 
+#+ 
 sessionInfo()
 
 

@@ -36,8 +36,7 @@ A demo model and data set
 code <- '
   $PARAM CL=1.2, V=50, KA=1.3
   $PKMODEL cmt="DEPOT CENT", depot=TRUE
-  $TABLE double CP = CENT/V;
-  $CAPTURE CP
+  $TABLE capture CP = CENT/(V/1000);
 '
 ```
 
@@ -99,27 +98,27 @@ clusterCall(cl, function() {
 ```
 
     . [[1]]
-    . DLL name: doParallel-so-12a2471dcbe8b
+    . DLL name: doParallel-so-12afb505bf70e
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpvVibfT/mrgsolve-so-0.7.10.9005-x86_64-apple-darwin13.4.0/doParallel/doParallel-so-12a2471dcbe8b.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpjieSH0/mrgsolve-so-0.7.10.9005-x86_64-apple-darwin13.4.0/doParallel/doParallel-so-12afb505bf70e.so
     . Dynamic lookup: TRUE
     . 
     . [[2]]
-    . DLL name: doParallel-so-12a2471dcbe8b
+    . DLL name: doParallel-so-12afb505bf70e
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpvVibfT/mrgsolve-so-0.7.10.9005-x86_64-apple-darwin13.4.0/doParallel/doParallel-so-12a2471dcbe8b.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpjieSH0/mrgsolve-so-0.7.10.9005-x86_64-apple-darwin13.4.0/doParallel/doParallel-so-12afb505bf70e.so
     . Dynamic lookup: TRUE
     . 
     . [[3]]
-    . DLL name: doParallel-so-12a2471dcbe8b
+    . DLL name: doParallel-so-12afb505bf70e
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpvVibfT/mrgsolve-so-0.7.10.9005-x86_64-apple-darwin13.4.0/doParallel/doParallel-so-12a2471dcbe8b.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpjieSH0/mrgsolve-so-0.7.10.9005-x86_64-apple-darwin13.4.0/doParallel/doParallel-so-12afb505bf70e.so
     . Dynamic lookup: TRUE
     . 
     . [[4]]
-    . DLL name: doParallel-so-12a2471dcbe8b
+    . DLL name: doParallel-so-12afb505bf70e
     . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpvVibfT/mrgsolve-so-0.7.10.9005-x86_64-apple-darwin13.4.0/doParallel/doParallel-so-12a2471dcbe8b.so
+    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpjieSH0/mrgsolve-so-0.7.10.9005-x86_64-apple-darwin13.4.0/doParallel/doParallel-so-12afb505bf70e.so
     . Dynamic lookup: TRUE
 
 Run the model in parallel
@@ -148,21 +147,21 @@ head(out)
 ```
 
     . # A tibble: 6 × 5
-    .      ID  time      DEPOT     CENT         CP
-    .   <dbl> <dbl>      <dbl>    <dbl>      <dbl>
-    . 1     1  0.00 4.02000000 0.000000 0.00000000
-    . 2     1  0.25 2.90455996 1.111920 0.02223840
-    . 3     1  0.57 1.91608090 2.087845 0.04175690
-    . 4     1  1.12 0.93733166 3.032026 0.06064052
-    . 5     1  2.02 0.29091676 3.605404 0.07210807
-    . 6     1  3.82 0.02802332 3.708273 0.07416547
+    .      ID  time      DEPOT     CENT       CP
+    .   <dbl> <dbl>      <dbl>    <dbl>    <dbl>
+    . 1     1  0.00 4.02000000 0.000000  0.00000
+    . 2     1  0.25 2.90455996 1.111920 22.23840
+    . 3     1  0.57 1.91608090 2.087845 41.75690
+    . 4     1  1.12 0.93733166 3.032026 60.64052
+    . 5     1  2.02 0.29091676 3.605404 72.10807
+    . 6     1  3.82 0.02802332 3.708273 74.16547
 
 ``` r
 ggplot(out, aes(time,CP,group=ID)) + 
   geom_line() + facet_wrap(~ID)
 ```
 
-![](img/doParallel-unnamed-chunk-17-1.png)
+![](img/doParallel-doParallel-plot-1.png)
 
 ``` r
 sessionInfo()
