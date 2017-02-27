@@ -1,25 +1,32 @@
-Current versions of `C++` and `FORTRAN` compilers are required to use `mrgsolve`. Available compilers and requirements may vary by operating system. Please see system-specific instructions below. But note well that **the toolchain that needs to be in place is the usual toolchain required for ordinary use of `R`** (either to compile `R` from source or to compile `R` packages from source). There is very detailed and complete information on compilers to use with `R` on the `r-project` website (<https://cran.r-project.org/doc/manuals/R-admin.html> and see links below). There are no special compiler requirements to get `mrgsolve` up and running; just install the compilers you would normally need to use with `R` and `mrgsolve` will compile and you will be able to compile your `mrgsolve` models.
+Introduction 
+===============
 
-The compilers will be used to compile `C++` and `FORTRAN` code inside the `mrgsolve` package as well as user-created models. It is imperative that `mrgsolve` be compiled with the same compiler used to compile the user-created model. If different compilers are used, it is likely that a segmentation fault will happen. This behavior would be expected when different compilers are used.
+Current versions of `C++` and `FORTRAN` compilers are required to use `mrgsolve`. Available compilers and requirements may vary by operating system. Please see system-specific instructions below. In addition to the advice provided here, here is very detailed and complete information on compilers to use with `R` on the `r-project` website (<https://cran.r-project.org/doc/manuals/R-admin.html> and see links below). 
 
 If you did install the compilers and still cannot install `mrgsolve` or compile a model in `R`, please see the [section on testing your compilers](https://github.com/metrumresearchgroup/mrgsolve/wiki/Compilers-and-mrgsolve#test-your-compilers).  This will give you some simple example code that is independent of `mrgsolve` that will only run if the compiler is installed properly.
+
+You can also check out the `pkgbuild` package (https://github.com/r-pkgs/pkgbuild).  This package has some functions that will help you diagnose problems with your `R` build toolchain.
 
 __Please post__ on the [issue tracker](https://github.com/metrumresearchgroup/mrgsolve/issues) if you have questions about compiler requirements.
 
 
 Windows users
--------------
+===================
 
 You need to download and properly install the Windows toolset (`Rtools`). Do not use any compiler other than the one provided by the `r-project`. You **MUST** use `Rtools`. Please update to a recent version even if you think you already have it installed.
 
-Installation instructions and download links for `Rtools` can be found in these links:
+`installr` package
+--------------------------
+You are encouraged to try the `installr` package to help you install the correct
+`Rtools` package
 
--   <https://cran.r-project.org/doc/manuals/R-admin.html#The-Windows-toolset>
--   <https://cran.r-project.org/bin/windows/Rtools/>
+```r
+install.packages("installr")
+install.Rtools()
+```
 
-**Please read carefully**. There isn't a lot to read here, but there are clear and easy-to-follow directions about what you need to do directly from the `R` people.
-
-### Tips for installing the `Rtools` toolchain
+Installing the `Rtools` toolchain
+-------------------------------------
 
 These tips are based on many hours spent helping people install `Rtools` for Windows properly.
 
@@ -40,9 +47,20 @@ These tips are based on many hours spent helping people install `Rtools` for Win
     -   To install from source: `install.packages(c("Rcpp", "RcppArmadillo"), type="source")`
 -   Common error messages from incorrect Windows installs can be found [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues#error-messages-you-might-encounter)
 
-### See also
 
--   [Rtools install instructions on the rstan github page](https://github.com/stan-dev/rstan/wiki/Install-Rtools-for-Windows)
+Having problems installing `Rtools`?
+----------------------------------------
+Installation instructions and download links for `Rtools` can be found in these links:
+
+-   <https://cran.r-project.org/doc/manuals/R-admin.html#The-Windows-toolset>
+-   <https://cran.r-project.org/bin/windows/Rtools/>
+
+**Please read carefully**. There isn't a lot to read here, but there are clear and easy-to-follow directions about what you need to do directly from the `R` people.
+
+Instructions from the `rstan` site
+--------------------
+You can look here for another set of instructions if the advice provided above didn't answer your questions: [Rtools install instructions on the rstan github page](https://github.com/stan-dev/rstan/wiki/Install-Rtools-for-Windows)
+
 
 Mac OSX users
 -------------
@@ -64,14 +82,12 @@ To get `gfortran` for Mac OSX specificially, first please note if you are using 
     -   Link: <https://r.research.att.com/libs/gfortran-4.8.2-darwin13.tar.bz2>
     -   To install the tarball, run
         - `sudo tar -zxf gfortran-4.8.2-darwin13.tar.bz2 -C /`
-
-2.  `gfortran` for Snow Leopard build:
-    -   `R` is built with `gfortran-4.2.3`
-    -   Link to gfortran-4.2.3.dmg: <https://cran.r-project.org/bin/macosx/tools/>
-
-3.  To use an alternative `gfortran` compiler: 
-    -  Edit your `HOME/.R/Makevars` file and set `F77` to point to a different `gfortran` compiler
-    -  Link:  <https://cran.r-project.org/doc/manuals/R-admin.html#Customizing-package-compilation>
+1.  To use an alternative `gfortran` compiler, especially if using `El Capitan` or `Sierra`: 
+    - Download a `gfortran` compiler; these compilers are mentioned in `R` documentation as alternatives:
+        - https://gcc.gnu.org/wiki/GFortranBinaries
+        - http://coudert.name/software.html
+    -  Edit your `HOME/.R/Makevars` file and set `F77` to point to the different `gfortran` compiler
+    -  Here is more information on setting `F77`:  <https://cran.r-project.org/doc/manuals/R-admin.html#Customizing-package-compilation>
     -  Example: [see issue #116](https://github.com/metrumresearchgroup/mrgsolve/issues/116#issuecomment-246503682)
 
 
@@ -173,3 +189,7 @@ R_FORTRAN_Test.o -lgfortran -lm -lquadmath -L/usr/lib/R/lib -lR
 ```
 
 __If running the simple example code presented here, it means your compiler is not properly installed.__  Please touch base with us on the [issue tracker](https://github.com/metrumresearchgroup/mrgsolve/issues) for help.
+
+Additional technical notes
+======================================
+The compilers will be used to compile `C++` and `FORTRAN` code inside the `mrgsolve` package as well as user-created models. It is imperative that `mrgsolve` be compiled with the same compiler used to compile the user-created model. If different compilers are used, it is likely that a segmentation fault will happen. This behavior would be expected when different compilers are used.
