@@ -66,7 +66,7 @@ These tips are based on many hours spent helping people install `Rtools` for Win
     -   To install from source: `install.packages(c("Rcpp", "RcppArmadillo"), type="source")`
 
 
-__Common error messages__
+### Common error messages
 -   Please see [this page](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues#error-messages-you-might-encounter) for
 common error messages you might encounter if `Rtools` isn't installed correctly.
 
