@@ -64,7 +64,11 @@ These tips are based on many hours spent helping people install `Rtools` for Win
 -   Install `Rcpp`, `RcppArmadillo`, and `mrgsolve` all from source
     -   Do this even if you think you already have them installed; it is important to re-install these packages **after** installing `Rtools`
     -   To install from source: `install.packages(c("Rcpp", "RcppArmadillo"), type="source")`
--   Common error messages from incorrect Windows installs can be found [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues#error-messages-you-might-encounter)
+
+
+__Common error messages__
+-   Please see [this page](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues#error-messages-you-might-encounter) for
+common error messages you might encounter if `Rtools` isn't installed correctly.
 
 
 Having problems installing `Rtools`?
