@@ -19,7 +19,7 @@ knitr::opts_chunk$set(comment='.')
 ##' 
 ##' Try caching the model
 ##' 
-mod <- mread_cache("irm1", modlib(), soloc='.')
+mod <- mread_cache("irm1", modlib(), soloc='.', preclean=TRUE)
 
 ##' Now read again
 mod <- mread_cache("irm1", modlib(), soloc='.')

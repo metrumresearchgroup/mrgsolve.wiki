@@ -11,10 +11,12 @@ knitr::opts_chunk$set(comment='.')
 Try caching the model
 
 ``` r
-mod <- mread_cache("irm1", modlib(), soloc='.')
+mod <- mread_cache("irm1", modlib(), soloc='.', preclean=TRUE)
 ```
 
-    . Loading model from cache.
+    . Compiling irm1 ...
+
+    . done.
 
 Now read again
 
@@ -48,29 +50,29 @@ mrgsolve:::funset(mod)
     . 
     . $shlib
     .                package version compiled
-    . 1 irm1-so-305b44e9a8b5   0.8.6     TRUE
+    . 1 irm1-so-34226926d817   0.8.6     TRUE
 
 ``` r
 mrgsolve:::pointers(mod)
 ```
 
     . $main
-    . <pointer: 0x114eb9db0>
+    . <pointer: 0x10e1f0db0>
     . attr(,"class")
     . [1] "NativeSymbol"
     . 
     . $ode
-    . <pointer: 0x114eb9dd0>
+    . <pointer: 0x10e1f0dd0>
     . attr(,"class")
     . [1] "NativeSymbol"
     . 
     . $table
-    . <pointer: 0x114eb9f30>
+    . <pointer: 0x10e1f0f30>
     . attr(,"class")
     . [1] "NativeSymbol"
     . 
     . $config
-    . <pointer: 0x114eb9da0>
+    . <pointer: 0x10e1f0da0>
     . attr(,"class")
     . [1] "NativeSymbol"
 
@@ -93,7 +95,7 @@ mrgsolve:::funset(mod)
     . 
     . $shlib
     .                package version compiled
-    . 1 irm1-so-305b44e9a8b5   0.8.6     TRUE
+    . 1 irm1-so-34226926d817   0.8.6     TRUE
 
 ``` r
 loadso(mod)
@@ -112,7 +114,7 @@ mrgsolve:::funset(mod)
     . 
     . $shlib
     .                package version compiled
-    . 1 irm1-so-305b44e9a8b5   0.8.6     TRUE
+    . 1 irm1-so-34226926d817   0.8.6     TRUE
 
 `readRDS` alternative
 =====================
@@ -125,7 +127,7 @@ x <- sample(1:100)
 print(x[3])
 ```
 
-    . [1] 74
+    . [1] 42
 
 ``` r
 saveRDS(file="x.RDS",x)
@@ -163,7 +165,7 @@ mod <- mcode_cache("readRDS", code, project='.')
 mod %>% mrgsim
 ```
 
-    . [1] 74
+    . [1] 42
 
     . Model:  readRDS.cpp 
     . Dim:    25 x 2 
@@ -213,8 +215,8 @@ benchmark(a <- qsim(mod,recm), replications=1000,
 ```
 
     .                                          test replications elapsed
-    . 1                        a <- qsim(mod, recm)         1000   1.994
-    . 2 b <- mrgsim(mod, events = e, tgrid = times)         1000   5.298
+    . 1                        a <- qsim(mod, recm)         1000   2.016
+    . 2 b <- mrgsim(mod, events = e, tgrid = times)         1000   5.181
     .   relative
-    . 1    1.000
-    . 2    2.657
+    . 1     1.00
+    . 2     2.57
