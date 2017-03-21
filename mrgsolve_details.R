@@ -2,7 +2,9 @@
 ##' title: ""
 ##' date: ""
 ##' author: ""
-##' output: md_document
+##' output: 
+##'   md_document: 
+##'     variant: markdown_github
 ##' ---
 ##' 
 
@@ -35,13 +37,16 @@ mod <- mread_cache("irm1", modlib(), soloc='.')
 mrgsolve:::funset(mod)
 #+
 mrgsolve:::pointers(mod)
-
 #+
 dyn.unload(mrgsolve:::sodll(mod))
+
 ##' I need to fix this
+#+
 mrgsolve:::funset(mod)
+
 #+
 loadso(mod)
+
 #+
 mrgsolve:::funset(mod)
 
@@ -99,15 +104,16 @@ mod <- mread_cache("irm1", modlib(),soloc=".")
 
 #+
 e <- ev(amt=1000,ii=24,addl=9)
+#+
 times <- tgrid(0,240,2)
+
+##' Do this once, outside of the main sim call
+#+
 recm <- recmatrix(e,times)
 
+##' ## Benchmark
 #+
 benchmark(a <- qsim(mod,recm), replications=1000,
           b <- mrgsim(mod, events=e, tgrid=times))[,c(1,2,3,4)]
-
-
-
-
 
 

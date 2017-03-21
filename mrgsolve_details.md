@@ -1,20 +1,26 @@
-    library(mrgsolve)
-    library(dplyr)
-    library(rbenchmark)
-    knitr::opts_chunk$set(comment='.')
+``` r
+library(mrgsolve)
+library(dplyr)
+library(rbenchmark)
+knitr::opts_chunk$set(comment='.')
+```
 
 `mread_cache`
 =============
 
 Try caching the model
 
-    mod <- mread_cache("irm1", modlib(), soloc='.')
+``` r
+mod <- mread_cache("irm1", modlib(), soloc='.')
+```
 
     . Loading model from cache.
 
 Now read again
 
-    mod <- mread_cache("irm1", modlib(), soloc='.')
+``` r
+mod <- mread_cache("irm1", modlib(), soloc='.')
+```
 
     . Loading model from cache.
 
@@ -23,11 +29,15 @@ Now read again
 
 You can always load the model shared object on a worker
 
-    mod <- mread_cache("irm1", modlib(), soloc='.')
+``` r
+mod <- mread_cache("irm1", modlib(), soloc='.')
+```
 
     . Loading model from cache.
 
-    mrgsolve:::funset(mod)
+``` r
+mrgsolve:::funset(mod)
+```
 
     . $symbols
     .     func                 name loaded
@@ -40,33 +50,39 @@ You can always load the model shared object on a worker
     .                package version compiled
     . 1 irm1-so-305b44e9a8b5   0.8.6     TRUE
 
-    mrgsolve:::pointers(mod)
+``` r
+mrgsolve:::pointers(mod)
+```
 
     . $main
-    . <pointer: 0x1057f8db0>
+    . <pointer: 0x114eb9db0>
     . attr(,"class")
     . [1] "NativeSymbol"
     . 
     . $ode
-    . <pointer: 0x1057f8dd0>
+    . <pointer: 0x114eb9dd0>
     . attr(,"class")
     . [1] "NativeSymbol"
     . 
     . $table
-    . <pointer: 0x1057f8f30>
+    . <pointer: 0x114eb9f30>
     . attr(,"class")
     . [1] "NativeSymbol"
     . 
     . $config
-    . <pointer: 0x1057f8da0>
+    . <pointer: 0x114eb9da0>
     . attr(,"class")
     . [1] "NativeSymbol"
 
-    dyn.unload(mrgsolve:::sodll(mod))
+``` r
+dyn.unload(mrgsolve:::sodll(mod))
+```
 
 I need to fix this
 
-    mrgsolve:::funset(mod)
+``` r
+mrgsolve:::funset(mod)
+```
 
     . $symbols
     .     func name loaded
@@ -79,9 +95,13 @@ I need to fix this
     .                package version compiled
     . 1 irm1-so-305b44e9a8b5   0.8.6     TRUE
 
-    loadso(mod)
+``` r
+loadso(mod)
+```
 
-    mrgsolve:::funset(mod)
+``` r
+mrgsolve:::funset(mod)
+```
 
     . $symbols
     .     func                 name loaded
@@ -97,47 +117,53 @@ I need to fix this
 `readRDS` alternative
 =====================
 
-Better than alternative ... maybe not perfect but should work with
-parallel better
+Better than alternative ... maybe not perfect but should work with parallel better
 
-    x <- sample(1:100)
+``` r
+x <- sample(1:100)
 
-    print(x[3])
+print(x[3])
+```
 
-    . [1] 37
+    . [1] 74
 
-    saveRDS(file="x.RDS",x)
+``` r
+saveRDS(file="x.RDS",x)
 
-    code <- '
+code <- '
 
-    $PLUGIN Rcpp mrgx
+$PLUGIN Rcpp mrgx
 
-    $ENV
-    stopifnot(file.exists("x.RDS"))
-    x <- readRDS("x.RDS")
+$ENV
+stopifnot(file.exists("x.RDS"))
+x <- readRDS("x.RDS")
 
-    $GLOBAL
-    Rcpp::NumericVector x;
-    Rcpp::Function print("print");
+$GLOBAL
+Rcpp::NumericVector x;
+Rcpp::Function print("print");
 
-    $PREAMBLE
-    x = mrgx::get<Rcpp::NumericVector>("x", self);
-    print(x[2]);
+$PREAMBLE
+x = mrgx::get<Rcpp::NumericVector>("x", self);
+print(x[2]);
 
-    '
+'
+```
 
-You need to set `project` here ... `readRDS` gets called from the
-`project` directory:
+You need to set `project` here ... `readRDS` gets called from the `project` directory:
 
-    mod <- mcode_cache("readRDS", code, project='.')
+``` r
+mod <- mcode_cache("readRDS", code, project='.')
+```
 
     . Compiling readRDS ...
 
     . done.
 
-    mod %>% mrgsim
+``` r
+mod %>% mrgsim
+```
 
-    . [1] 37
+    . [1] 74
 
     . Model:  readRDS.cpp 
     . Dim:    25 x 2 
@@ -156,24 +182,39 @@ You need to set `project` here ... `readRDS` gets called from the
 `qsim`
 ======
 
-A little quicker (maybe ... ?) and simpler simulation routine. Esp if
-you don't have ID-specific dosing events to tease apart. But really
-problem dependent ... YMMV.
+A little quicker (maybe ... ?) and simpler simulation routine. Esp if you don't have ID-specific dosing events to tease apart. But really problem dependent ... YMMV.
 
-    mod <- mread_cache("irm1", modlib(),soloc=".")
+``` r
+mod <- mread_cache("irm1", modlib(),soloc=".")
+```
 
     . Loading model from cache.
 
-    e <- ev(amt=1000,ii=24,addl=9)
-    times <- tgrid(0,240,2)
-    recm <- recmatrix(e,times)
+``` r
+e <- ev(amt=1000,ii=24,addl=9)
+```
 
-    benchmark(a <- qsim(mod,recm), replications=1000,
-              b <- mrgsim(mod, events=e, tgrid=times))[,c(1,2,3,4)]
+``` r
+times <- tgrid(0,240,2)
+```
+
+Do this once, outside of the main sim call
+
+``` r
+recm <- recmatrix(e,times)
+```
+
+Benchmark
+---------
+
+``` r
+benchmark(a <- qsim(mod,recm), replications=1000,
+          b <- mrgsim(mod, events=e, tgrid=times))[,c(1,2,3,4)]
+```
 
     .                                          test replications elapsed
-    . 1                        a <- qsim(mod, recm)         1000   2.012
-    . 2 b <- mrgsim(mod, events = e, tgrid = times)         1000   5.255
+    . 1                        a <- qsim(mod, recm)         1000   1.994
+    . 2 b <- mrgsim(mod, events = e, tgrid = times)         1000   5.298
     .   relative
     . 1    1.000
-    . 2    2.612
+    . 2    2.657
