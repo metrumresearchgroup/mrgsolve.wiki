@@ -98,20 +98,29 @@ Carefully read the following for information:
 
 1.  <https://cran.r-project.org/doc/manuals/R-admin.html#macOS>
 
-We recommend the `gfortran` compilers provided by `R` because they are the ones with which `R` is built.  There are alternate options listed below if you desire to use a non-standard `gfortran` implementation.  It is possible (or even likely) that you will need to use one of the "alternate" `gfortran` compilers if you are using `macOS` `Sierra` or `El Capitan`.
+There are several options for install a `gfortran` compiler for macOS.  If you are using El Capitan or Sierra, 
+you need an "alternative" `gfortran` installation.  To our knowledge, this is the only viable option for El Capitan or Sierra users ... so it really should be "standard" now rather than "alternative".  There are two 
+`gfortran` binaries that you can choose from and there are some extra steps you need to take in writing your
+`Makevars` file too (see below).  
 
-1.  `gfortran` for Mavericks build:
-    -   `R` is built with `gfortran-4.8`
-    -   Link: <https://r.research.att.com/libs/gfortran-4.8.2-darwin13.tar.bz2>
-    -   To install the tarball, run
-        - `sudo tar -zxf gfortran-4.8.2-darwin13.tar.bz2 -C /`
+For so-called Mavericks builds on older Mac OSX operating systems, we still recommend the `gfortran-4.8` as distributed by `R` folks.  This is an older `gfortan` version, but it is likely what you need for that Mavericks build.  
+
+This is a bit of a fluid situation.  Please don't hesitate to ask for help on the [issue tracker](https://github.com/metrumresearchgroup/mrgsolve/issues).  We'd be happy to help or advise as best as we can.
+
 1.  To use an alternative `gfortran` compiler, especially if using `El Capitan` or `Sierra`: 
     - Download a `gfortran` compiler; these compilers are mentioned in `R` documentation as alternatives:
         - https://gcc.gnu.org/wiki/GFortranBinaries
         - http://coudert.name/software.html
-    -  Edit your `HOME/.R/Makevars` file and set `F77` to point to the different `gfortran` compiler
+    -  Edit your `HOME/.R/Makevars` file and set `F77` to point to the different `gfortran` compiler (see the example `Makevars` file [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Makevars-file-for-%22alternate%22-gfortran-configuration-on-macOS)
     -  Here is more information on setting `F77`:  <https://cran.r-project.org/doc/manuals/R-admin.html#Customizing-package-compilation>
     -  Example: [see issue #116](https://github.com/metrumresearchgroup/mrgsolve/issues/116#issuecomment-246503682)
+
+1.  `gfortran` for Mavericks build:
+    -   This `R` is built with `gfortran-4.8`
+    -   Please note that this is probably not what you want if you are using macOS Sierra or possibly El Capitan
+    -   Link: <https://r.research.att.com/libs/gfortran-4.8.2-darwin13.tar.bz2>
+    -   To install the tarball, run
+        - `sudo tar -zxf gfortran-4.8.2-darwin13.tar.bz2 -C /`
 
 
 ### If using `R` installed from `homebrew`
