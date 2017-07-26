@@ -54,7 +54,6 @@ From `R` help files
 
 ``` r
 ?mrgsolve
-?modelspec
 ?exdatasets
 ?reserved
 ?update
@@ -141,7 +140,7 @@ plot(out)
 About the model specification file
 ==================================
 
-For more information, see `?modelspec`. A brief overview is included below.
+For more information, see [the user guide](http://mrgsolve.github.io/user_guide/model-specification.html). A brief overview is included below.
 
 1.  <font id="dsbb">`$PROB`</font> gives you a space to document the model; this text is completely ignored by `mrgsolve`.
 2.  <font id="dsbb">`$PARAM`</font> allows you to name and set the value of input parameters. The data items here can either be parameters (like `CL` or `KA`) or other data items like `WT` or `FLAG`. You must use a valid name for every parameter (avoid punctuation other than `_`) and you must assign a value. But note that items listed in `$PARAM` can be updated in `R` after the model is compiled. Parameter values are also updated when a column with the same name is included in the input data set.
@@ -340,7 +339,7 @@ as.matrix(out)
 as_data_frame(out)
 ```
 
-    . # A tibble: 9 × 6
+    . # A tibble: 9 x 6
     .      ID  time        GUT     CENT     RESP       CP
     .   <dbl> <dbl>      <dbl>    <dbl>    <dbl>    <dbl>
     . 1     1  0.00 100.000000  0.00000 50.00000 0.000000
@@ -510,9 +509,9 @@ mod
     . 
     . 
     . -------- mrgsolve model object (unix) --------
-    .   Project: /Users/kyleb/Rlibs/lib/mrgsolve/models
+    .   Project: /Users/kyleb/Rlibs/mrgsolve/models
     .   source:        pkpdExample.cpp
-    .   shared object: pkpdExample-so-1211b486cf825 
+    .   shared object: pkpdExample-so-484e34af434c 
     . 
     .   compile date:  
     .   Time:          start: 0 end: 24 delta: 0.25
@@ -1004,18 +1003,18 @@ out <- mod %>%
 filter(out, WT==70)
 ```
 
-    . # A tibble: 5,772 × 12
+    . # A tibble: 5,772 x 12
     .       ID  time       GUT      CENT   CLi   VCi     IPRED        DV  ETA1
     .    <dbl> <dbl>     <dbl>     <dbl> <dbl> <dbl>     <dbl>     <dbl> <dbl>
-    . 1      4   0.0 300.00000   0.00000   0.9    10  0.000000  0.000000     0
-    . 2      4   0.5 233.64023  64.82806   0.9    10  6.482806  6.482806     0
-    . 3      4   1.0 181.95920 112.46361   0.9    10 11.246361 11.246361     0
-    . 4      4   1.5 141.70997 146.83513   0.9    10 14.683513 14.683513     0
-    . 5      4   2.0 110.36383 170.99662   0.9    10 17.099662 17.099662     0
-    . 6      4   2.5  85.95144 187.32125   0.9    10 18.732125 18.732125     0
-    . 7      4   3.0  66.93905 197.65220   0.9    10 19.765220 19.765220     0
-    . 8      4   3.5  52.13218 203.42010   0.9    10 20.342010 20.342010     0
-    . 9      4   4.0  40.60058 205.73453   0.9    10 20.573453 20.573453     0
+    .  1     4   0.0 300.00000   0.00000   0.9    10  0.000000  0.000000     0
+    .  2     4   0.5 233.64023  64.82806   0.9    10  6.482806  6.482806     0
+    .  3     4   1.0 181.95920 112.46361   0.9    10 11.246361 11.246361     0
+    .  4     4   1.5 141.70997 146.83513   0.9    10 14.683513 14.683513     0
+    .  5     4   2.0 110.36383 170.99662   0.9    10 17.099662 17.099662     0
+    .  6     4   2.5  85.95144 187.32125   0.9    10 18.732125 18.732125     0
+    .  7     4   3.0  66.93905 197.65220   0.9    10 19.765220 19.765220     0
+    .  8     4   3.5  52.13218 203.42010   0.9    10 20.342010 20.342010     0
+    .  9     4   4.0  40.60058 205.73453   0.9    10 20.573453 20.573453     0
     . 10     4   4.5  31.61977 205.45521   0.9    10 20.545521 20.545521     0
     . # ... with 5,762 more rows, and 3 more variables: WT <dbl>, TVVC <dbl>,
     . #   TVCL <dbl>
@@ -1038,40 +1037,47 @@ Session Info
 sessionInfo()
 ```
 
-    . R version 3.3.2 (2016-10-31)
-    . Platform: x86_64-apple-darwin13.4.0 (64-bit)
-    . Running under: OS X Mavericks 10.9.5
+    . R version 3.4.1 (2017-06-30)
+    . Platform: x86_64-apple-darwin15.6.0 (64-bit)
+    . Running under: macOS Sierra 10.12.6
+    . 
+    . Matrix products: default
+    . BLAS: /Library/Frameworks/R.framework/Versions/3.4/Resources/lib/libRblas.0.dylib
+    . LAPACK: /Library/Frameworks/R.framework/Versions/3.4/Resources/lib/libRlapack.dylib
     . 
     . locale:
     . [1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
     . 
     . attached base packages:
-    . [1] stats     grDevices utils     datasets  graphics  methods   base     
+    . [1] stats     graphics  grDevices utils     datasets  methods   base     
     . 
     . other attached packages:
-    . [1] magrittr_1.5         mrgsolve_0.7.10.9005 dplyr_0.5.0         
-    . [4] ggplot2_2.2.1        knitr_1.15.1         lattice_0.20-34     
+    . [1] bindrcpp_0.2        magrittr_1.5        mrgsolve_0.8.6.9000
+    . [4] dplyr_0.7.1         ggplot2_2.2.1       knitr_1.16         
+    . [7] lattice_0.20-35    
     . 
     . loaded via a namespace (and not attached):
-    .  [1] Rcpp_0.12.9               munsell_0.4.3            
-    .  [3] colorspace_1.3-2          R6_2.2.0                 
-    .  [5] RcppArmadillo_0.7.700.0.0 stringr_1.2.0            
-    .  [7] plyr_1.8.4                tools_3.3.2              
-    .  [9] grid_3.3.2                gtable_0.2.0             
-    . [11] DBI_0.5-1                 htmltools_0.3.5          
-    . [13] yaml_2.1.14               lazyeval_0.2.0           
-    . [15] rprojroot_1.2             digest_0.6.12            
-    . [17] assertthat_0.1            tibble_1.2               
-    . [19] reshape2_1.4.2            evaluate_0.10            
-    . [21] rmarkdown_1.3             labeling_0.3             
-    . [23] stringi_1.1.2             scales_0.4.1             
-    . [25] backports_1.0.5
+    .  [1] Rcpp_0.12.12              bindr_0.1                
+    .  [3] munsell_0.4.3             colorspace_1.3-2         
+    .  [5] R6_2.2.2                  RcppArmadillo_0.7.900.2.0
+    .  [7] rlang_0.1.1               stringr_1.2.0            
+    .  [9] plyr_1.8.4                tools_3.4.1              
+    . [11] grid_3.4.1                gtable_0.2.0             
+    . [13] htmltools_0.3.6           yaml_2.1.14              
+    . [15] lazyeval_0.2.0            rprojroot_1.2            
+    . [17] digest_0.6.12             assertthat_0.2.0         
+    . [19] tibble_1.3.3              reshape2_1.4.2           
+    . [21] glue_1.1.1                evaluate_0.10.1          
+    . [23] rmarkdown_1.6             labeling_0.3             
+    . [25] stringi_1.1.5             compiler_3.4.1           
+    . [27] scales_0.4.1              backports_1.1.0          
+    . [29] pkgconfig_2.0.1
 
 ``` r
 date()
 ```
 
-    . [1] "Sun Feb 26 18:59:33 2017"
+    . [1] "Wed Jul 26 15:34:49 2017"
 
 <hr>
 <center>

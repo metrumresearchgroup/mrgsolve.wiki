@@ -49,7 +49,6 @@ install.packages("mrgsolve_0.w.xyz.tar.gz", type="source", repos=NULL)
 ##' From `R` help files
 #+ eval=FALSE
 ?mrgsolve
-?modelspec
 ?exdatasets
 ?reserved
 ?update
@@ -85,7 +84,7 @@ plot(out)
 
 ##' # About the model specification file
 ##' 
-##' For more information, see `?modelspec`.  A brief overview is included below.
+##' For more information, see [the user guide](http://mrgsolve.github.io/user_guide/model-specification.html).  A brief overview is included below.
 ##' 
 ##' 
 ##'   1. <font id="dsbb">`$PROB`</font> gives you a space to document the model; this text is completely ignored by `mrgsolve`.
