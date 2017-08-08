@@ -71,19 +71,23 @@ cl <- makeCluster(4)
 #+
 registerDoParallel(cl)
 
-##' My production setup is a little more complicated and I needed 
-##' to export some variables and functions. You might need to do this too but 
-##' I don't believe it is absolutely required for this example.
 ##' 
+##' Some variables / data to export to the workers
 ##' 
 tend <- 240
 tdelta <- 0.1
 #'
 
-##' 
+##' - Notice that we export the objects `tend`, `tdelta` and (importantly)
+##' the `mod` object to the cluster
 clusterExport(cl, s(tend,tdelta,mod))
+
 ##' Set up workers
-##' You might have to explicitly load the model shared object
+##' 
+##' - I am explicitly referencing the path to find `R` packages here
+##' - Also we explicitly load the model shared object into the worker `R` 
+##' process with the call to `mrgsolve::loadso`
+##' 
 clusterCall(cl, function() {
   .libPaths("~/Rlibs")
   library(mrgsolve)

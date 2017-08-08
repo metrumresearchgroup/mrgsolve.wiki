@@ -73,18 +73,23 @@ cl <- makeCluster(4)
 registerDoParallel(cl)
 ```
 
-My production setup is a little more complicated and I needed to export some variables and functions. You might need to do this too but I don't believe it is absolutely required for this example.
+Some variables / data to export to the workers
 
 ``` r
 tend <- 240
 tdelta <- 0.1
 ```
 
+-   Notice that we export the objects `tend`, `tdelta` and (importantly) the `mod` object to the cluster
+
 ``` r
 clusterExport(cl, s(tend,tdelta,mod))
 ```
 
-Set up workers You might have to explicitly load the model shared object
+Set up workers
+
+-   I am explicitly referencing the path to find `R` packages here
+-   Also we explicitly load the model shared object into the worker `R` process with the call to `mrgsolve::loadso`
 
 ``` r
 clusterCall(cl, function() {
@@ -100,9 +105,9 @@ clusterCall(cl, function() {
     . 
     . 
     . -------- mrgsolve model object (unix) --------
-    .   Project: /private/var/fol...mfzgl95fq8mx6tjxkzb71r0000gn/T/Rtmp2PvJ4G
+    .   Project: /private/var/fol...mfzgl95fq8mx6tjxkzb71r0000gn/T/RtmpF6xDZC
     .   source:        doParallel.cpp
-    .   shared object: doParallel-so-6f953ac40c2b 
+    .   shared object: doParallel-so-702769e75b95 
     . 
     .   compile date:  
     .   Time:          start: 0 end: 24 delta: 1
@@ -122,9 +127,9 @@ clusterCall(cl, function() {
     . 
     . 
     . -------- mrgsolve model object (unix) --------
-    .   Project: /private/var/fol...mfzgl95fq8mx6tjxkzb71r0000gn/T/Rtmp2PvJ4G
+    .   Project: /private/var/fol...mfzgl95fq8mx6tjxkzb71r0000gn/T/RtmpF6xDZC
     .   source:        doParallel.cpp
-    .   shared object: doParallel-so-6f953ac40c2b 
+    .   shared object: doParallel-so-702769e75b95 
     . 
     .   compile date:  
     .   Time:          start: 0 end: 24 delta: 1
@@ -144,9 +149,9 @@ clusterCall(cl, function() {
     . 
     . 
     . -------- mrgsolve model object (unix) --------
-    .   Project: /private/var/fol...mfzgl95fq8mx6tjxkzb71r0000gn/T/Rtmp2PvJ4G
+    .   Project: /private/var/fol...mfzgl95fq8mx6tjxkzb71r0000gn/T/RtmpF6xDZC
     .   source:        doParallel.cpp
-    .   shared object: doParallel-so-6f953ac40c2b 
+    .   shared object: doParallel-so-702769e75b95 
     . 
     .   compile date:  
     .   Time:          start: 0 end: 24 delta: 1
@@ -166,9 +171,9 @@ clusterCall(cl, function() {
     . 
     . 
     . -------- mrgsolve model object (unix) --------
-    .   Project: /private/var/fol...mfzgl95fq8mx6tjxkzb71r0000gn/T/Rtmp2PvJ4G
+    .   Project: /private/var/fol...mfzgl95fq8mx6tjxkzb71r0000gn/T/RtmpF6xDZC
     .   source:        doParallel.cpp
-    .   shared object: doParallel-so-6f953ac40c2b 
+    .   shared object: doParallel-so-702769e75b95 
     . 
     .   compile date:  
     .   Time:          start: 0 end: 24 delta: 1
