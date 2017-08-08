@@ -78,19 +78,18 @@ registerDoParallel(cl)
 ##' 
 tend <- 240
 tdelta <- 0.1
-sofile <- mrgsolve:::sodll(mod)
 #'
 
 ##' 
-clusterExport(cl, s(tend,tdelta,sofile))
+clusterExport(cl, s(tend,tdelta,mod))
 ##' Set up workers
 ##' You might have to explicitly load the model shared object
 clusterCall(cl, function() {
-  .libPaths("~/Rlibs/lib")
+  .libPaths("~/Rlibs")
   library(mrgsolve)
   library(dplyr)
   library(magrittr)
-  dyn.load(sofile)
+  loadso(mod)
 })
 
 ##' 

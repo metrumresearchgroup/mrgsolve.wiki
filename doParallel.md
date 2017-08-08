@@ -78,48 +78,110 @@ My production setup is a little more complicated and I needed to export some var
 ``` r
 tend <- 240
 tdelta <- 0.1
-sofile <- mrgsolve:::sodll(mod)
 ```
 
 ``` r
-clusterExport(cl, s(tend,tdelta,sofile))
+clusterExport(cl, s(tend,tdelta,mod))
 ```
 
 Set up workers You might have to explicitly load the model shared object
 
 ``` r
 clusterCall(cl, function() {
-  .libPaths("~/Rlibs/lib")
+  .libPaths("~/Rlibs")
   library(mrgsolve)
   library(dplyr)
   library(magrittr)
-  dyn.load(sofile)
+  loadso(mod)
 })
 ```
 
     . [[1]]
-    . DLL name: doParallel-so-12afb505bf70e
-    . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpjieSH0/mrgsolve-so-0.7.10.9005-x86_64-apple-darwin13.4.0/doParallel/doParallel-so-12afb505bf70e.so
-    . Dynamic lookup: TRUE
+    . 
+    . 
+    . -------- mrgsolve model object (unix) --------
+    .   Project: /private/var/fol...mfzgl95fq8mx6tjxkzb71r0000gn/T/Rtmp2PvJ4G
+    .   source:        doParallel.cpp
+    .   shared object: doParallel-so-6f953ac40c2b 
+    . 
+    .   compile date:  
+    .   Time:          start: 0 end: 24 delta: 1
+    .   >              add: <none>
+    .   >              tscale: 1
+    . 
+    .   Compartments:  DEPOT CENT [2]
+    .   Parameters:    CL V KA [3]
+    .   Omega:         0x0 
+    .   Sigma:         0x0 
+    . 
+    .   Solver:        atol: 1e-08 rtol: 1e-08
+    .   >              maxsteps: 2000 hmin: 0 hmax: 0
+    . 
     . 
     . [[2]]
-    . DLL name: doParallel-so-12afb505bf70e
-    . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpjieSH0/mrgsolve-so-0.7.10.9005-x86_64-apple-darwin13.4.0/doParallel/doParallel-so-12afb505bf70e.so
-    . Dynamic lookup: TRUE
+    . 
+    . 
+    . -------- mrgsolve model object (unix) --------
+    .   Project: /private/var/fol...mfzgl95fq8mx6tjxkzb71r0000gn/T/Rtmp2PvJ4G
+    .   source:        doParallel.cpp
+    .   shared object: doParallel-so-6f953ac40c2b 
+    . 
+    .   compile date:  
+    .   Time:          start: 0 end: 24 delta: 1
+    .   >              add: <none>
+    .   >              tscale: 1
+    . 
+    .   Compartments:  DEPOT CENT [2]
+    .   Parameters:    CL V KA [3]
+    .   Omega:         0x0 
+    .   Sigma:         0x0 
+    . 
+    .   Solver:        atol: 1e-08 rtol: 1e-08
+    .   >              maxsteps: 2000 hmin: 0 hmax: 0
+    . 
     . 
     . [[3]]
-    . DLL name: doParallel-so-12afb505bf70e
-    . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpjieSH0/mrgsolve-so-0.7.10.9005-x86_64-apple-darwin13.4.0/doParallel/doParallel-so-12afb505bf70e.so
-    . Dynamic lookup: TRUE
+    . 
+    . 
+    . -------- mrgsolve model object (unix) --------
+    .   Project: /private/var/fol...mfzgl95fq8mx6tjxkzb71r0000gn/T/Rtmp2PvJ4G
+    .   source:        doParallel.cpp
+    .   shared object: doParallel-so-6f953ac40c2b 
+    . 
+    .   compile date:  
+    .   Time:          start: 0 end: 24 delta: 1
+    .   >              add: <none>
+    .   >              tscale: 1
+    . 
+    .   Compartments:  DEPOT CENT [2]
+    .   Parameters:    CL V KA [3]
+    .   Omega:         0x0 
+    .   Sigma:         0x0 
+    . 
+    .   Solver:        atol: 1e-08 rtol: 1e-08
+    .   >              maxsteps: 2000 hmin: 0 hmax: 0
+    . 
     . 
     . [[4]]
-    . DLL name: doParallel-so-12afb505bf70e
-    . Filename:
-    .        /private/var/folders/5r/79dbsj0x4637ptj4hnd7kg900000gp/T/RtmpjieSH0/mrgsolve-so-0.7.10.9005-x86_64-apple-darwin13.4.0/doParallel/doParallel-so-12afb505bf70e.so
-    . Dynamic lookup: TRUE
+    . 
+    . 
+    . -------- mrgsolve model object (unix) --------
+    .   Project: /private/var/fol...mfzgl95fq8mx6tjxkzb71r0000gn/T/Rtmp2PvJ4G
+    .   source:        doParallel.cpp
+    .   shared object: doParallel-so-6f953ac40c2b 
+    . 
+    .   compile date:  
+    .   Time:          start: 0 end: 24 delta: 1
+    .   >              add: <none>
+    .   >              tscale: 1
+    . 
+    .   Compartments:  DEPOT CENT [2]
+    .   Parameters:    CL V KA [3]
+    .   Omega:         0x0 
+    .   Sigma:         0x0 
+    . 
+    .   Solver:        atol: 1e-08 rtol: 1e-08
+    .   >              maxsteps: 2000 hmin: 0 hmax: 0
 
 Run the model in parallel
 =========================
@@ -146,7 +208,7 @@ stopCluster(cl)
 head(out)
 ```
 
-    . # A tibble: 6 × 5
+    . # A tibble: 6 x 5
     .      ID  time      DEPOT     CENT       CP
     .   <dbl> <dbl>      <dbl>    <dbl>    <dbl>
     . 1     1  0.00 4.02000000 0.000000  0.00000
@@ -167,34 +229,40 @@ ggplot(out, aes(time,CP,group=ID)) +
 sessionInfo()
 ```
 
-    . R version 3.3.2 (2016-10-31)
-    . Platform: x86_64-apple-darwin13.4.0 (64-bit)
-    . Running under: OS X Mavericks 10.9.5
+    . R version 3.4.1 (2017-06-30)
+    . Platform: x86_64-apple-darwin15.6.0 (64-bit)
+    . Running under: macOS Sierra 10.12.6
+    . 
+    . Matrix products: default
+    . BLAS: /Library/Frameworks/R.framework/Versions/3.4/Resources/lib/libRblas.0.dylib
+    . LAPACK: /Library/Frameworks/R.framework/Versions/3.4/Resources/lib/libRlapack.dylib
     . 
     . locale:
     . [1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
     . 
     . attached base packages:
-    . [1] parallel  stats     grDevices utils     datasets  graphics  methods  
+    . [1] parallel  stats     graphics  grDevices utils     datasets  methods  
     . [8] base     
     . 
     . other attached packages:
-    . [1] magrittr_1.5         dplyr_0.5.0          ggplot2_2.2.1       
-    . [4] doParallel_1.0.10    iterators_1.0.8      foreach_1.4.3       
-    . [7] mrgsolve_0.7.10.9005
+    . [1] magrittr_1.5        dplyr_0.7.2         ggplot2_2.2.1      
+    . [4] doParallel_1.0.10   iterators_1.0.8     foreach_1.4.3      
+    . [7] mrgsolve_0.8.6.9000
     . 
     . loaded via a namespace (and not attached):
-    .  [1] Rcpp_0.12.9               knitr_1.15.1             
-    .  [3] munsell_0.4.3             colorspace_1.3-2         
-    .  [5] R6_2.2.0                  RcppArmadillo_0.7.700.0.0
-    .  [7] plyr_1.8.4                stringr_1.2.0            
-    .  [9] tools_3.3.2               grid_3.3.2               
-    . [11] gtable_0.2.0              DBI_0.5-1                
-    . [13] htmltools_0.3.5           yaml_2.1.14              
-    . [15] lazyeval_0.2.0            assertthat_0.1           
+    .  [1] Rcpp_0.12.12              knitr_1.16               
+    .  [3] bindr_0.1                 munsell_0.4.3            
+    .  [5] colorspace_1.3-2          R6_2.2.2                 
+    .  [7] RcppArmadillo_0.7.900.2.0 rlang_0.1.1              
+    .  [9] plyr_1.8.4                stringr_1.2.0            
+    . [11] tools_3.4.1               grid_3.4.1               
+    . [13] gtable_0.2.0              htmltools_0.3.6          
+    . [15] yaml_2.1.14               lazyeval_0.2.0           
     . [17] rprojroot_1.2             digest_0.6.12            
-    . [19] tibble_1.2                codetools_0.2-15         
-    . [21] evaluate_0.10             rmarkdown_1.3            
-    . [23] labeling_0.3              stringi_1.1.2            
-    . [25] compiler_3.3.2            scales_0.4.1             
-    . [27] backports_1.0.5
+    . [19] assertthat_0.2.0          tibble_1.3.3             
+    . [21] bindrcpp_0.2              codetools_0.2-15         
+    . [23] glue_1.1.1                evaluate_0.10.1          
+    . [25] rmarkdown_1.6             labeling_0.3             
+    . [27] stringi_1.1.5             compiler_3.4.1           
+    . [29] scales_0.4.1              backports_1.1.0          
+    . [31] pkgconfig_2.0.1
