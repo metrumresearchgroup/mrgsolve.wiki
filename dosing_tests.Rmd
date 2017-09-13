@@ -1,0 +1,128 @@
+---
+title: Dosing Tests
+author: Kyle T. Baron
+date: ""
+output: 
+  github_document:
+    toc: true
+---
+
+```{r,echo = FALSE}
+knitr::opts_chunk$set(comment = '.', message = FALSE,
+                      fig.path = "img/dosing_tests-")
+```
+
+
+# Setup
+```{r}
+library(mrgsolve)
+code <- '
+$PARAM 
+CL = 1, V = 20, 
+D1 = 1, R1 = 1, F1 = 1, ALAG1 = 0
+mode = 0
+
+$PKMODEL cmt = "CENT"
+
+$MAIN
+F_CENT = F1;
+ALAG_CENT  = ALAG1;
+
+if(mode==1) {
+ R_CENT = R1;
+} 
+
+if(mode==2) {
+ D_CENT = D1;
+}
+
+$TABLE
+capture CP = CENT/V;
+
+'
+
+mod <- mcode_cache("foo", code)
+mod <- Req(mod, CP)
+mod <- update(mod, delta=0.1)
+```
+
+# Infusions
+
+## Regular infusion
+
+The infusion lasts 5 hours
+
+```{r}
+mod %>% ev(amt = 100, rate = 100/5) %>% mrgsim %>% plot
+```
+
+## With lagtime
+
+Infusion runs from 5 to 10
+
+```{r}
+mod %>% 
+  param(ALAG1 = 5) %>% 
+  ev(amt = 100, rate = 100/5) %>% 
+  mrgsim %>% plot
+```
+
+## With lagtime and bioav
+
+Infusion runs from 5 to 15
+
+```{r}
+mod %>% 
+  param(ALAG1 = 5, F1 = 2) %>% 
+  ev(amt = 100, rate = 100/5) %>% 
+  mrgsim %>% plot
+```
+
+
+## With lagtime, bioav, and `rate == -2`
+
+Infusion runs from 5 to 10
+```{r}
+mod %>% 
+  param(ALAG1 = 5, F1 = 2, mode = 2, D1 = 5) %>% 
+  ev(amt = 100, rate = -2) %>% 
+  mrgsim %>% plot
+```
+
+
+## With lagtime, bioav, and `rate == -1`
+
+Infusion runs from 10 to 20
+```{r}
+mod %>% 
+  param(ALAG1 = 10, F1 = 1, mode = 1, R1 = 100/10) %>% 
+  ev(amt = 100, rate = -1) %>% 
+  mrgsim %>% plot
+```
+
+Infusion runs from 5 to 15
+```{r}
+mod %>% 
+  param(ALAG1 = 5, F1 = 2, mode = 1, R1 = 100/5) %>% 
+  ev(amt = 100, rate = -1) %>% 
+  mrgsim %>% plot
+```
+
+# With lagtime, bioav, `rate==-2`, multiple
+
+```{r}
+mod %>% 
+  param(ALAG1 = 5, mode = 2, D1 = 5) %>% 
+  ev(amt = 100, rate = -2, ii = 10, addl = 2) %>% 
+  mrgsim(end = 50) %>% plot
+```
+
+
+# Wrapup
+```{r}
+devtools::session_info()
+```
+
+  
+  
+  
