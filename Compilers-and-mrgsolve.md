@@ -140,6 +140,9 @@ Here is some code that you can run in an `R` script (in `Rstudio`) that will hel
 
 
 ### Test your `C++` compiler
+
+Get the source code [here](compiler_tests.R).
+
 ```r
 ccode <- 'extern "C" {void test() {double x=2.1; x = x+1;}}\n'
 cat(file="R_Cpp_Test.cpp", ccode)
@@ -178,7 +181,8 @@ g++ -shared -L/usr/lib/R/lib -Wl,-Bsymbolic-functions -Wl,-z,relro -o R_Cpp_Test
 
 ### Test your `FORTRAN` compiler
 
-__NOTE__ this will be picky about spaces; copy and paste carefully.
+__NOTE__ this will be picky about spaces; please 
+download the source code [here](compiler_tests.R).
 
 ```r
 fcode <- '
