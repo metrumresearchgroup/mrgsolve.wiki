@@ -21,4 +21,4 @@ fcode <- '
       end
 '
 cat(file="R_FORTRAN_Test.f", fcode)
-system("R CMD SHLIB R_FORTRAN_Test.f")
+system("R CMD shlib R_FORTRAN_Test.f")
