@@ -2,7 +2,7 @@
 # Test C compiler
 ccode <- 'extern "C" {void test() {double x=2.1; x = x+1;}}\n'
 cat(file="R_Cpp_Test.cpp", ccode)
-system("R CMD shlib R_Cpp_Test.cpp")
+system("R CMD SHLIB R_Cpp_Test.cpp")
 
 
 
@@ -21,4 +21,8 @@ fcode <- '
       end
 '
 cat(file="R_FORTRAN_Test.f", fcode)
-system("R CMD shlib R_FORTRAN_Test.f")
+system("R CMD SHLIB R_FORTRAN_Test.f")
+
+
+
+Some are having issues installing pmplots on Metworx.  
