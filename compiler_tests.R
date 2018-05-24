@@ -23,6 +23,3 @@ fcode <- '
 cat(file="R_FORTRAN_Test.f", fcode)
 system("R CMD SHLIB R_FORTRAN_Test.f")
 
-
-
-Some are having issues installing pmplots on Metworx.  
