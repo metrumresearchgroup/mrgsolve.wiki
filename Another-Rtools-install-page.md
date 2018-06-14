@@ -36,6 +36,18 @@ Sys.setenv(BINPREF = "c:/RBuildTools/3.4/mingw_$(WIN)/bin/")
 This sets an additional environment variable, telling R what to use for the compile command.
 
 
+Then try to test again:
+```r
+library(mrgsolve)
+mod <- mread("pk2", modlib())
+
+mrgsim(mod)
+
+```
+
+If this still isn't working, report an issue here (requires a GitHub account):
+https://github.com/metrumresearchgroup/mrgsolve/issues
+
 
 
 
