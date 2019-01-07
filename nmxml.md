@@ -1,5 +1,3 @@
-$NMXML
-================
 Metrum Research Group
 
 ``` r
@@ -9,7 +7,7 @@ library(dplyr)
 library(magrittr)
 ```
 
-\#`$NMXML`
+# `$NMXML`
 
 There is a NONMEM run embedded in the `mrgsolve` package
 
@@ -72,9 +70,9 @@ mod
     . 
     . 
     . -------- mrgsolve model object (unix) --------
-    .   Project: /private/var/fol.../T/Rtmp7OFFyB
+    .   Project: /private/var/fol.../T/RtmpDCEwD2
     .   source:        nmxml.cpp
-    .   shared object: nmxml-so-152e42031d7ea 
+    .   shared object: nmxml-so-1536e10efb261 
     . 
     .   Time:          start: 0 end: 96 delta: 4
     .   >              add: <none>

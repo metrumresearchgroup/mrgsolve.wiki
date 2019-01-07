@@ -1,7 +1,7 @@
 ##' ---
 ##' author: "Metrum Research Group"
 ##' date: ""
-##' title: "$NMXML"
+##' title: ""
 ##' output: github_document
 ##' 
 ##' ---
@@ -22,7 +22,7 @@ library(magrittr)
 #+ echo=FALSE
 knitr::opts_chunk$set(fig.align="center",fig.path="img/nmxml-")
 
-##' #`$NMXML`
+##' # `$NMXML`
 ##' 
 ##' There is a NONMEM run embedded in the `mrgsolve` package
 ##' 
