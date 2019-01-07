@@ -1,10 +1,8 @@
 ##' ---
-##' author: "Metrum Research Group, LLC"
+##' author: "Metrum Research Group"
 ##' date: ""
 ##' title: "$NMXML"
-##' output: 
-##'   md_document:
-##'     variant: markdown_github
+##' output: github_document
 ##' 
 ##' ---
 ##' 
@@ -41,9 +39,8 @@ code <- '
 $NMXML
 run = 1005
 project=path
-theta=TRUE, omega=TRUE,sigma=TRUE
-olabels = s(ECL, EVC, EKA)
-slabels = s(PROP, ADD)
+olabels = c("ECL", "EVC", "EKA")
+slabels = c("PROP", "ADD")
 
 $MAIN
 double CL = THETA1*exp(ECL);
@@ -64,7 +61,7 @@ $CAPTURE CP
 $SET delta=4, end=96
 '
 
-##' __NOTE__: in order to use this code, we need to install the `XML` package.
+##' __NOTE__: in order to use this code, we need to install the `xml2` package.
 
 #+
 mod <- mcode("nmxml", code, quiet=TRUE)
