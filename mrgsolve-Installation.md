@@ -46,14 +46,16 @@ version even if you think you already have it installed.
 These tips are based on many hours spent helping people install `Rtools`
 for Windows properly.
 
-  - Download `RtoolsXX.exe`
-      - `XX` is the version number (e.g. `Rtools32.exe`)
+  - Download `RtoolsXX.exe` from [this
+    page](https://cran.r-project.org/bin/windows/Rtools/index.html)
+      - `XX` is the version number (e.g. `Rtools35.exe`)
       - Get the version number that corresponds to your version of `R`
       - Do not get a version that is not frozen yet; experience has told
         us that the latest / newest version isn’t at all the best
   - Install `RtoolsXX.exe`
       - When you are installing, pay attention for a prompt asking about
-        changing the `PATH`; make sure that the installer updates `PATH`
+        changing the `PATH`; make sure that the installer updates
+        `PATH`; **you might have to opt in to this path modification**
   - Check your `PATH` environment variable in `R`
       - Use the command `Sys.getenv("PATH")` **in R, after restarting**
         to make sure the proper directories are listed there. `R` will

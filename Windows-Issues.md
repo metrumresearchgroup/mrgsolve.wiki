@@ -1,5 +1,9 @@
 # Issues with using `mrgsolve` on Windows platforms
-Please share your experience with `mrgsolve` on Windows platform.  `mrgsolve` will work on Windows, but we are not every day Windows users.  If you are a Windows user, any feedback you can provide (on the [Google Group](https://groups.google.com/a/metrumrg.com/forum/#!forum/mrgsolve)) would be greatly appreciated.
+Please share your experience with `mrgsolve` on Windows platform.  
+`mrgsolve` will work on Windows, but we are not every day Windows users.  
+If you are a Windows user, any feedback you can provide (on the 
+[issue tracker](https://github.com/metrumresearchgroup/mrgsolve/issues)) would 
+be greatly appreciated.
 
 # Error messages you might encounter
 
@@ -7,7 +11,7 @@ When `R` cannot find one of the tools to build the shared object, the
 error message might look like this:
 
 ```
-> mod <- mcode("test",code=code)
+> mod <- mcode("test", code)
 Compiling test.cpp.cpp ... Warning messages:
 1: running command 'make -f "C:/PROGRA~1/R/R-32~1.5/etc/x64/Makeconf" -f "C:/PROGRA~1/R/R-32~1.5/share/make/winshlib.mk"
 SHLIB_LDFLAGS='$(SHLIB_CXXLDFLAGS)' SHLIB_LD='$(SHLIB_CXXLD)' SHLIB="C:/Users/kyle/AppData/Local/Temp/RtmpsLHco7/test23fc7d0c13bb.dll" WIN=64
@@ -23,50 +27,64 @@ running command 'R CMD SHLIB  --preclean C:/Users/kyle/AppData/Local/Temp/RtmpsL
 C:/Users/kyle/AppData/Local/Temp/RtmpsLHco7/test23fc7d0c13bb.dll' had status 1 
 ```
 
-Note that we get warnings from make but not even any messages from the compiler.  Look for `status 127`.
+Note that we get warnings from make but not even any messages from the compiler.  
+Look for `status 127`.
 
 
 
 # Set a path for your `R` session
-You might try this to get Rtools directories into your path if you lack administrative access to your computer.  Another (better?) alternative is to use the `installr` package (https://cran.r-project.org/web/packages/installr/) [as suggested on the discussion group](https://groups.google.com/a/metrumrg.com/d/msg/mrgsolve/8VOn61MiI1M/hXDCWcIGEQAJ).
 
 
 ````r
-path <- "C:\\Program Files\\R\\R-3.2.3\\bin\\x64;c:\\Rtools32\\bin;c:\\Rtools32\\gcc-4.6.3\\bin;"
+rtools <- "c:/Rtools/bin"
 
-path <- paste(path, Sys.getenv("PATH"), sep=";")
+path <- paste0(unique(c(rtools, Sys.getenv("PATH"))), collapse=";")
 
 Sys.setenv(PATH=path)
+```
 
+Then check to make sure the path is correct
+```r
 Sys.getenv("PATH")
 ````
 
 ## Persistent change to PATH for R
-Follow these instructions for setting your system search path in `R`.  It is better if you can set `PATH` in a system-wide environment variable.  Only use the method detailed here if you are unable to make system-wide changes to `PATH`.
+Follow these instructions for setting your system search path in `R`.  It is 
+better if you can set `PATH` in a system-wide environment variable.  Only use 
+the method detailed here if you are unable to make system-wide changes to 
+`PATH`.
 
-Look for your home directory:
+Edit the file in your `HOME` directory called `.Renviron`
+
+
 ```r
 Sys.getenv("HOME")
 
 [1] "C:\\Users\\kyleb\\Documents"
 ```
 
-Also, check the value of `PATH` __before making any changes__ to the `.Renviron` file.
-
 ```r
-Sys.getenv("PATH")
+file.edit("~/.Renviron")
 ```
 
-Open a file in your `HOME` directory called `.Renviron`.  In the `.Renviron` file, put the complete system search path, including the locations of your `Rtools` tool chain.
+In the `.Renviron` file, add the path to your Rtools installation.
 
-__For example__:
+__For example__
 ```r
-PATH="C:\\Program Files\\R\\R-3.2.3\\bin\\x64;c:\\Rtools32\\bin;c:\\Rtools32\\gcc-4.6.3\\bin;"
+PATH=c:/Rtools/bin:${PATH}
 ```
 
-This will overwrite the `PATH` environment variable that you checked in the previous step.  Make sure you include __all__ directories that you want in your path in this path statement. 
+When `R` starts up, it will read `.Renviron` and set the `PATH` environment 
+variable (and any other environment variable you want to set here).
 
-When `R` starts up, it will read `.Renviron` and set the `PATH` environment variable (and any other environment variable you want to set here).
+Sometimes, you might need to also edit the `BINPREF` environment variable. 
+Again, editing the `.Renviron` file
+
+```r
+PATH=c:/Rtools/bin:${PATH}
+BINPREF=c:/Rtools/bin
+```
+
 
 __For more information__:
 
