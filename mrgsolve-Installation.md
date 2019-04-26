@@ -50,8 +50,7 @@ for Windows properly.
     page](https://cran.r-project.org/bin/windows/Rtools/index.html)
       - `XX` is the version number (e.g. `Rtools35.exe`)
       - Get the version number that corresponds to your version of `R`
-      - Do not get a version that is not frozen yet; experience has told
-        us that the latest / newest version isn’t at all the best
+      - Do not get a version that is not frozen yet
   - Install `RtoolsXX.exe`
       - When you are installing, pay attention for a prompt asking about
         changing the `PATH`; make sure that the installer updates
@@ -63,8 +62,7 @@ for Windows properly.
       - If `PATH` is not properly set, try to set it with a system-wide
         environment variable
       - **If a system-wide environment variable is not posible, there
-        are some other very good
-        options**  
+        are some other very good options**
         [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues)
   - Common error messages from incorrect Windows installs can be found
     [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues#error-messages-you-might-encounter)
