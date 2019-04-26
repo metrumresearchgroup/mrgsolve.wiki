@@ -11,24 +11,53 @@ When `R` cannot find one of the tools to build the shared object, the
 error message might look like this:
 
 ```
-> mod <- mcode("test", code)
-Compiling test.cpp.cpp ... Warning messages:
-1: running command 'make -f "C:/PROGRA~1/R/R-32~1.5/etc/x64/Makeconf" -f "C:/PROGRA~1/R/R-32~1.5/share/make/winshlib.mk"
-SHLIB_LDFLAGS='$(SHLIB_CXXLDFLAGS)' SHLIB_LD='$(SHLIB_CXXLD)' SHLIB="C:/Users/kyle/AppData/Local/Temp/RtmpsLHco7/test23fc7d0c13bb.dll" WIN=64
-TCLBIN=64 OBJECTS="C:/Users/kyle/AppData/Local/Temp/RtmpsLHco7/test.cpp.o" shlib-clean' 
-had status 127 
-2: running command 'make -f "C:/PROGRA~1/R/R-32~1.5/etc/x64/Makeconf" -f "C:/PROGRA~1/R/R-32~1.5/share/make/winshlib.mk"
-SHLIB_LDFLAGS='$(SHLIB_CXXLDFLAGS)' SHLIB_LD='$(SHLIB_CXXLD)' SHLIB="C:/Users/kyle/AppData/Local/Temp/RtmpsLHco7/test23fc7d0c13bb.dll" WIN=64
-TCLBIN=64 OBJECTS="C:/Users/kyle/AppData/Local/Temp/RtmpsLHco7/test.cpp.o"' 
-had status 127 
-Warning: Compile did not succeed.  Returning NULL.
-Warning message:
-running command 'R CMD SHLIB  --preclean C:/Users/kyle/AppData/Local/Temp/RtmpsLHco7/test.cpp.cpp -o
-C:/Users/kyle/AppData/Local/Temp/RtmpsLHco7/test23fc7d0c13bb.dll' had status 1 
+ foo <- mread("pk1",modlib())
+
+
+---:: stdout ::---------------------------------------------
+c:/Rtools/mingw_64/bin/g++
+-I"C:/PROGRA~1/R/R-devel/include" -DNDEBUG
+-I"c:/Rlibs/mrgsolve/base" -I"c:/Rlibs/mrgsolve/models" -O2
+-Wall -mtune=generic -c pk1-mread-source.cpp -o
+pk1-mread-source.o
+
+---:: stderr ::---------------------------------------------
+sh: c:/Rtools/mingw_64/bin/g++: No such file or directory
+make: *** [C:/PROGRA~1/R/R-devel/etc/x64/Makeconf:215: pk1-mread-source.o] Error 127
+------------------------------------------------------------
+NOTE: 'Error 127' was detected in the above message.
+ This possibly indicates that the build toolchain
+ could not be found. Please check for proper compiler 
+ installation ('Rtools.exe' on Windows).  Also consider
+ trying 'pkgbuild::check_build_tools(debug=TRUE)' to
+ assist in diagnosing this issue.
+------------------------------------------------------------ 
+Error: The model build step failed.
 ```
 
 Note that we get warnings from make but not even any messages from the compiler.  
 Look for `status 127`.
+
+Another message you might see:
+
+```
+ foo <- mread("pk1",modlib())
+
+
+---:: stdout ::---------------------------------------------
+
+
+---:: stderr ::---------------------------------------------
+Warning messages:
+1: In system(paste(cmd, "shlib-clean")) : 'make' not found
+2: In system(cmd) : 'make' not found
+------------------------------------------------------------
+Error: The model build step failed.
+```
+
+You won't see 127 here, but it is clear that the system can't find any
+of the build tools (e.g. `make`).
+
 
 # Persistent change to PATH for R
 Follow these instructions for setting your system search path in `R`.  It is 
