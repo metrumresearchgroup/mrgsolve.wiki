@@ -10,11 +10,22 @@
 Introduction 
 ===============
 
-Current versions of `C++` and `FORTRAN` compilers are required to use `mrgsolve`. Available compilers and requirements may vary by operating system. Please see system-specific instructions below. In addition to the advice provided here, here is very detailed and complete information on compilers to use with `R` on the `r-project` website (<https://cran.r-project.org/doc/manuals/R-admin.html> and see links below). 
+Current versions of `C++` and `FORTRAN` compilers are required to use
+`mrgsolve`. Available compilers and requirements may vary by operating system.
+Please see system-specific instructions below. In addition to the advice
+provided here, here is very detailed and complete information on compilers to
+use with `R` on the `r-project` website
+(<https://cran.r-project.org/doc/manuals/R-admin.html> and see links below). 
 
-If you did install the compilers and still cannot install `mrgsolve` or compile a model in `R`, please see the [section on testing your compilers](https://github.com/metrumresearchgroup/mrgsolve/wiki/Compilers-and-mrgsolve#test-your-compilers).  This will give you some simple example code that is independent of `mrgsolve` that will only run if the compiler is installed properly.
+If you did install the compilers and still cannot install `mrgsolve` or compile
+a model in `R`, please see the [section on testing your
+compilers](https://github.com/metrumresearchgroup/mrgsolve/wiki/Compilers-and-mrgsolve#test-your-compilers).
+This will give you some simple example code that is independent of `mrgsolve`
+that will only run if the compiler is installed properly.
 
-You can also check out the `pkgbuild` package (https://github.com/r-pkgs/pkgbuild).  This package has some functions that will help you diagnose problems with your `R` build toolchain.
+You can also check out the `pkgbuild` package
+(https://github.com/r-pkgs/pkgbuild).  This package has some functions that will
+help you diagnose problems with your `R` build toolchain.
 
 For example, try
 ```r
@@ -24,61 +35,47 @@ devtools::install_github("r-pkgs/pkgbuild")
 check_build_tools()
 ```
 
-__Please post__ on the [issue tracker](https://github.com/metrumresearchgroup/mrgsolve/issues) if you have questions about compiler requirements.
+__Please post__ on the [issue
+tracker](https://github.com/metrumresearchgroup/mrgsolve/issues) if you have
+questions about compiler requirements.
 
 
 Windows users
 ===================
 
-You need to download and properly install the Windows toolset (`Rtools`). Do not use any compiler other than the one provided by the `r-project`. You **MUST** use `Rtools`. Please update to a recent version even if you think you already have it installed.
-
-`installr` package
---------------------------
-You are encouraged to try the `installr` package to help you install the correct
-`Rtools` package.
-
-```r
-install.packages("installr")
-install.Rtools()
-```
-
-This might work just fine for your installation.  If not, please keep reading.
+You need to download and properly install the Windows toolset (`Rtools`). Do not
+use any compiler other than the one provided by the `r-project`. You **MUST**
+use `Rtools`. Please update to a recent version even if you think you already
+have it installed.
 
 Installing the `Rtools` toolchain
 -------------------------------------
 
 These tips are based on many hours spent helping people install `Rtools` for Windows properly.
 
--   Read about [the Windows toolset](https://cran.r-project.org/doc/manuals/R-admin.html#The-Windows-toolset)
-    -   Especially if things are not working for you, there is important information to be found in this link. If you haven't read this, read it now.
--   Download `RtoolsXX.exe`
-    -   `XX` is the version number (e.g. `Rtools32.exe`)
-    -   Get the version number that corresponds to your version of `R`
-    -   Do not get a version that is not frozen yet; experience has told us that the latest / newest version isn't at all the best
--   Install `RtoolsXX.exe`
-    -   When you are installing, pay attention for a prompt asking about changing the `PATH`; make sure that the installer updates `PATH`
--   Check your `PATH` environment variable in `R`
-    -   Use the command `Sys.getenv("PATH")` **in R, after restarting** to make sure the proper directories are listed there. `R` will not find the toolchain unless the `PATH` is correctly
-    -   If `PATH` is not properly set, try to set it with a system-wide environment variable
-    -   If a system-wide environment variable is not posible, there are some other options [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues)
--   Install `Rcpp`, `RcppArmadillo`, and `mrgsolve` all from source
-    -   Do this even if you think you already have them installed; it is important to re-install these packages **after** installing `Rtools`
-    -   To install from source: `install.packages(c("Rcpp", "RcppArmadillo"), type="source")`
+* Download `RtoolsXX.exe` from [this page](https://cran.r-project.org/bin/windows/Rtools/index.html)
+    - `XX` is the version number (e.g. `Rtools35.exe`)
+    - Get the version number that corresponds to your version of `R`
+    - Do not get a version that is not frozen yet; experience has told us that the latest / newest version isn't at all the best
+* Install `RtoolsXX.exe`
+    - When you are installing, pay attention for a prompt asking about changing 
+      the `PATH`; make sure that the installer updates `PATH`; __you might have
+      to opt in to this path modification__
+* Check your `PATH` environment variable in `R`
+    - Use the command `Sys.getenv("PATH")` __in R, after restarting__ to make 
+      sure the proper directories are listed there.  `R` will not find the 
+      toolchain unless the `PATH` is correctly
+    - If `PATH` is not properly set, try to set it with a system-wide environment variable
+    - If a system-wide environment variable is not posible, there are some other 
+      options [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues)
+* Common error messages from incorrect Windows installs can be found [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues#error-messages-you-might-encounter)
+
 
 
 ### Common error messages
--   Please see [this page](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues#error-messages-you-might-encounter) for
-common error messages you might encounter if `Rtools` isn't installed correctly.
+Please see [this page](https://github.com/metrumresearchgroup/mrgsolve/wikiWindows-issues#error-messages-you-might-encounter)
+for common error messages you might encounter if `Rtools` isn't installed correctly.
 
-
-Having problems installing `Rtools`?
-----------------------------------------
-Installation instructions and download links for `Rtools` can be found in these links:
-
--   <https://cran.r-project.org/doc/manuals/R-admin.html#The-Windows-toolset>
--   <https://cran.r-project.org/bin/windows/Rtools/>
-
-**Please read carefully**. There isn't a lot to read here, but there are clear and easy-to-follow directions about what you need to do directly from the `R` people.
 
 Instructions from the `rstan` site
 --------------------
@@ -88,46 +85,8 @@ You can look here for another set of instructions if the advice provided above d
 Mac OSX users
 -------------
 
-### If using `R` binary from CRAN
-
-A suitable `C++` compiler is available in Xcode (<https://developer.apple.com/xcode/>). Be sure to download and install command line tools (`bash$ xcode-select --install`). Always use the most up to date version.
-
-Xcode does not include a `FORTRAN` compiler. There are different `FORTRAN` compiler requirements for Snow Leopard or Mavericks (or greater) `R` builds. See the platform-specific FAQs below.
-
-Carefully read the following for information:
-
-1.  <https://cran.r-project.org/doc/manuals/R-admin.html#macOS>
-
-There are several options for install a `gfortran` compiler for macOS.  If you are using El Capitan or Sierra, 
-you need an "alternative" `gfortran` installation.  To our knowledge, this is the only viable option for El Capitan or Sierra users ... so it really should be "standard" now rather than "alternative".  There are two 
-`gfortran` binaries that you can choose from and there are some extra steps you need to take in writing your
-`Makevars` file too (see below).  
-
-For so-called Mavericks builds on older Mac OSX operating systems, we still recommend the `gfortran-4.8` as distributed by `R` folks.  This is an older `gfortan` version, but it is likely what you need for that Mavericks build.  
-
-This is a bit of a fluid situation.  Please don't hesitate to ask for help on the [issue tracker](https://github.com/metrumresearchgroup/mrgsolve/issues).  We'd be happy to help or advise as best as we can.
-
-1.  To use an alternative `gfortran` compiler, especially if using `El Capitan` or `Sierra`: 
-    - Download a `gfortran` compiler; these compilers are mentioned in `R` documentation as alternatives:
-        - https://gcc.gnu.org/wiki/GFortranBinaries
-        - http://coudert.name/software.html
-    -  Edit your `HOME/.R/Makevars` file and set `F77` to point to the different `gfortran` compiler (see the example `Makevars` file [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Makevars-file-for-%22alternate%22-gfortran-configuration-on-macOS)
-    -  Here is more information on setting `F77`:  <https://cran.r-project.org/doc/manuals/R-admin.html#Customizing-package-compilation>
-    -  Example: [see issue #116](https://github.com/metrumresearchgroup/mrgsolve/issues/116#issuecomment-246503682)
-
-1.  `gfortran` for Mavericks build:
-    -   This `R` is built with `gfortran-4.8`
-    -   Please note that this is probably not what you want if you are using macOS Sierra or possibly El Capitan
-    -   Link: <https://r.research.att.com/libs/gfortran-4.8.2-darwin13.tar.bz2>
-    -   To install the tarball, run
-        - `sudo tar -zxf gfortran-4.8.2-darwin13.tar.bz2 -C /`
-
-
-### If using `R` installed from `homebrew`
-
--   We recommend and support using the CRAN binary and toolchain, but we understand that a pure homebrew implementation (`R` and toolchain) has worked.
-    -   The key seems to be matching the `homebrew` `R` install with the `homebrew` `gcc` install.
--   If you are using the `homebrew` approach, please contact personnel from that project for help with compiler issues.
+Install C++ and gfortran compilers found here:
+https://cran.r-project.org/bin/macosx/tools/
 
 Unix users
 ----------
@@ -136,7 +95,9 @@ UNIX usually include `C++` and `FORTRAN` compliers. If not, install `gcc`.
 
 
 ## Test your compilers
-Here is some code that you can run in an `R` script (in `Rstudio`) that will help you test if your `C++` compiler is properly installed.  You should be able to run `R CMD SHLIB` without any errors.
+Here is some code that you can run in an `R` script (in `Rstudio`) that will
+help you test if your `C++` compiler is properly installed.  You should be able
+to run `R CMD SHLIB` without any errors.
 
 
 ### Test your `C++` compiler
@@ -226,7 +187,3 @@ R_FORTRAN_Test.o -lgfortran -lm -lquadmath -L/usr/lib/R/lib -lR
 ```
 
 __If running the simple example code presented here, it means your compiler is not properly installed.__  Please touch base with us on the [issue tracker](https://github.com/metrumresearchgroup/mrgsolve/issues) for help.
-
-Additional technical notes
-======================================
-The compilers will be used to compile `C++` and `FORTRAN` code inside the `mrgsolve` package as well as user-created models. It is imperative that `mrgsolve` be compiled with the same compiler used to compile the user-created model. If different compilers are used, it is likely that a segmentation fault will happen. This behavior would be expected when different compilers are used.
