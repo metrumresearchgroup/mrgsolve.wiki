@@ -30,25 +30,7 @@ C:/Users/kyle/AppData/Local/Temp/RtmpsLHco7/test23fc7d0c13bb.dll' had status 1
 Note that we get warnings from make but not even any messages from the compiler.  
 Look for `status 127`.
 
-
-
-# Set a path for your `R` session
-
-
-````r
-rtools <- "c:/Rtools/bin"
-
-path <- paste0(unique(c(rtools, Sys.getenv("PATH"))), collapse=";")
-
-Sys.setenv(PATH=path)
-```
-
-Then check to make sure the path is correct
-```r
-Sys.getenv("PATH")
-````
-
-## Persistent change to PATH for R
+# Persistent change to PATH for R
 Follow these instructions for setting your system search path in `R`.  It is 
 better if you can set `PATH` in a system-wide environment variable.  Only use 
 the method detailed here if you are unable to make system-wide changes to 
@@ -91,6 +73,24 @@ BINPREF="c:/myRtools/mingw_$(WIN)/bin/"
 ```
 
 Note: the `BINPREF` value must end in a trailing frontslash.
+
+
+# Set a path for your `R` session
+
+
+````r
+rtools <- "c:/Rtools/bin"
+
+path <- paste0(unique(c(rtools, Sys.getenv("PATH"))), collapse=";")
+
+Sys.setenv(PATH=path)
+```
+
+Then check to make sure the path is correct
+```r
+Sys.getenv("PATH")
+````
+
 
 
 __For more information__:
