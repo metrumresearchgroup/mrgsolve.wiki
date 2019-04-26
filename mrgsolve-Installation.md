@@ -46,11 +46,6 @@ version even if you think you already have it installed.
 These tips are based on many hours spent helping people install `Rtools`
 for Windows properly.
 
-  - Read about [the Windows
-    toolset](https://cran.r-project.org/doc/manuals/R-admin.html#The-Windows-toolset)
-      - Especially if things are not working for you, there is important
-        information to be found in this link. If you haven’t read this,
-        read it now.  
   - Download `RtoolsXX.exe`
       - `XX` is the version number (e.g. `Rtools32.exe`)
       - Get the version number that corresponds to your version of `R`
@@ -68,12 +63,6 @@ for Windows properly.
       - If a system-wide environment variable is not posible, there are
         some other options
         [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues)
-  - Install `Rcpp`, `RcppArmadillo`, and `mrgsolve` all from source
-      - Do this even if you think you already have them installed; it is
-        important to re-install these packages **after** installing
-        `Rtools`
-      - To install from source: `install.packages(c("Rcpp",
-        "RcppArmadillo"), type="source")`
   - Common error messages from incorrect Windows installs can be found
     [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues#error-messages-you-might-encounter)
 
