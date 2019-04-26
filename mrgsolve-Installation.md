@@ -62,8 +62,9 @@ for Windows properly.
         not find the toolchain unless the `PATH` is correctly
       - If `PATH` is not properly set, try to set it with a system-wide
         environment variable
-      - If a system-wide environment variable is not posible, there are
-        some other options
+      - **If a system-wide environment variable is not posible, there
+        are some other very good
+        options**  
         [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues)
   - Common error messages from incorrect Windows installs can be found
     [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues#error-messages-you-might-encounter)
