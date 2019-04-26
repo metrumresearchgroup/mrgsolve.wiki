@@ -42,7 +42,7 @@ Edit the file in your `HOME` directory called `.Renviron`
 file.edit("~/.Renviron")
 ```
 
-In the `.Renviron` file, add the path to your Rtools installation.
+In the `$HOME/.Renviron` file, add the path to your Rtools installation.
 
 __For example__
 ```r
@@ -50,10 +50,9 @@ PATH="c:/Rtools/bin;${PATH}"
 ```
 
 Be sure to put quotes around the value and use a semi-colon (`;`) to 
-separate the Rtools part from the other path items.
+separate the Rtools part from the other `PATH` items.
 
-
-When `R` starts up, it will read `.Renviron` and set the `PATH` environment 
+When `R` starts up, it will read `$HOME/.Renviron` and set the `PATH` environment 
 variable (and any other environment variable you want to set here).
 
 ```r
@@ -61,13 +60,12 @@ Sys.getenv("PATH")
 ```
 
 If you installed Rtools in a non-standard location, you will also need to 
-set the `BINPREF` variable
+set the `BINPREF` variable.  For example, if you had to install Rtools to 
+`c:/myRtools/` then put the following in `$HOME/.Renviron`:
 
-Sometimes, you might need to also edit the `BINPREF` environment variable. 
-Again, editing the `.Renviron` file
 
 ```r
-PATH=c:/myRtools/bin:${PATH}
+PATH=c:/myRtools/bin;${PATH}
 
 BINPREF="c:/myRtools/mingw_$(WIN)/bin/"
 ```
