@@ -18,7 +18,7 @@ needed for the `coudert` `gfortran 6.3` install for Sierra.
 ### `~/.R/Makevars`
 ```r
 F77 = /usr/local/bin/gfortran
-FC = $F77
+FC = $(F77)
 FLIBS = -L/usr/local/gfortran/lib/gcc/x86_64-apple-darwin16/6.3.0 -L/usr/local/gfortran/lib -lgfortran -lquadmath -lm
 ```
 Please pay special attention to the long line for `FLIBS`.  This should be on a
