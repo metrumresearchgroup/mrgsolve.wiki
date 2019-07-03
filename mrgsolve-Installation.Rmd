@@ -30,12 +30,16 @@ just install the compilers you would normally need to use with `R` and
 
 ## Windows users
 
-You need to download and properly install the Windows toolset (`Rtools`).  Do not use any compiler other than the one provided by the `r-project`.  You __MUST__ use `Rtools`.  Please update to a recent version even if you think you already have it installed.
+You need to download and properly install the Windows toolset (`Rtools`).  Do 
+not use any compiler other than the one provided by the `r-project`.  You 
+__MUST__ use `Rtools`.  Please update to a recent version even if you think you 
+already have it installed.
 
 
 ### Tips for installing the `Rtools` toolchain
 
-These tips are based on many hours spent helping people install `Rtools` for Windows properly.
+These tips are based on many hours spent helping people install `Rtools` for 
+Windows properly.
 
 * Download `RtoolsXX.exe` from [this page](https://cran.r-project.org/bin/windows/Rtools/index.html)
     - `XX` is the version number (e.g. `Rtools35.exe`)
@@ -49,7 +53,8 @@ These tips are based on many hours spent helping people install `Rtools` for Win
     - Use the command `Sys.getenv("PATH")` __in R, after restarting__ to make 
       sure the proper directories are listed there.  `R` will not find the 
       toolchain unless the `PATH` is correctly
-    - If `PATH` is not properly set, try to set it with a system-wide environment variable
+    - If `PATH` is not properly set, try to set it with a system-wide 
+      environment variable
     - __If a system-wide environment variable is not posible, there are some 
       other very good options__   [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues)
 * Common error messages from incorrect Windows installs can be found [here](https://github.com/metrumresearchgroup/mrgsolve/wiki/Windows-issues#error-messages-you-might-encounter)
