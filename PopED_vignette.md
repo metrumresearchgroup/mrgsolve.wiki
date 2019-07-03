@@ -1,5 +1,3 @@
-PopED example with a covariate
-================
 Samer Mouksassi and Kyle Baron
 2019-07-03
 

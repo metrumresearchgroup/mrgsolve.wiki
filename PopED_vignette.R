@@ -1,5 +1,5 @@
 #' ---
-#' title: "PopED example with a covariate"
+#' title: ""
 #' author: Samer Mouksassi and Kyle Baron
 #' output: github_document
 #' ---
