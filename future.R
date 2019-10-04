@@ -10,19 +10,20 @@ options(mrgsolve.soloc = "build")
 #+ message=FALSE
 library(mrgsolve)
 
-#+ message=TRUE
+#+ message=FALSE
 library(future.apply)
 
 #+ message=FALSE
 library(tidyverse)
+#+ include=FALSE
 theme_set(theme_bw())
-
-#' 
-#' # Parallel computation with mrgsolve and future
+#+
 #' 
 #' The document illustrates how simulations with mrgsolve can be run in 
 #' parallel.  This approach should replace previous advice regarding the 
 #' doParallel pacakge. 
+#' 
+#' Please read to the bottom for important details.
 #' 
 
 
