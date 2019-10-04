@@ -8,3 +8,5 @@
   * This is advice reprinted from the CVODE user guide
 * [Choosing tolerances](General-advice-on-choice-of-tolerances)
   * This is advice reprinted from the CVODE user guide
+* [Integer division in C++](integer)
+  * mrgsolve models are written in C++ and there are important things that you need to know when dividing two integers in C++ code
