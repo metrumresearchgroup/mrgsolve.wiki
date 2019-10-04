@@ -1,6 +1,8 @@
 #' ---
 #' title: Parallel computation with mrgsolve and future
 #' output: github_document
+#' date: ""
+#' author: ""
 #' ---
 
 #+ include=FALSE, message=FALSE
@@ -9,11 +11,7 @@ options(mrgsolve.soloc = "build")
 
 #+ message=FALSE
 library(mrgsolve)
-
-#+ message=FALSE
 library(future.apply)
-
-#+ message=FALSE
 library(tidyverse)
 #+ include=FALSE
 theme_set(theme_bw())

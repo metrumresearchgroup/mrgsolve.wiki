@@ -1,17 +1,9 @@
 Parallel computation with mrgsolve and future
 ================
-kyleb
-2019-10-04
 
 ``` r
 library(mrgsolve)
-```
-
-``` r
 library(future.apply)
-```
-
-``` r
 library(tidyverse)
 ```
 
