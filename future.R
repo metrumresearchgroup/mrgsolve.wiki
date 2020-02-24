@@ -1,6 +1,8 @@
 #' ---
 #' title: Parallel computation with mrgsolve and future
 #' output: github_document
+#' date: ""
+#' author: ""
 #' ---
 
 #+ include=FALSE, message=FALSE
@@ -20,11 +22,19 @@ theme_set(theme_bw())
 #' 
 #' # Parallel computation with mrgsolve and future
 #' 
+library(future.apply)
+library(tidyverse)
+#+ include=FALSE
+theme_set(theme_bw())
+#+
+#' 
 #' The document illustrates how simulations with mrgsolve can be run in 
 #' parallel.  This approach should replace previous advice regarding the 
 #' doParallel pacakge. 
 #' 
-
+#' 
+#' Please read to the bottom for important details.
+#' 
 
 #' 
 #' # A demo model and data set
