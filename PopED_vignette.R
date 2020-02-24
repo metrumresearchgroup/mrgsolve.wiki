@@ -1,6 +1,6 @@
 #' ---
 #' title: ""
-#' author: Samer Mouksassi and Kyle Baron
+#' author: Tim Waterhouse, Samer Mouksassi and Kyle Baron
 #' output: github_document
 #' ---
 
@@ -72,10 +72,10 @@ ff <- function(model_switch, xt, p, poped.db){
 #+
 
 sfg.mrgsolve.cov <- function(x,a,bpop,b,bocc){
-  parameters=c(CL=bpop[1]*((a[3]/70)^0.75) *exp(b[1]),
-               VC=bpop[2]*((a[3]/70)^1)*exp(b[2]),
-               Q=bpop[3]*((a[3]/70)^0.75),
-               VP=bpop[4]*((a[3]/70)^1),
+  parameters=c(CL=bpop[1]*exp(b[1]),
+               VC=bpop[2]*exp(b[2]),
+               Q=bpop[3],
+               VP=bpop[4],
                KA=bpop[5],
                DOSE=a[1],
                TAU =a[2],
@@ -121,6 +121,3 @@ plot_model_prediction(poped.cov_mrg_poped,model_num_points = 5000) + theme_bw()
 FIM <- evaluate.fim(poped.cov_mrg_poped) 
 det(FIM)
 get_rse(FIM, poped.cov_mrg_poped)
-
-
-

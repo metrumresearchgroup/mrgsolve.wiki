@@ -1,5 +1,5 @@
-Samer Mouksassi and Kyle Baron
-2019-07-03
+Tim Waterhouse, Samer Mouksassi and Kyle Baron
+2020-02-24
 
 # Setup
 
@@ -87,10 +87,10 @@ ff <- function(model_switch, xt, p, poped.db){
 
 ``` r
 sfg.mrgsolve.cov <- function(x,a,bpop,b,bocc){
-  parameters=c(CL=bpop[1]*((a[3]/70)^0.75) *exp(b[1]),
-               VC=bpop[2]*((a[3]/70)^1)*exp(b[2]),
-               Q=bpop[3]*((a[3]/70)^0.75),
-               VP=bpop[4]*((a[3]/70)^1),
+  parameters=c(CL=bpop[1]*exp(b[1]),
+               VC=bpop[2]*exp(b[2]),
+               Q=bpop[3],
+               VP=bpop[4],
                KA=bpop[5],
                DOSE=a[1],
                TAU =a[2],
@@ -145,11 +145,11 @@ FIM <- evaluate.fim(poped.cov_mrg_poped)
 det(FIM)
 ```
 
-    . [1] 961743530
+    . [1] 1156581048
 
 ``` r
 get_rse(FIM, poped.cov_mrg_poped)
 ```
 
     .    bpop[1]    bpop[2]    bpop[3]     D[1,1]     D[2,2] SIGMA[1,1] 
-    .   8.627307  12.026370   6.253843  44.933063  72.376153  28.601719
+    .   8.623108  11.623841   6.265507  44.971291  67.513263  28.662762
