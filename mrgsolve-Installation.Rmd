@@ -11,11 +11,21 @@ output:
 
 * `R`: https://cran.r-project.org/
     - Currently R >= `3.1.2` is required
+    - R should be installed locally, not on a network drive or on a drive that
+      is synced to a remote (like Google Drive, DropBox, OneDrive, etc.)
 * Seriously consider running in [Rstudio](https://www.rstudio.com/) if possible.  This is not required but is recommended.
 * Compilers: `C++` and `gfortran` (see the `Compilers` section below)
 
+# No networked or synced drives
 
-# Compilers
+Don't try to run mrgsolve on a network drive.  R should be running from your 
+local compute resources and the R files you are working on should be located
+on local disk space. Avoid any interaction with a network drive or a drive
+that is synced with a cloud service (like Google Drive, DropBox, OneDrive or 
+the like). 
+
+
+# Compilers (buid tools)
 Current versions of `C++` and `FORTRAN` compilers are required to use
 `mrgsolve`.  Available compilers and requirements may vary by operating system.
 Please see system-specific instructions below.  But note well that  __the
@@ -36,12 +46,25 @@ __MUST__ use `Rtools`.  Please update to a recent version even if you think you
 already have it installed.
 
 
-### Tips for installing the `Rtools` toolchain
+### R 4.0 and later
 
-These tips are based on many hours spent helping people install `Rtools` for 
-Windows properly.
+There is a pretty good install page here:
+https://cran.r-project.org/bin/windows/Rtools/index.html
 
-* Download `RtoolsXX.exe` from [this page](https://cran.r-project.org/bin/windows/Rtools/index.html)
+Since you are using R 4.x, then you'll need the rtools40 bundle of compilers
+and system utils. The replaces the older RtoolsXX versions (see below). The 
+install instructions are very well written and precise; they should be followed
+carefully. Like previous iterations of Rtools, you'll need to pay attention 
+to the PATH where rtools40 is installed. 
+
+
+### R 3.x
+
+If you are using R 3.x, then you need to install an older version of Rtools 
+than what is currently in use. You can ccess these legacy Rtools versions here:
+
+
+* Download `RtoolsXX.exe` from [this page](https://cran.r-project.org/bin/windows/Rtools/hitory.html)
     - `XX` is the version number (e.g. `Rtools35.exe`)
     - Get the version number that corresponds to your version of `R`
     - Do not get a version that is not frozen yet
@@ -64,17 +87,57 @@ Windows properly.
 * [Rtools install instructions on the rstan github page](https://github.com/stan-dev/rstan/wiki/Install-Rtools-for-Windows)
 
 
-## Mac OSX users
+## macos
 
 Install C++ and gfortran compilers found here:
 https://cran.r-project.org/bin/macosx/tools/
 
 
+### macos notes
+
+Make sure to take note of the R version you are using as the build toolchain
+changed when R version 4 was released. If you are using R 4.x, you will need
+the Xcode compiler as well as a gfortran compiler. If you are using an earlier
+version of R, these requirements are slightly different. In either case, 
+use the gfortran compiler recommended by the R project. As of July 2021, this is 
+gfortran 8.4. Note: the version recommended by r-project might not be the most 
+recent version and it might be a version that appears to be associated with 
+an earlier version of macos. But follow the link above and use what is 
+recommended there. 
+
 ## Unix users
 UNIX usually include `C++` and `FORTRAN` compliers. If not, install `gcc`. 
 
+## Troubleshooting installation
+
+You can use the `pkgbuild` package to test if the required build tools are 
+available. 
+
+```{r}
+library(pkgbuild)
+
+check_build_tools(debug = TRUE)
+```
+
+You can also check for the presence of a system utility
+```{r}
+Sys.which("make")
+```
+
+or tap other diagnostics provided by `pkgbuild`
+```{r}
+pkgbuild::has_build_tools()
+
+pkgbuild::has_compiler(debug = TRUE)
+
+```
+
+
 
 ## Test the installation
+
+You can run some code to test that mrgsolve can run a model
+
 ````{r,eval=FALSE}
 library(mrgsolve)
 ?mrgsolve
