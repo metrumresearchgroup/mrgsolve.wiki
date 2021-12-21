@@ -1,4 +1,4 @@
-mrgsolve development has adopted these development principles
+mrgsolve development has adopted these development principles and styles. 
 
 * Use base R where possible
 * All imports get registered in `AAA.R`
