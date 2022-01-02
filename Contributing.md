@@ -1,6 +1,10 @@
 mrgsolve development has adopted these development principles and styles. 
 
 * Use base R where possible
-* All imports get registered in `AAA.R`
+  * Use base R string processing; avoiding `stringi` and `stringr` until there's a compelling reason to use it 
+  * Use base R for all system calls
+* All imports get registered in `Aaaa.R`
 * Do not prefix with `pkg::` when calling imported functions unless compelling case
 * Use `if(...)` not `if (...)` 
+* `for` loops are good in the right circumstances
+
