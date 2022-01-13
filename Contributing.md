@@ -8,3 +8,9 @@ mrgsolve development has adopted these development principles and styles.
 * Use `if(...)` not `if (...)` 
 * `for` loops are good in the right circumstances
 
+# TODO
+
+## Documentation
+- Check every function for description
+- Put a period after argument descriptions
+- Switch to md 
