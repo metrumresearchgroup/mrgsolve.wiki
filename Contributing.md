@@ -7,6 +7,7 @@ mrgsolve development has adopted these development principles and styles.
 * Do not prefix with `pkg::` when calling imported functions unless compelling case
 * Use `if(...)` not `if (...)` 
 * `for` loops are good in the right circumstances
+* We follow R pattern when documenting function arguments: start with lower case and end with `.`; there is currently a mix of styles and we are working to make it consistent. 
 
 # TODO
 
