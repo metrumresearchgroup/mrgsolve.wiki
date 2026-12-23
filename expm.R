@@ -70,8 +70,29 @@ solver(mod)
 #' dxdt_CENT    =  K23 * TRANSIT - K30 * CENT;
 #' ```
 #'
+#' (This is a simplified view; use `as.list(mod)$k2ode` to see the exact
+#' code that mrgsolve generated.)
+#'
 #' AUC accumulates concentration without removing drug from `CENT`.
-#' That's why we give it its own equation in `$ODE`.
+#' That's why we give it its own equation in `$ODE`. A compartment that
+#' has no rate constants, like `AUC`, is generated as
+#' `dxdt_AUC = 0;`. Your `$ODE` code follows the generated equations, so
+#' `dxdt_AUC = ...` replaces the generated line, and `dxdt_CENT += ...`
+#' adds a term to a compartment that does have rate constants.
+#'
+#' A few rules for the names:
+#'
+#' * The model needs at least one rate constant; `$PLUGIN k2expm` without
+#'   any is an error.
+#' * The indices must be between 1 and the number of compartments (0 is
+#'   allowed only as the second index), and the two indices can't be
+#'   the same.
+#' * Two names can't describe the same transfer (`K12` and `K1_2`).
+#' * With 10 or more compartments, separate the indices with an
+#'   underscore: `K1_12` is compartment 1 to 12 and `K10_0` is
+#'   elimination from compartment 10. `K122` can't be read uniquely, so
+#'   it is an error in that case. The underscore form is also accepted
+#'   in smaller models.
 #'
 #' ## Where can I define rate constants?
 #'
@@ -117,8 +138,9 @@ mrgsim(mixed, data = as.data.frame(dose_by_id), idata = subjects,
 
 #'
 #' The generated equations run before your own `$ODE` code. Defining
-#' a rate in `$ODE`, `$TABLE` or `$EVENT` is too late for those equations.
-#' Move the calculation to `$MAIN` so the value is ready when needed.
+#' a rate in `$ODE`, `$TABLE` or `$EVENT` is too late for those equations,
+#' so mrgsolve stops with an error that names the rate constant. Move
+#' the calculation to `$MAIN` so the value is ready when needed.
 #'
 #' ## Give a single dose
 #'
@@ -170,7 +192,7 @@ with(as.data.frame(out), GUT + TRANSIT + CENT + AUC)
 #' zero-state result gives each column of `A`. This includes equations
 #' we wrote in `$ODE`. The solver repeats this calculation at each
 #' advance and can reuse a matrix decomposition when the matrix stays
-#' the same.
+#' the same. The details are in the technical notes at the end.
 #'
 #' ## Infusions and steady state
 #'
@@ -222,7 +244,11 @@ solver(mod_exp)
 #' A linear model written with `$PLUGIN k2ode` can also use
 #' `solver = "expm"`. For a model written with `$ODE` alone, selecting
 #' `"expm"` requires first converting the model to use one of the two
-#' plugins. See [Choosing a solver](solvers) for the other options.
+#' plugins; `solver(mod, "expm")` is an error for any other model.
+#' `$PLUGIN k2expm` selects `expm` by default, but a `solver` you give
+#' in `$SET` or to `mread()` takes precedence. The `rtol`, `atol` and
+#' `maxsteps` settings don't apply to `expm`. See
+#' [Choosing a solver](solvers) for the other options.
 #'
 #' ## When can I use it?
 #'
@@ -234,5 +260,145 @@ solver(mod_exp)
 #'
 #' Saturable elimination such as `VMAX * CP / (KM + CP)` is nonlinear.
 #' Use an ODE solver for that model. mrgsolve checks for nonlinearity
-#' and can stop with an error, but the check cannot detect every
-#' violation of these assumptions.
+#' and stops with an error, but the check is a sample, not a proof, and
+#' it cannot detect every violation of these assumptions. In particular,
+#' it does not detect explicit dependence on time. A term like
+#' `dxdt_A += -0.5 * SOLVERTIME * A` is evaluated at the start of each
+#' interval and held fixed over the interval, so the simulation runs
+#' but the answer is wrong. For a model like that, use an ODE solver.
+#'
+#' ## Technical notes
+#'
+#' This section describes what the solver does at each step. It isn't
+#' needed to use the plugin, but it explains the behavior and the
+#' limits above.
+#'
+#' ### The linear system
+#'
+#' Within an interval between two records, the model is
+#'
+#' `dy/dt = A y + R`
+#'
+#' where `y` is the vector of `n` compartment amounts, `A` is an
+#' `n x n` matrix and `R` is a constant vector. `R` has two parts: the
+#' part that comes from the model code (for example, a constant term
+#' written in `$ODE`) and the infusion rates of any infusions that are
+#' on. Append a constant element to the state and the system becomes
+#' homogeneous:
+#'
+#' ```text
+#' d/dt [ y ]   [ A  R ] [ y ]
+#'      [ 1 ] = [ 0  0 ] [ 1 ]
+#' ```
+#'
+#' so the state after an interval of length `h` is
+#'
+#' `[y(t + h); 1] = expm([A R; 0 0] * h) %*% [y(t); 1]`
+#'
+#' This is exact for any `A` (singular, repeated eigenvalues, complex
+#' eigenvalues) and doesn't need a separate formula for infusions.
+#' The augmented matrix has size `n + 1`.
+#'
+#' ### Finding `A` and `R` from the model code
+#'
+#' The solver doesn't parse the equations. It calls the compiled `$ODE`
+#' function, which includes the generated equations, and reads the
+#' coefficients from its output.
+#'
+#' * `f(0)` is the derivative with every compartment at zero; this is the
+#'   model-code part of `R`.
+#' * `f(e_j) - f(0)`, where `e_j` has a one in compartment `j` and zeros
+#'   elsewhere, is column `j` of `A`.
+#'
+#' That is `n + 1` calls to the model per advance. The compartment On/Off
+#' flags are applied to the result, but the infusion rates are not; they
+#' are added back separately so that the probe only changes when the
+#' model coefficients change. Because the probe goes through the model
+#' code, anything you write in `$ODE` (extra compartments such as AUC,
+#' `SS_ADVANCE`, equations that depend on covariates or parameters) is
+#' part of `A` without any special handling.
+#'
+#' ### Detecting changes in the matrix
+#'
+#' The matrix is probed at every advance and compared, value for value,
+#' to the one already in use. Parameters, covariates, an `idata` value,
+#' a change in the On/Off flags or the start of steady state can all
+#' change the matrix between records, and comparing the probe directly
+#' means none of these needs a notification or a reset. For the same
+#' reason nothing is reset at a new ID: two IDs with identical
+#' coefficients share the same decomposition.
+#'
+#' When the probe differs from the stored matrix, mrgsolve checks that
+#' the model is linear before accepting it. It evaluates the model at
+#' one more point `v` and compares `f(v)` with `A v + R`. A different
+#' `v` is used for each check (cycling through 16 fixed vectors with no
+#' simple relation to each other, so a coefficient can't hide at a
+#' round-number point). The agreement is required to be within `1e-9`
+#' relative to the size of the terms in each row. A mismatch stops the
+#' simulation with the error "the model is not linear in the
+#' compartments". This is why the check is only a sample: a nonlinear
+#' model that happens to look linear at the probe points passes, and
+#' time dependence goes unnoticed because the model is always evaluated
+#' at the start of the interval.
+#'
+#' ### Advancing the state
+#'
+#' There are two ways to advance the state, chosen per matrix.
+#'
+#' **Eigendecomposition.** A matrix that is used for several advances is
+#' decomposed once, `A = V L V^-1`, with Armadillo's `eig_gen`. Write
+#' `c = V^-1 y` and `d = V^-1 R`. The solution is
+#'
+#' `y(t + h) = V ( exp(L h) c + h phi1(L h) d )`
+#'
+#' where `phi1(z) = (exp(z) - 1) / z` and `phi1(0) = 1`, so a zero
+#' eigenvalue (a compartment with nothing leaving it, like AUC) is not a
+#' special case. `L` is diagonal, so an advance is a few small
+#' matrix-vector products. If every eigenvalue and eigenvector is real,
+#' the arithmetic is done in real numbers; otherwise it is done in
+#' complex numbers and the real part is kept. `V^-1 R` is stored and
+#' recalculated only when an infusion starts or stops.
+#'
+#' A decomposition is only used when it is trustworthy. The error in the
+#' solution is about `1e-16 / rcond(V)`, so mrgsolve computes the
+#' reciprocal condition number of `V` and rejects the decomposition if
+#' it is below `1e-3`. Defective and nearly defective matrices fail this
+#' test (for example, `KA` equal to the elimination rate constant, or
+#' a chain of transit compartments with identical rates), as does any
+#' matrix where `eig_gen` or the inverse fails. Those matrices use the
+#' second method.
+#'
+#' **Matrix exponential.** The exponential of `[A R; 0 0] * h` is
+#' calculated directly. For `n + 1 <= 9` this uses a small routine in the
+#' package: scale the matrix so its 1-norm is at most 1/4, sum a
+#' degree 12 Taylor series with the Paterson-Stockmeyer scheme (six matrix
+#' products), and square the result back up. The truncation error is
+#' about `1e-18` after scaling. Larger systems use Armadillo's `expmat`.
+#' The last exponential is kept, along with the augmented matrix and `h`
+#' it was calculated for, and is reused when both are the same, for
+#' example on a regular sampling grid.
+#'
+#' **When to decompose.** Decomposing costs more than a single
+#' exponential, so it only pays off when the matrix is used again. The
+#' solver waits until a matrix has been used for 5 advances (a break-even
+#' point from timing measurements) before decomposing it. It also tracks
+#' the average number of advances that recent matrices lasted. If they
+#' have been lasting well beyond 5 advances it decomposes at the second
+#' advance; if they have been replaced quickly (sparse sampling, or
+#' covariates that change at nearly every record), it waits much longer,
+#' so the decomposition isn't wasted on matrices that are about to change.
+#'
+#' ### Accuracy and speed
+#'
+#' Both methods give the solution at the next time directly, with
+#' errors around `1e-13` for well-conditioned problems, and there is no
+#' step size to control. Stiffness isn't an issue for either method.
+#' In our benchmarks `expm` ran at roughly 0.1 to 0.3 microseconds per
+#' record when the matrix changes rarely, compared with about 1 for
+#' `lsoda`. It isn't always faster: with many compartments (8 or more) and
+#' a matrix that changes every few records, the per-record probe and
+#' exponential cost about as much as, or a little more than, `lsoda`.
+#' Those numbers come from one machine and are only a guide. The main
+#' reasons to choose `expm` are accuracy, freedom from tolerance and
+#' stiffness concerns, and being able to add compartments in `$ODE`
+#' (which the closed-form `$PKMODEL` solutions can't do).
