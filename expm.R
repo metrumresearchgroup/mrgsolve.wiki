@@ -73,6 +73,53 @@ solver(mod)
 #' AUC accumulates concentration without removing drug from `CENT`.
 #' That's why we give it its own equation in `$ODE`.
 #'
+#' ## Where can I define rate constants?
+#'
+#' Both `k2expm` and `k2ode` look for rate constant names in the model
+#' parameters and in variables that mrgsolve finds when it reads the
+#' model code. You can mix sources in the same model.
+#'
+#' * Use `$PARAM` for a rate you want to supply directly. You can change
+#'   it with `param()` or a matching column in `idata` or `data`.
+#' * Use `$MAIN` for a rate calculated from other quantities, such as
+#'   individual clearance and volume. Declare it with `double`, or use
+#'   `$PLUGIN autodec` to declare it automatically.
+#' * Use `$GLOBAL` for a macro such as `#define K23 0.5`. You can also
+#'   initialize a rate once per simulation in `$PREAMBLE`.
+#'
+#' Here is the same transit model with one rate from each of `$PARAM`,
+#' `$GLOBAL` and `$MAIN`. We'll leave off AUC for this example.
+#'
+mixed <- mcode("expm-rates", '
+$PLUGIN k2expm
+$CMT GUT TRANSIT CENT
+
+$PARAM K12 = 1, CL = 1, V = 20
+
+$GLOBAL
+#define K23 0.5
+
+$MAIN
+double K30 = CL/V;
+')
+
+#'
+#' Give two individuals different absorption rates. The `K12` column
+#' updates the parameter directly. To change `K30`, supply `CL` or
+#' `V` and let `$MAIN` calculate the rate.
+#'
+subjects <- data.frame(ID = 1:2, K12 = c(1, 0.5))
+
+dose_by_id <- ev(amt = 100, ID = 1:2)
+
+mrgsim(mixed, data = as.data.frame(dose_by_id), idata = subjects,
+        end = 2, delta = 2, output = "df")
+
+#'
+#' The generated equations run before your own `$ODE` code. Defining
+#' a rate in `$ODE`, `$TABLE` or `$EVENT` is too late for those equations.
+#' Move the calculation to `$MAIN` so the value is ready when needed.
+#'
 #' ## Give a single dose
 #'
 dose <- ev(amt = 100, cmt = 1)
