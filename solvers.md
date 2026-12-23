@@ -18,7 +18,7 @@ argument to `mrgsim()`.
 | `lsoda` (default) | nothing | general ODE models, including stiff ones |
 | `tsit`, `vern` | `solver =` | non-stiff ODE models |
 | Closed form | `$PKMODEL` | 1-, 2-, 3-compartment PK, with optional `auc = TRUE` |
-| Matrix exponential (`expm`) | `$PLUGIN k2expm` | any linear compartment model |
+| Matrix exponential (`expm`) | `$PLUGIN lincmt` | any linear compartment model |
 
 This page walks through the syntax for each. There are no timings or
 accuracy comparisons here; the point is to show what is available and
@@ -363,7 +363,7 @@ mrgsim(mod, ss, end = 24, delta = 12)
     . 3:   1   12 6.144e-04 133.86 77.45 100.0
     . 4:   1   24 3.775e-09  90.95 53.90 166.5
 
-# Linear compartment models: `k2expm` and `k2ode`
+# Linear compartment models: `lincmt`
 
 `$PKMODEL` covers the standard one-, two- and three-compartment models.
 For other linear compartment models, write down the rate constants as
@@ -371,16 +371,16 @@ you would in NONMEM and let mrgsolve write the equations. `K12` is the
 rate constant from compartment 1 to compartment 2 (by position in the
 compartment list), and `K10` is elimination from compartment 1.
 
-## `$PLUGIN k2expm`
+## `$PLUGIN lincmt`
 
-The `k2expm` plugin turns the rate constants into a linear system and
+The `lincmt` plugin turns the rate constants into a linear system and
 solves it with a matrix exponential (`solver = "expm"`, like NONMEM’s
 ADVAN5). Here is the same two-compartment model with a depot, plus an
 `AUC` compartment
 
 ``` r
 code <- '
-$PLUGIN k2expm
+$PLUGIN lincmt
 
 $PARAM CL = 1, V2 = 20, Q = 2, V3 = 10, KA = 1
 
@@ -400,7 +400,7 @@ $TABLE double CP = CENT/V2;
 $CAPTURE CP
 '
 
-mod <- mcode("k2expm-demo", code)
+mod <- mcode("lincmt-demo", code)
 
 solver(mod)
 ```
@@ -411,7 +411,7 @@ solver(mod)
 mrgsim(mod, dose, end = 48, delta = 12)
 ```
 
-    . Model:  k2expm-demo 
+    . Model:  lincmt-demo 
     . Dim:    6 x 7 
     . Time:   0 to 48 
     . ID:     1 
@@ -423,10 +423,10 @@ mrgsim(mod, dose, end = 48, delta = 12)
     . 5:   1   36 1.000e+02  91.05  52.06 156.89 4.553
     . 6:   1   48 6.144e-04 104.49  60.03 235.48 5.224
 
-This model is in the model library as `pk2expm`
+This model is in the model library as `pk2lin`
 
 ``` r
-mod <- modlib("pk2expm", quiet = TRUE)
+mod <- modlib("pk2lin", quiet = TRUE)
 
 solver(mod)
 ```
@@ -468,7 +468,7 @@ As with the ODE solvers you can do this for a single run
 mrgsim(mod, dose, end = 48, delta = 12, solver = "lsoda")
 ```
 
-    . Model:  pk2expm 
+    . Model:  pk2lin 
     . Dim:    6 x 7 
     . Time:   0 to 48 
     . ID:     1 
@@ -480,15 +480,17 @@ mrgsim(mod, dose, end = 48, delta = 12, solver = "lsoda")
     . 5:   1   36 1.000e+02  91.05  52.06 156.89 4.553
     . 6:   1   48 6.144e-04 104.49  60.03 235.48 5.224
 
-## `$PLUGIN k2ode`
+## Using an ODE solver with `lincmt`
 
-`k2ode` takes the same rate constants but always writes `dxdt_`
-equations for the ODE solvers (`lsoda` by default). You can still use
-`solver(mod, "expm")` to switch such a model to the matrix exponential.
+The plugin writes `dxdt_` equations from the rate constants, so the same
+model can use any of the ODE solvers. Choose the solver in `$SET` or
+when you read the model
 
 ``` r
 code <- '
-$PLUGIN k2ode
+$PLUGIN lincmt
+
+$SET solver = "lsoda"
 
 $PARAM CL = 1, V2 = 20, Q = 2, V3 = 10, KA = 1
 
@@ -501,7 +503,7 @@ double K23 = Q/V2;
 double K32 = Q/V3;
 '
 
-mod <- mcode("k2ode-demo", code)
+mod <- mcode("lincmt-demo", code)
 
 solver(mod)
 ```
@@ -515,7 +517,9 @@ solver(mod, "expm") %>% solver()
     . [1] "expm"
 
 Any `$ODE` code that you add follows the generated equations, so you can
-add to them with `+=` or replace one with `=`.
+add to them with `+=` or replace one with `=`. If that code makes the
+model nonlinear (for example, saturable elimination added with `+=`),
+use an ODE solver.
 
 ## Extra compartments in `$ODE`
 
@@ -525,7 +529,7 @@ Here is an effect compartment driven by the central concentration
 
 ``` r
 code <- '
-$PLUGIN k2expm
+$PLUGIN lincmt
 
 $PARAM CL = 1, V2 = 20, Q = 2, V3 = 10, KA = 1, KEO = 0.2
 
@@ -541,12 +545,12 @@ $ODE
 dxdt_EFF = KEO * (CENT/V2) - KEO * EFF;
 '
 
-mod <- mcode("k2expm-eff", code)
+mod <- mcode("lincmt-eff", code)
 
 mrgsim(mod, dose, end = 48, delta = 12)
 ```
 
-    . Model:  k2expm-eff 
+    . Model:  lincmt-eff 
     . Dim:    6 x 6 
     . Time:   0 to 48 
     . ID:     1 
@@ -561,8 +565,7 @@ mrgsim(mod, dose, end = 48, delta = 12)
 # Limits of the matrix exponential
 
 `expm` is only for linear systems, and it is only offered for models
-that use `$PLUGIN k2expm` or `$PLUGIN k2ode`. Asking for it elsewhere is
-an error
+that use `$PLUGIN lincmt`. Asking for it elsewhere is an error
 
 ``` r
 mod <- modlib("pk2cmt", quiet = TRUE)
@@ -570,7 +573,7 @@ mod <- modlib("pk2cmt", quiet = TRUE)
 try(solver(mod, "expm"))
 ```
 
-    . Error : solver = "expm" requires a linear model with $PLUGIN k2ode or k2expm.
+    . Error : solver = "expm" requires a linear model with $PLUGIN lincmt.
 
 For a nonlinear model, write it with `$ODE` and use `lsoda`, `tsit` or
 `vern`. For example, Michaelis-Menten elimination
@@ -605,8 +608,8 @@ mrgsim(mod, ev(amt = 100), end = 24, delta = 6, solver = "tsit")
 - Standard one-, two- or three-compartment PK, including AUC: `$PKMODEL`
   (add `auc = TRUE` if you want the AUC).
 - A linear compartment model that isn’t one of those (more compartments,
-  a different structure, an effect compartment): `$PLUGIN k2expm`.
+  a different structure, an effect compartment): `$PLUGIN lincmt`.
 - Nonlinear or anything else: `$ODE`; the default `lsoda` is a good
   choice, and for non-stiff problems try `solver = "tsit"` or `"vern"`.
-- Not sure, or want to compare: write the linear model with `k2expm` and
+- Not sure, or want to compare: write the linear model with `lincmt` and
   switch with `solver()`, or pass `solver =` to `mrgsim()`.

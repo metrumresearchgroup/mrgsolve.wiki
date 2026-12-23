@@ -18,12 +18,12 @@ library(mrgsolve)
 #' reaches the central compartment. We want to follow the amount at each
 #' step and calculate the area under the concentration-time curve (AUC).
 #'
-#' With `$PLUGIN k2expm`, we can describe the transfers with rate constants
+#' With `$PLUGIN lincmt`, we can describe the transfers with rate constants
 #' and let mrgsolve solve the resulting linear system with the matrix
 #' exponential. We only need to write one equation ourselves, for AUC.
 #'
 code <- '
-$PLUGIN k2expm
+$PLUGIN lincmt
 
 $PARAM KA = 1, KTR = 0.5, CL = 1, V = 20
 
@@ -70,7 +70,7 @@ solver(mod)
 #' dxdt_CENT    =  K23 * TRANSIT - K30 * CENT;
 #' ```
 #'
-#' (This is a simplified view; use `as.list(mod)$k2ode` to see the exact
+#' (This is a simplified view; use `as.list(mod)$lincmt` to see the exact
 #' code that mrgsolve generated.)
 #'
 #' AUC accumulates concentration without removing drug from `CENT`.
@@ -82,7 +82,7 @@ solver(mod)
 #'
 #' A few rules for the names:
 #'
-#' * The model needs at least one rate constant; `$PLUGIN k2expm` without
+#' * The model needs at least one rate constant; `$PLUGIN lincmt` without
 #'   any is an error.
 #' * The indices must be between 1 and the number of compartments (0 is
 #'   allowed only as the second index), and the two indices can't be
@@ -96,7 +96,7 @@ solver(mod)
 #'
 #' ## Where can I define rate constants?
 #'
-#' Both `k2expm` and `k2ode` look for rate constant names in the model
+#' The `lincmt` plugin looks for rate constant names in the model
 #' parameters and in variables that mrgsolve finds when it reads the
 #' model code. You can mix sources in the same model.
 #'
@@ -112,7 +112,7 @@ solver(mod)
 #' `$GLOBAL` and `$MAIN`. We'll leave off AUC for this example.
 #'
 mixed <- mcode("expm-rates", '
-$PLUGIN k2expm
+$PLUGIN lincmt
 $CMT GUT TRANSIT CENT
 
 $PARAM K12 = 1, CL = 1, V = 20
@@ -241,12 +241,11 @@ mod_exp <- solver(mod_ode, "expm")
 solver(mod_exp)
 
 #'
-#' A linear model written with `$PLUGIN k2ode` can also use
-#' `solver = "expm"`. For a model written with `$ODE` alone, selecting
-#' `"expm"` requires first converting the model to use one of the two
-#' plugins; `solver(mod, "expm")` is an error for any other model.
-#' `$PLUGIN k2expm` selects `expm` by default, but a `solver` you give
-#' in `$SET` or to `mread()` takes precedence. The `rtol`, `atol` and
+#' `$PLUGIN lincmt` selects `expm` by default. A `solver` you give in
+#' `$SET` or to `mread()` takes precedence, so `$SET solver = "lsoda"` writes
+#' the model for an ODE solver from the start. For a model written with
+#' `$ODE` alone, selecting `"expm"` requires first converting the model to
+#' use `$PLUGIN lincmt`; `solver(mod, "expm")` is an error for any other model. The `rtol`, `atol` and
 #' `maxsteps` settings don't apply to `expm`. See
 #' [Choosing a solver](solvers) for the other options.
 #'
