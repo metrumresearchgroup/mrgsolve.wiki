@@ -18,13 +18,12 @@ library(mrgsolve)
 #' reaches the central compartment. We want to follow the amount at each
 #' step and calculate the area under the concentration-time curve (AUC).
 #'
-#' With `$PLUGIN lincmt`, we can describe the transfers with rate constants
+#' With a `$LINCMT` block, we can describe the transfers with rate constants
 #' and let mrgsolve solve the resulting linear system with the matrix
 #' exponential. We only need to write one equation ourselves, for AUC.
+#' The equations go in `$LINCMT`, where we would otherwise write `$ODE`.
 #'
 code <- '
-$PLUGIN lincmt
-
 $PARAM KA = 1, KTR = 0.5, CL = 1, V = 20
 
 $CMT GUT TRANSIT CENT AUC
@@ -34,8 +33,9 @@ double K12 = KA;
 double K23 = KTR;
 double K30 = CL/V;
 
-$ODE
-if(SS_ADVANCE) dxdt_AUC = 0; else dxdt_AUC = CENT/V;
+$LINCMT
+// hold AUC when advancing to steady state
+dxdt_AUC = SS_ADVANCE ? 0.0 : CENT/V;
 
 $TABLE
 double CP = CENT/V;
@@ -70,20 +70,20 @@ solver(mod)
 #' dxdt_CENT    =  K23 * TRANSIT - K30 * CENT;
 #' ```
 #'
-#' (This is a simplified view; use `as.list(mod)$lincmt` to see the exact
-#' code that mrgsolve generated.)
+#' (This is a simplified view; use `mod$lincmt` or `as.list(mod)$lincmt` to
+#' see the exact code that mrgsolve generated.)
 #'
 #' AUC accumulates concentration without removing drug from `CENT`.
-#' That's why we give it its own equation in `$ODE`. A compartment that
+#' That's why we give it its own equation in `$LINCMT`. A compartment that
 #' has no rate constants, like `AUC`, is generated as
-#' `dxdt_AUC = 0;`. Your `$ODE` code follows the generated equations, so
+#' `dxdt_AUC = 0;`. The code in `$LINCMT` follows the generated equations, so
 #' `dxdt_AUC = ...` replaces the generated line, and `dxdt_CENT += ...`
 #' adds a term to a compartment that does have rate constants.
 #'
 #' A few rules for the names:
 #'
-#' * The model needs at least one rate constant; `$PLUGIN lincmt` without
-#'   any is an error.
+#' * The model needs at least one rate constant; `$LINCMT` without any
+#'   is an error.
 #' * The indices must be between 1 and the number of compartments (0 is
 #'   allowed only as the second index), and the two indices can't be
 #'   the same.
@@ -96,7 +96,7 @@ solver(mod)
 #'
 #' ## Where can I define rate constants?
 #'
-#' The `lincmt` plugin looks for rate constant names in the model
+#' The `$LINCMT` block looks for rate constant names in the model
 #' parameters and in variables that mrgsolve finds when it reads the
 #' model code. You can mix sources in the same model.
 #'
@@ -112,7 +112,6 @@ solver(mod)
 #' `$GLOBAL` and `$MAIN`. We'll leave off AUC for this example.
 #'
 mixed <- mcode("expm-rates", '
-$PLUGIN lincmt
 $CMT GUT TRANSIT CENT
 
 $PARAM K12 = 1, CL = 1, V = 20
@@ -122,6 +121,8 @@ $GLOBAL
 
 $MAIN
 double K30 = CL/V;
+
+$LINCMT
 ')
 
 #'
@@ -137,8 +138,8 @@ mrgsim(mixed, data = as.data.frame(dose_by_id), idata = subjects,
         end = 2, delta = 2, output = "df")
 
 #'
-#' The generated equations run before your own `$ODE` code. Defining
-#' a rate in `$ODE`, `$TABLE` or `$EVENT` is too late for those equations,
+#' The generated equations run before your own `$LINCMT` code. Defining
+#' a rate in `$LINCMT`, `$TABLE` or `$EVENT` is too late for those equations,
 #' so mrgsolve stops with an error that names the rate constant. Move
 #' the calculation to `$MAIN` so the value is ready when needed.
 #'
@@ -190,7 +191,7 @@ with(as.data.frame(out), GUT + TRANSIT + CENT + AUC)
 #' mrgsolve evaluates the derivatives with all compartments at zero
 #' and then with each compartment set to one in turn. Subtracting the
 #' zero-state result gives each column of `A`. This includes equations
-#' we wrote in `$ODE`. The solver repeats this calculation at each
+#' we wrote in `$LINCMT`. The solver repeats this calculation at each
 #' advance and can reuse a matrix decomposition when the matrix stays
 #' the same. The details are in the technical notes at the end.
 #'
@@ -241,11 +242,11 @@ mod_exp <- solver(mod_ode, "expm")
 solver(mod_exp)
 
 #'
-#' `$PLUGIN lincmt` selects `expm` by default. A `solver` you give in
+#' `$LINCMT` selects `expm` by default. A `solver` you give in
 #' `$SET` or to `mread()` takes precedence, so `$SET solver = "lsoda"` writes
 #' the model for an ODE solver from the start. For a model written with
-#' `$ODE` alone, selecting `"expm"` requires first converting the model to
-#' use `$PLUGIN lincmt`; `solver(mod, "expm")` is an error for any other model. The `rtol`, `atol` and
+#' `$ODE`, selecting `"expm"` requires first converting the model to
+#' use `$LINCMT`; `solver(mod, "expm")` is an error for any other model. The `rtol`, `atol` and
 #' `maxsteps` settings don't apply to `expm`. See
 #' [Choosing a solver](solvers) for the other options.
 #'
@@ -258,18 +259,19 @@ solver(mod_exp)
 #' within an interval calls for an ODE solver.
 #'
 #' Saturable elimination such as `VMAX * CP / (KM + CP)` is nonlinear.
-#' Use an ODE solver for that model. mrgsolve checks for nonlinearity
+#' Write that model with `$ODE` and use an ODE solver; keep the code in
+#' `$LINCMT` linear. mrgsolve checks for nonlinearity
 #' and stops with an error, but the check is a sample, not a proof, and
 #' it cannot detect every violation of these assumptions. In particular,
 #' it does not detect explicit dependence on time. A term like
-#' `dxdt_A += -0.5 * SOLVERTIME * A` is evaluated at the start of each
+#' `dxdt_A += -0.5 * SOLVERTIME * A` in `$LINCMT` is evaluated at the start of each
 #' interval and held fixed over the interval, so the simulation runs
 #' but the answer is wrong. For a model like that, use an ODE solver.
 #'
 #' ## Technical notes
 #'
 #' This section describes what the solver does at each step. It isn't
-#' needed to use the plugin, but it explains the behavior and the
+#' needed to use `$LINCMT`, but it explains the behavior and the
 #' limits above.
 #'
 #' ### The linear system
@@ -281,7 +283,7 @@ solver(mod_exp)
 #' where `y` is the vector of `n` compartment amounts, `A` is an
 #' `n x n` matrix and `R` is a constant vector. `R` has two parts: the
 #' part that comes from the model code (for example, a constant term
-#' written in `$ODE`) and the infusion rates of any infusions that are
+#' written in `$LINCMT`) and the infusion rates of any infusions that are
 #' on. Append a constant element to the state and the system becomes
 #' homogeneous:
 #'
@@ -300,9 +302,9 @@ solver(mod_exp)
 #'
 #' ### Finding `A` and `R` from the model code
 #'
-#' The solver doesn't parse the equations. It calls the compiled `$ODE`
-#' function, which includes the generated equations, and reads the
-#' coefficients from its output.
+#' The solver doesn't parse the equations. It calls the compiled derivative
+#' function, which includes the generated equations and your `$LINCMT`
+#' code, and reads the coefficients from its output.
 #'
 #' * `f(0)` is the derivative with every compartment at zero; this is the
 #'   model-code part of `R`.
@@ -313,7 +315,7 @@ solver(mod_exp)
 #' flags are applied to the result, but the infusion rates are not; they
 #' are added back separately so that the probe only changes when the
 #' model coefficients change. Because the probe goes through the model
-#' code, anything you write in `$ODE` (extra compartments such as AUC,
+#' code, anything you write in `$LINCMT` (extra compartments such as AUC,
 #' `SS_ADVANCE`, equations that depend on covariates or parameters) is
 #' part of `A` without any special handling.
 #'
@@ -399,5 +401,5 @@ solver(mod_exp)
 #' exponential cost about as much as, or a little more than, `lsoda`.
 #' Those numbers come from one machine and are only a guide. The main
 #' reasons to choose `expm` are accuracy, freedom from tolerance and
-#' stiffness concerns, and being able to add compartments in `$ODE`
+#' stiffness concerns, and being able to add compartments in `$LINCMT`
 #' (which the closed-form `$PKMODEL` solutions can't do).
