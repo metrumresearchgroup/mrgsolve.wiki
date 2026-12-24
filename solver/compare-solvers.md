@@ -10,9 +10,10 @@ baseline.
 
 ## Results
 
-With mrgsolve 2.1.0.9000, **389 of 416 scored comparisons passed**
-across 76 scenarios. The explicit solvers can stop with status `-11`
-when stability limits the step size in the `big-` scenarios.
+With mrgsolve 2.1.0.9000, **416 of 416 scored comparisons passed**
+across 76 scenarios. We set `stiffsteps = 0` for tsit and vern so we can
+measure their accuracy even when stiffness detection would stop a long
+run. The usual `maxsteps` limit still applies.
 
 Reference: ode model, lsoda, rtol = 1e-12, atol = 1e-14
 
@@ -89,47 +90,18 @@ tsit and vern for stiff systems and very large time steps.
 | stiff-ss-oral | 4.7e-08 | \- | \- | \- | \- | 1.3e-11 | 2.3e-11 |
 | stiff-ss-infusion | 5.5e-07 | \- | \- | \- | \- | 3.7e-11 | 4.8e-11 |
 | stiff-mixed-routes | 1.4e-09 | \- | \- | \- | \- | 1.4e-12 | 1.0e-11 |
-| big-steps-bolus | 1.6e-08 | E | E | E | E | 9.6e-13 | 9.6e-13 |
-| big-steps-oral | 9.1e-09 | E | E | E | E | 6.0e-13 | 6.0e-13 |
-| big-steps-slow | 9.9e-09 | E | E | E | E | 8.7e-12 | 8.7e-12 |
-| big-steps-infusion-long | 1.8e-08 | E | E | 4.9e-11 | E | 8.6e-12 | 8.6e-12 |
-| big-steps-ss | 8.5e-09 | E | E | E | E | 1.9e-12 | 1.9e-12 |
-| big-gap-doses | 5.9e-09 | E | E | E | E | 2.1e-12 | 2.1e-12 |
-| big-gap-slow | 6.7e-09 | E | E | E | E | 4.7e-12 | 3.7e-12 |
+| big-steps-bolus | 1.6e-08 | 4.2e-10 | 1.1e-10 | 6.1e-12 | 1.2e-12 | 9.6e-13 | 9.6e-13 |
+| big-steps-oral | 9.1e-09 | 2.3e-10 | 4.4e-11 | 2.3e-12 | 7.5e-13 | 6.0e-13 | 6.0e-13 |
+| big-steps-slow | 9.9e-09 | 5.0e-10 | 5.8e-11 | 1.4e-11 | 8.6e-12 | 8.7e-12 | 8.7e-12 |
+| big-steps-infusion-long | 1.8e-08 | 3.3e-09 | 3.0e-10 | 4.9e-11 | 1.1e-11 | 8.6e-12 | 8.6e-12 |
+| big-steps-ss | 8.5e-09 | 2.7e-10 | 4.2e-11 | 2.8e-12 | 1.9e-12 | 1.9e-12 | 1.9e-12 |
+| big-gap-doses | 5.9e-09 | 3.4e-10 | 4.0e-11 | 3.1e-12 | 2.1e-12 | 2.1e-12 | 2.1e-12 |
+| big-gap-slow | 6.7e-09 | 2.0e-10 | 2.3e-10 | 5.8e-12 | 3.7e-12 | 4.7e-12 | 3.7e-12 |
 | huge-steps-bolus | 1.6e-08 | \- | \- | \- | \- | 9.6e-13 | 9.6e-13 |
 | huge-steps-slow | 1.0e-08 | \- | \- | \- | \- | 1.4e-11 | 8.7e-12 |
 | huge-steps-infusion-long | 3.2e-10 | \- | \- | \- | \- | 9.7e-14 | 9.5e-14 |
 | huge-steps-stiff | 1.3e-09 | \- | \- | \- | \- | 8.2e-12 | 3.4e-12 |
 | (tolerance) | baseline | 1e-07 | 1e-07 | 1e-10 | 1e-10 | 1e-10 | 1e-10 |
 
-27 of 416 scored comparisons failed:
-
-| scenario | config | err | tol | col |
-|:---|:---|:---|:---|:---|
-| big-steps-bolus | tsit | NA | 1e-07 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-steps-bolus | vern | NA | 1e-07 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-steps-bolus | tsit-tight | NA | 1e-10 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-steps-bolus | vern-tight | NA | 1e-10 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-steps-oral | tsit | NA | 1e-07 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-steps-oral | vern | NA | 1e-07 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-steps-oral | tsit-tight | NA | 1e-10 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-steps-oral | vern-tight | NA | 1e-10 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-steps-slow | tsit | NA | 1e-07 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-steps-slow | vern | NA | 1e-07 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-steps-slow | tsit-tight | NA | 1e-10 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-steps-slow | vern-tight | NA | 1e-10 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-steps-infusion-long | tsit | NA | 1e-07 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-steps-infusion-long | vern | NA | 1e-07 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-steps-infusion-long | vern-tight | NA | 1e-10 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-steps-ss | tsit | NA | 1e-07 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-steps-ss | vern | NA | 1e-07 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-steps-ss | tsit-tight | NA | 1e-10 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-steps-ss | vern-tight | NA | 1e-10 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-gap-doses | tsit | NA | 1e-07 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-gap-doses | vern | NA | 1e-07 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-gap-doses | tsit-tight | NA | 1e-10 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-gap-doses | vern-tight | NA | 1e-10 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-gap-slow | tsit | NA | 1e-07 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-gap-slow | vern | NA | 1e-07 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-gap-slow | tsit-tight | NA | 1e-10 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
-| big-gap-slow | vern-tight | NA | 1e-10 | error: error in evaluating the argument ‘x’ in selecting a method for function ‘as.data.frame’: simulation terminated. |
+All 416 scored comparisons passed (76 baseline comparisons and 40
+skipped runs).

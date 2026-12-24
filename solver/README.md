@@ -143,7 +143,11 @@ the `stiff-` scenarios (shown as `-`, not scored).
 
 The `huge-` scenarios also skip `tsit`, `vern`, `tsit-tight` and `vern-tight`
 (shown as `-` and not scored): one step of 1e5 time units needs more than
-`maxsteps` (20000) for the explicit solvers. In the `big-` scenarios, the stiffness check can stop these solvers with status `-11`.
+`maxsteps` (20000) for the explicit solvers.
+
+The comparison sets `stiffsteps = 0` for both tsit and vern at both tolerance
+settings. This lets us measure accuracy in the `big-` scenarios where the
+default stiffness check can stop integration with status `-11`.
 
 `ss = 2` with a lag time is an error in mrgsolve, so `F-oral-ss2` has no lag. `ss = 2` with `amt = 0` is also an error, so there is no `ss = 2` zero-order scenario.
 

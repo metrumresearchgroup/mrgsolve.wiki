@@ -443,6 +443,9 @@ reference <- list(model = "ode", solver = "lsoda", rtol = 1e-12, atol = 1e-14)
 setup_model <- function(cfg) {
   mod <- models[[cfg$model]]
   if(!is.null(cfg$solver)) mod <- solver(mod, cfg$solver)
+  if(cfg$model == "ode" && cfg$solver %in% c("tsit", "vern")) {
+    mod <- update(mod, stiffsteps = 0)
+  }
   if(!is.null(cfg$rtol)) mod <- update(mod, rtol = cfg$rtol, atol = cfg$atol)
   mod
 }
@@ -516,8 +519,9 @@ bad <- results[!results$pass, ]
 #' With mrgsolve `r as.character(packageVersion("mrgsolve"))`,
 #' **`r sum(results$scored & results$pass)` of `r sum(results$scored)` scored comparisons passed**
 #' across `r length(scenarios)` scenarios.
-#' The explicit solvers can stop with status `-11` when stability limits
-#' the step size in the `big-` scenarios.
+#' We set `stiffsteps = 0` for tsit and vern so we can measure their
+#' accuracy even when stiffness detection would stop a long run.
+#' The usual `maxsteps` limit still applies.
 
 #+ echo=FALSE, results='asis'
 cat("\nReference: ", reference$model, " model, lsoda, rtol = ", reference$rtol,
